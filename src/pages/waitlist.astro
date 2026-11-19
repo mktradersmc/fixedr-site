@@ -16,6 +16,7 @@
 // Kein mailto-Rueckfall, sobald ein Endpunkt gesetzt ist.
 import Base from '../layouts/Base.astro';
 import { WAITLIST_ENDPOINT, WAITLIST_EMAIL, WAITLIST_CONSENT_TEXT, WAITLIST_CONSENT_VERSION } from '../config';
+// FXR-2058: Text der Bestaetigung folgt der Serverantwort (src/content/waitlist-antwort.mjs).
 
 const hasEndpoint = WAITLIST_ENDPOINT.length > 0;
 ---
@@ -62,11 +63,8 @@ const hasEndpoint = WAITLIST_ENDPOINT.length > 0;
               <p class="status" id="waitlist-status" role="status" aria-live="polite"></p>
             </form>
             <div class="sent" id="waitlist-sent" hidden>
-              <p class="sent-title">Check your inbox.</p>
-              <p class="sent-text">
-                We sent a link to <strong id="waitlist-sent-email"></strong>. You are on the list once
-                you click it. The link is valid for 48 hours.
-              </p>
+              <p class="sent-title" id="waitlist-sent-title"></p>
+              <p class="sent-text" id="waitlist-sent-text"></p>
               <p class="sent-text">Nothing arrived? Check your spam folder, or <a href="/waitlist">try again</a>.</p>
             </div>
             <noscript><p class="fine">Signing up needs JavaScript enabled in your browser.</p></noscript>
@@ -120,17 +118,11 @@ const hasEndpoint = WAITLIST_ENDPOINT.length > 0;
     <script>
       // FXR-1938: Anmeldung beim Lizenzserver. JSON, weil der Server den gezeigten Wortlaut
       // der Einwilligung mit seinem Register vergleicht.
+      import { describeSignup, MESSAGES } from '../content/waitlist-antwort.mjs';
       const form = document.getElementById('waitlist-form');
       const statusEl = document.getElementById('waitlist-status');
       const sent = document.getElementById('waitlist-sent');
       const submit = document.getElementById('waitlist-submit');
-      const MESSAGES = {
-        CONSENT_REQUIRED: 'Please tick the box to agree to the e-mails.',
-        INVALID_EMAIL: 'Please enter a valid e-mail address.',
-        CONSENT_OUTDATED: 'This page is out of date. Please reload it and try again.',
-        TOO_MANY_REQUESTS: 'Too many attempts from your connection. Please try again in an hour.',
-        SIGNUP_UNAVAILABLE: 'Signing up is not available right now. Please try again later.',
-      };
       const fail = (text) => {
         if (statusEl) { statusEl.textContent = text; statusEl.dataset.state = 'error'; }
         if (submit) { submit.disabled = false; submit.textContent = 'Join the waitlist'; }
@@ -161,16 +153,29 @@ const hasEndpoint = WAITLIST_ENDPOINT.length > 0;
             }),
           });
           const body = await response.json().catch(() => ({}));
-          if (response.ok && body.ok) {
-            const target = document.getElementById('waitlist-sent-email');
-            if (target) target.textContent = email;
+          const result = describeSignup(response.ok, body);
+          if (result.kind !== 'error') {
+            // Text kommt aus dem Modul; die Adresse wird als Text eingesetzt (kein HTML).
+            const [before, after = ''] = result.text.split('{email}');
+            const textEl = document.getElementById('waitlist-sent-text');
+            const titleEl = document.getElementById('waitlist-sent-title');
+            if (titleEl) titleEl.textContent = result.title ?? '';
+            if (textEl) {
+              textEl.textContent = '';
+              textEl.append(before);
+              if (after !== '' || result.text.includes('{email}')) {
+                const strong = document.createElement('strong');
+                strong.textContent = email;
+                textEl.append(strong, after);
+              }
+            }
             form.hidden = true;
             if (sent) { sent.hidden = false; sent.setAttribute('tabindex', '-1'); sent.focus(); }
             return;
           }
-          fail(MESSAGES[body.code] ?? 'That did not work. Please try again.');
+          fail(result.text);
         } catch {
-          fail('The server cannot be reached. Please check your connection and try again.');
+          fail(MESSAGES.UNREACHABLE);
         }
       });
     </script>
