@@ -11,7 +11,7 @@ thanks for confirming. You're on the FixedR waitlist. Seats in the founders circ
 The short version of what FixedR is: a trading environment for prop traders that runs on your own Windows machine and works with NinjaTrader 8 or MetaTrader 5. Two things make it different:
 
 1. A backtest that runs in real time. No pause, no rewind. You place the trade while the candle is still forming, the way the open actually feels.
-2. Your firm's rules on the order ticket. Before you send, you see what the trade does to your daily limit and your drawdown, in numbers. FixedR warns you. It never decides for you. Only your firm or your broker can refuse an order.
+2. Your firm's rules on the order ticket. Before you send, you see what the trade does to your daily limit and your drawdown, in numbers. FixedR warns you. It never decides for you. Only your firm or your broker can refuse an order for rule reasons.
 
 What happens next:
 
