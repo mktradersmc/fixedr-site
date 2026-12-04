@@ -105,7 +105,9 @@ export function checkSequence(mails, { final = false, html = null } = {}) {
     if (!/\n\s*Michael(\n|$)/.test(`\n${m.body.split(/\n/).slice(-3).join('\n')}`)) add('sequence.sender', `${where}: must end with Michael`);
     for (const f of checkIssue(textOf(m), { final })) add(f.rule, `${where}: ${f.detail}`);
     if (html && html[m.mail] !== undefined) {
-      if (html[m.mail] !== htmlOf(m)) add('html.inSync', `${where}: html/mail-${m.mail}.html differs from the .md — run build`);
+      if (html[m.mail].replace(/
+/g, "
+") !== htmlOf(m)) add('html.inSync', `${where}: html/mail-${m.mail}.html differs from the .md — run build`);
       for (const f of checkIssue(html[m.mail], { final })) add(f.rule, `${where} (html): ${f.detail}`);
     } else if (html) add('html.inSync', `${where}: html/mail-${m.mail}.html missing — run build`);
   }
