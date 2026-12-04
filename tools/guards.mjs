@@ -120,6 +120,15 @@ if (distMode) {
 // Zusätzlich: keine der abgelösten Runde-12-Farbwerte außerhalb von global.css — Liste
 // per `git diff` aus dem heutigen global.css gemessen (Rotprobe: guards-rotprobe.mjs).
 const RETIRED_COLOR_VALUES = ['#6fa6e6'];
+// FXR-3079: die Quellen-Links /s/<id> (src/pages/s/[channel].astro) sind reine Weiterleitungen ohne eigenen Inhalt,
+// wie features.html. Ausgenommen nur, wenn die Datei unter dist/s/ liegt UND das Merkmal data-channel-stub traegt
+// UND keinen Seiteninhalt ausser dem einen Weiter-Link hat — eine echte Seite unter /s/ faellt weiter durch.
+function isChannelStub(file) {
+  if (!/[\\/]s[\\/][a-z0-9-]+\.html$/.test(file)) return false;
+  const html = readFileSync(file, 'utf8');
+  const body = (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [])[1] || '';
+  return /data-channel-stub/.test(html) && (body.match(/<a\b/gi) || []).length === 1 && !/<(h1|h2|form|section|main)\b/i.test(body);
+}
 let kopfbandGeprueft = 0;
 if (distMode) {
   // FXR-239: `feat-head` ist das Kopfband der acht Feature-Seiten (Kanvas v5). Es trägt
@@ -130,6 +139,7 @@ if (distMode) {
     const rel = relative(root, file);
     const fileBasename = basename(file);
     if (fileBasename === 'print.html' || fileBasename === 'features.html') continue;
+    if (isChannelStub(file)) continue;
     kopfbandGeprueft++;
     const html = readFileSync(file, 'utf8');
     if (!HEAD_RE.test(html)) {
@@ -165,6 +175,7 @@ if (distMode) {
     // print.html geht bewusst OHNE Base.astro (Druckseite ohne Kopfleiste, s. Kommentar
     // dort) — dieselbe Ausnahme wie beim Kopfband-Wächter oben.
     if (basename(file) === 'print.html') continue;
+    if (isChannelStub(file)) continue;
     sprachschalterGeprueft++;
     const rel = relative(root, file);
     const html = readFileSync(file, 'utf8');
