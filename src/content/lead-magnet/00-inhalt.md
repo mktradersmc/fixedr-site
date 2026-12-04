@@ -26,6 +26,10 @@ Every chapter follows the same three-step shape, then names what it replaces:
 
 # Chapters
 
+Opening chapter (before the eight, unnumbered): The Clock That Doesn't Stop — practice in real
+time, no pause, no rewind. It frames the eight rather than adding a ninth, so both titles above
+stay true as written (FXR-3071).
+
 1. The Stop That Quietly Grows
 2. The Number That Decides Your Mood
 3. Protection That Needs You Watching
@@ -37,5 +41,5 @@ Every chapter follows the same three-step shape, then names what it replaces:
 
 # Reading time
 
-12–15 pages, roughly 20 minutes, one problem per spread (`E-C215`, decided 2026-09-02). Delivered
+13–16 pages, roughly 25 minutes with the opening chapter, one problem per spread (`E-C215`, decided 2026-09-02). Delivered
 as a direct link on the thank-you page plus by mail — no gate beyond the waitlist signup itself.
