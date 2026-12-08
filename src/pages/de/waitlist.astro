@@ -1,0 +1,228 @@
+---
+// German counterpart of /waitlist (FXR-3379) — same markup and states, German wording.
+// The consent text is the German wording of the server register (same version); the form
+// sends `lang: 'de'`, so the confirmation mail and the server pages come in German.
+//
+// Korrektur FXR-142 (Michael 2026-09-03): die Warteliste hatte noch die alte Ueberschrift
+// und einen abweichenden Feldsatz (trades/firms statt Plattform-Wahl). Jetzt 1:1 nach
+// `temp/export-web-v2/FixedR Web Waitlist.html` — Ueberschrift, Lede und die Plattform-
+// Auswahl (MetaTrader/NinjaTrader/Both) aus der Referenz, echtes E-Mail-Feld. Ohne
+// WAITLIST_ENDPOINT oeffnet "Join the waitlist" den mailto-Fallback mit E-Mail und Plattform
+// vorbelegt statt eines POSTs — ehrlich (kein Formular, das ins Leere sendet).
+//
+// FXR-1938 (Michael 2026-11-17: „wie in TAOW will ich einen email newsletter bauen"):
+// MIT Endpunkt spricht das Formular den Lizenzserver an — Double-Opt-in. Zustaende:
+// senden → „Schau in dein Postfach" (dieselbe Antwort fuer neue UND bekannte Adressen, der
+// Server unterscheidet sie bewusst nicht) oder Fehler. Ausdrueckliche Einwilligung als
+// Haken mit dem Wortlaut aus `config.ts` (Fassung geht mit). Die Plattform-Auswahl entfaellt
+// in diesem Zustand: der Server speichert nur Adresse, Sprache, Herkunft, Zeitpunkte und
+// Einwilligung — eine Auswahl, die nirgends ankommt, waere eine leere Frage.
+// Kein mailto-Rueckfall, sobald ein Endpunkt gesetzt ist.
+import Base from '../../layouts/Base.astro';
+import { WAITLIST_ENDPOINT, WAITLIST_EMAIL, WAITLIST_CONSENT_TEXT_DE, WAITLIST_CONSENT_VERSION } from '../../config';
+
+const hasEndpoint = WAITLIST_ENDPOINT.length > 0;
+---
+<Base
+  title="Warteliste"
+  description="Trag dich in die Warteliste von FixedR ein. Der Gründerkreis wird zuerst besetzt, in der Reihenfolge der Anmeldung."
+  bare
+>
+  <section class="waitlist-hero ink">
+    <div class="inner">
+      <div class="intro">
+        <p class="eyebrow">Gründerkreis</p>
+        <h1>Eine kleine Gruppe von Prop-Tradern fängt hier an – und prägt, was als Nächstes kommt.</h1>
+        <p class="lede">
+          FixedR startet bewusst in kleinen Schritten: zuerst eine kleine Gruppe von Prop-Tradern,
+          dann die Warteliste, in der Reihenfolge der Anmeldung.
+        </p>
+      </div>
+
+      <div class="waitlist-card">
+        {hasEndpoint ? (
+          <>
+            <form
+              class="waitlist waitlist-v2"
+              id="waitlist-form"
+              novalidate
+              data-endpoint={WAITLIST_ENDPOINT}
+              data-consent-version={WAITLIST_CONSENT_VERSION}
+            >
+              <label for="email">E-Mail
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="du@beispiel.de" />
+              </label>
+              {/* Lockfeld fuer Automaten: fuer Menschen unsichtbar, nicht per Tab erreichbar. */}
+              <div class="hp" aria-hidden="true">
+                <label for="website">Website<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <label class="consent" for="consent">
+                <input type="checkbox" id="consent" name="consent" required />
+                <span id="consent-text">{WAITLIST_CONSENT_TEXT_DE}</span>
+              </label>
+              <button class="btn" type="submit" id="waitlist-submit">Auf die Warteliste</button>
+              <p class="status" id="waitlist-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="sent" id="waitlist-sent" hidden>
+              <p class="sent-title">Schau in dein Postfach.</p>
+              <p class="sent-text">
+                Wir haben einen Link an <strong id="waitlist-sent-email"></strong> geschickt. Du stehst auf
+                der Liste, sobald du ihn anklickst. Der Link gilt 48 Stunden.
+              </p>
+              <p class="sent-text">Nichts angekommen? Sieh im Spam-Ordner nach oder <a href="/de/waitlist">versuch es noch einmal</a>.</p>
+            </div>
+            <noscript><p class="fine">Für die Anmeldung muss JavaScript in deinem Browser aktiviert sein.</p></noscript>
+            <p class="fine">
+              Zuerst schicken wir dir eine Bestätigungsmail. Jede E-Mail enthält einen Link zur
+              Abmeldung mit einem Klick. Einzelheiten in der <a href="/de/privacy">Datenschutzerklärung</a>.
+            </p>
+          </>
+        ) : (
+          <>
+            <form
+              class="waitlist waitlist-v2"
+              id="waitlist-form"
+              data-mailto-fallback="true"
+              data-mailto-email={WAITLIST_EMAIL}
+            >
+              <label for="email">E-Mail
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="du@beispiel.de" />
+              </label>
+              <label>Plattform
+                <span class="platform-pills" role="radiogroup" aria-label="Plattform">
+                  <label class="pf-pill">
+                    <input type="radio" name="platform" value="MetaTrader" checked />
+                    <span>MetaTrader</span>
+                  </label>
+                  <label class="pf-pill">
+                    <input type="radio" name="platform" value="NinjaTrader" />
+                    <span>NinjaTrader</span>
+                  </label>
+                  <label class="pf-pill">
+                    <input type="radio" name="platform" value="Both" />
+                    <span>Beide</span>
+                  </label>
+                </span>
+              </label>
+              <button class="btn" type="submit">Auf die Warteliste</button>
+            </form>
+            <p class="fine">Kein Newsletter. Eine E-Mail, wenn dein Platz frei wird.</p>
+            <p class="fine">Schon abgeschickt? <a href="/de/thanks">Weiter zu deinem Leitfaden</a>.</p>
+            <p class="fine">
+              Deine Adresse kommt auf die Warteliste, sonst nichts – Einzelheiten in der
+              <a href="/de/privacy">Datenschutzerklärung</a>.
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {hasEndpoint ? (
+    <script>
+      // FXR-1938: Anmeldung beim Lizenzserver. JSON, weil der Server den gezeigten Wortlaut
+      // der Einwilligung mit seinem Register vergleicht.
+      const form = document.getElementById('waitlist-form');
+      const statusEl = document.getElementById('waitlist-status');
+      const sent = document.getElementById('waitlist-sent');
+      const submit = document.getElementById('waitlist-submit');
+      const MESSAGES = {
+        CONSENT_REQUIRED: 'Bitte setz den Haken, um den E-Mails zuzustimmen.',
+        INVALID_EMAIL: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+        CONSENT_OUTDATED: 'Diese Seite ist nicht mehr aktuell. Bitte lade sie neu und versuch es noch einmal.',
+        TOO_MANY_REQUESTS: 'Zu viele Versuche von deinem Anschluss. Bitte versuch es in einer Stunde noch einmal.',
+        SIGNUP_UNAVAILABLE: 'Die Anmeldung ist gerade nicht möglich. Bitte versuch es später noch einmal.',
+      };
+      const fail = (text) => {
+        if (statusEl) { statusEl.textContent = text; statusEl.dataset.state = 'error'; }
+        if (submit) { submit.disabled = false; submit.textContent = 'Auf die Warteliste'; }
+      };
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('email');
+        const consent = document.getElementById('consent');
+        const email = emailInput.value.trim();
+        if (!emailInput.checkValidity() || !email) return fail(MESSAGES.INVALID_EMAIL);
+        if (!consent.checked) return fail(MESSAGES.CONSENT_REQUIRED);
+        if (statusEl) { statusEl.textContent = ''; delete statusEl.dataset.state; }
+        if (submit) { submit.disabled = true; submit.textContent = 'Wird gesendet …'; }
+        try {
+          const response = await fetch(form.dataset.endpoint, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              // FXR-3379: this is the German page, so the confirmation mail and the server pages
+              // are German; the consent wording shown is the German one of the server register.
+              lang: 'de',
+              consent: true,
+              consentVersion: form.dataset.consentVersion,
+              consentText: document.getElementById('consent-text')?.textContent ?? '',
+              source: window.location.pathname,
+              website: (document.getElementById('website')).value,
+            }),
+          });
+          const body = await response.json().catch(() => ({}));
+          if (response.ok && body.ok) {
+            const target = document.getElementById('waitlist-sent-email');
+            if (target) target.textContent = email;
+            form.hidden = true;
+            if (sent) { sent.hidden = false; sent.setAttribute('tabindex', '-1'); sent.focus(); }
+            return;
+          }
+          fail(MESSAGES[body.code] ?? 'Das hat nicht geklappt. Bitte versuch es noch einmal.');
+        } catch {
+          fail('Der Server ist nicht erreichbar. Bitte prüf deine Verbindung und versuch es noch einmal.');
+        }
+      });
+    </script>
+  ) : (
+    <script>
+      // Kein WAITLIST_ENDPOINT (E-C131): das Formular sendet nichts an einen Server, es
+      // oeffnet stattdessen den Mail-Client mit E-Mail + gewaehlter Plattform vorbelegt —
+      // dieselbe ehrliche Loesung wie zuvor am mailto-Knopf, jetzt am reference-genauen
+      // Formular. Kein Redirect zur Danke-Seite (mailto: loest keine Navigation aus).
+      const form = document.getElementById('waitlist-form');
+      if (form && form.hasAttribute('data-mailto-fallback')) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = (document.getElementById('email')).value.trim();
+          const platform = form.querySelector('input[name="platform"]:checked')?.value ?? '';
+          const to = form.getAttribute('data-mailto-email');
+          const body =
+            'Hallo,\n\nbitte setzt mich auf die Warteliste von FixedR.\n\n' +
+            `E-Mail: ${email}\nPlattform: ${platform}\nSprache: Deutsch\n`;
+          const href =
+            `mailto:${to}?subject=${encodeURIComponent('FixedR Warteliste')}&body=${encodeURIComponent(body)}`;
+          window.location.href = href;
+        });
+      }
+    </script>
+  )}
+
+</Base>
+
+<style>
+  /* FXR-1938: Einwilligung als Haken mit Fliesstext — die Feldlabel der Karte sind mono und
+     in Versalien, der Wortlaut der Einwilligung muss normal lesbar sein. */
+  .consent {
+    flex-direction: row !important; align-items: flex-start; gap: 10px !important;
+    font-family: var(--font-text); font-size: 13px; line-height: 1.5; letter-spacing: normal;
+    text-transform: none; color: var(--on-ink-muted); cursor: pointer;
+  }
+  .consent input[type='checkbox'] {
+    width: 18px; height: 18px; min-width: 18px; margin: 2px 0 0; padding: 0;
+    accent-color: var(--brand-on-ink); cursor: pointer;
+  }
+  .waitlist-card form[hidden] { display: none !important; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .status { margin: 0; min-height: 0; font-size: 13px; line-height: 1.5; color: var(--on-ink-muted); }
+  .status:empty { display: none; }
+  .status[data-state='error'] { color: #ff8a8a; }
+  .sent { display: flex; flex-direction: column; gap: 10px; outline: none; }
+  .sent[hidden] { display: none; }
+  .sent-title { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.02em; color: var(--on-ink); }
+  .sent-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--on-ink-muted); }
+  .sent-text strong { color: var(--on-ink); font-weight: 500; word-break: break-all; }
+  .sent-text a { color: var(--brand-on-ink); }
+</style>

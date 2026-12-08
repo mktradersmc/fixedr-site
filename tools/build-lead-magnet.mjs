@@ -1,6 +1,7 @@
 // FXR-45 — baut die Lead-Magnet-PDF aus der Druckseite `/lead-magnet/print`.
 //
-//   node tools/build-lead-magnet.mjs
+//   node tools/build-lead-magnet.mjs            → English guide (fixedr-guide.pdf)
+//   node tools/build-lead-magnet.mjs --lang=de  → German guide (fixedr-guide-de.pdf), FXR-3379
 //
 // Schritte: (1) Site bauen — außer `dist/` ist bereits frischer als `src/`, dann wird
 // der bestehende Bau genutzt (dieselbe Frische-Regel wie `tools/guards.mjs --dist`);
@@ -20,9 +21,23 @@ import http from 'node:http';
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const distDir = join(root, 'dist');
 const srcDir = join(root, 'src');
-const outPdf = join(root, 'public', 'downloads', 'fixedr-guide.pdf');
-const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const PRINT_PATH = '/lead-magnet/print';
+// FXR-3379: `--lang=de` prints the German print page to its own file. English stays the default.
+const langArg = process.argv.find((a) => a.startsWith('--lang='));
+const lang = langArg ? langArg.slice('--lang='.length) : 'en';
+if (lang !== 'en' && lang !== 'de') {
+  console.error(`build-lead-magnet ABGEBROCHEN: unbekannte Sprache "${lang}" (en | de).`);
+  process.exit(1);
+}
+const outPdf = join(root, 'public', 'downloads', lang === 'de' ? 'fixedr-guide-de.pdf' : 'fixedr-guide.pdf');
+// FXR-3379: Edge is not installed on every machine (measured 2026-12-08: this one has
+// Chrome only). Any Chromium takes the same flags, so the first one found is used.
+const BROWSER_CANDIDATES = [
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+];
+const EDGE = BROWSER_CANDIDATES.find((candidate) => existsSync(candidate)) ?? BROWSER_CANDIDATES[0];
+const PRINT_PATH = lang === 'de' ? '/de/lead-magnet/print' : '/lead-magnet/print';
 // Astro direkt über node_modules aufrufen statt über `npx` — auf Windows spawnt `npx.cmd`
 // zusätzlich eine cmd.exe-Ebene, deren Kindprozess ein `.kill()` auf den npx-Prozess
 // überlebt (genau das lief in der ersten Fassung dieses Skripts als Waisenprozess weiter).
@@ -112,7 +127,7 @@ function countPdfPages(buf) {
 
 async function main() {
   if (!existsSync(EDGE)) {
-    throw new Error(`Microsoft Edge nicht gefunden unter: ${EDGE}`);
+    throw new Error(`Kein Chromium-Browser gefunden (Edge oder Chrome): ${BROWSER_CANDIDATES.join(' | ')}`);
   }
 
   const srcExts = new Set(['.astro', '.md', '.mdx', '.ts', '.mjs', '.css', '.html', '.json']);
@@ -125,7 +140,7 @@ async function main() {
     console.log('build-lead-magnet: dist/ ist frisch genug — Bau wird wiederverwendet.');
   }
 
-  const printFile = join(distDir, 'lead-magnet', 'print.html');
+  const printFile = join(distDir, ...(lang === 'de' ? ['de'] : []), 'lead-magnet', 'print.html');
   if (!existsSync(printFile)) {
     throw new Error(`Gebaute Druckseite fehlt: ${printFile} — Bau unvollständig?`);
   }
@@ -149,7 +164,7 @@ async function main() {
     if (previewExited) throw new Error('astro preview ist vorzeitig beendet.');
 
     mkdirSync(join(root, 'public', 'downloads'), { recursive: true });
-    const tmpPdf = join(root, 'public', 'downloads', '.fixedr-guide.tmp.pdf');
+    const tmpPdf = join(root, 'public', 'downloads', `.fixedr-guide-${lang}.tmp.pdf`);
 
     // Eigenes, leeres Profilverzeichnis: verhindert, dass unser Headless-Aufruf über
     // Chromiums Single-Instance-Mechanik an ein bereits laufendes Edge (Michaels
@@ -160,7 +175,22 @@ async function main() {
     mkdirSync(profileDir, { recursive: true });
 
     console.log('build-lead-magnet: drucke mit Edge headless...');
-    run(
+    // FXR-3379 (measured 2026-12-08 with Chrome): the browser writes the complete PDF and
+    // then does not exit before the timeout. The verdict is taken from the artefact, as
+    // everywhere in this script: a file that ends with the PDF end marker is complete,
+    // whatever the process did afterwards. Anything else stays an error.
+    // A leftover of an earlier run must not be mistaken for the result of this one.
+    if (existsSync(tmpPdf)) unlinkSync(tmpPdf);
+    const printOnce = (fn) => {
+      try {
+        fn();
+      } catch (err) {
+        const complete = existsSync(tmpPdf) && readFileSync(tmpPdf).subarray(-1024).toString('latin1').includes('%%EOF');
+        if (!complete) throw err;
+        console.warn(`build-lead-magnet: Browser endete nicht sauber (${err.message.slice(0, 80)}…), die PDF ist aber vollständig geschrieben.`);
+      }
+    };
+    printOnce(() => run(
       EDGE,
       [
         '--headless=new',
@@ -174,9 +204,13 @@ async function main() {
         `${base}${PRINT_PATH}`,
       ],
       { timeout: 30000 }
-    );
+    ));
 
-    rmSync(profileDir, { recursive: true, force: true });
+    try {
+      rmSync(profileDir, { recursive: true, force: true });
+    } catch {
+      /* a browser that has not exited yet still holds its profile — it lies in the temp folder */
+    }
 
     if (!existsSync(tmpPdf)) {
       throw new Error('Edge hat keine PDF-Datei erzeugt.');
