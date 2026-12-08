@@ -2,14 +2,19 @@
 // Dynamisches R: die Risikogröße folgt einer Regel, die im Kontoprofil steht — nicht
 // einer Entscheidung im Moment. Die Regel wird BENANNT, nicht angedeutet: eine
 // Andeutung ließe offen, wer sie festlegt, und genau das ist der Punkt.
+// FXR-3379: wording follows the page language.
+const de = Astro.currentLocale === 'de';
 const lagen = [
-  { lage: 'in drawdown', wert: '0.25 %' },
+  { lage: de ? 'im Drawdown' : 'in drawdown', wert: '0.25 %' },
   { lage: 'normal', wert: '0.50 %', jetzt: true },
-  { lage: 'at target', wert: '0.75 %' },
+  { lage: de ? 'am Ziel' : 'at target', wert: '0.75 %' },
 ];
+const label = de
+  ? 'Das Risiko pro Trade folgt einer schriftlichen Regel für jeden Kontozustand'
+  : 'Risk per trade follows a written rule for each account state';
 ---
-<div class="rows" role="img" aria-label="Risk per trade follows a written rule for each account state">
-  <span class="row-label">rule · risk per trade</span>
+<div class="rows" role="img" aria-label={label}>
+  <span class="row-label">{de ? 'Regel · Risiko pro Trade' : 'rule · risk per trade'}</span>
   {lagen.map((l) => (
     <div class={l.jetzt ? 'row now' : 'row'}>
       <span>{l.lage}</span>

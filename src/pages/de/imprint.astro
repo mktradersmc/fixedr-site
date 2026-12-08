@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+// German counterpart of /imprint (FXR-3379). Still the PLACEHOLDER of publication gate G4:
+// the page needs Michael's decision on the imprint (address). The marker below is detected
+// by tools/deploy-gate.mjs and blocks the deploy for as long as it exists.
+---
+<Base title="Impressum" description="Impressum von fixedr.com." bare>
+  <PageHead eyebrow="Rechtliches">Impressum</PageHead>
+  <article class="post">
+  <div class="callout" data-blocker="WPAC26-PLACEHOLDER-DO-NOT-PUBLISH">
+    <p><strong>Platzhalter.</strong> Das Impressum (Anbieterkennzeichnung nach § 5 DDG) wird
+    ergänzt, bevor diese Website öffentlich wird. Dieser Stand dient nur der internen Durchsicht.</p>
+  </div>
+  </article>
+</Base>

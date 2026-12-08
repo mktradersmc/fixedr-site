@@ -4,6 +4,8 @@
 //
 // ⭐ Erst anlegen, dann zitieren: eine id ohne Eintrag in reifegrad.ts bricht den Bau.
 import { REIFEGRAD } from '../content/reifegrad';
+import { REIFEGRAD_NOTES_DE } from '../content/reifegrad.de';
+import { langOf, UI } from '../i18n';
 
 interface Props {
   id: string;
@@ -16,10 +18,13 @@ if (!entry) {
       `Erst dort eintragen, dann hier zitieren.`
   );
 }
-const LABEL: Record<string, string> = {
-  built: 'built',
-  'in-progress': 'in progress',
-  planned: 'planned',
-};
+// FXR-3379: label and note follow the page language. A German page without a German
+// note for a cited id breaks the build — same rule as a missing id.
+const lang = langOf(Astro.currentLocale);
+const LABEL: Record<string, string> = UI[lang].maturity;
+const note = lang === 'de' ? REIFEGRAD_NOTES_DE[id] : entry.note;
+if (lang === 'de' && entry.note && !note) {
+  throw new Error(`ReifegradChip: German note for "${id}" is missing in src/content/reifegrad.de.ts.`);
+}
 ---
-<span class={`reifegrad reifegrad-${entry.status}`} title={entry.note}>{LABEL[entry.status]}</span>
+<span class={`reifegrad reifegrad-${entry.status}`} title={note}>{LABEL[entry.status]}</span>

@@ -1,0 +1,15 @@
+---
+// German 404 (FXR-3379). A static host serves the root 404.html for unknown URLs; the
+// language redirect in Base.astro brings German visitors here.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+---
+<Base title="Nicht gefunden" description="Seite nicht gefunden." bare>
+  <PageHead eyebrow="-1R">
+    Diese Seite wurde ausgestoppt.
+    <Fragment slot="lede">Der Verlust ist begrenzt – genau darum geht es.</Fragment>
+  </PageHead>
+  <div class="wrap" style="text-align: center; padding: 48px 0;">
+    <a class="btn" href="/de">Zurück ins Cockpit</a>
+  </div>
+</Base>

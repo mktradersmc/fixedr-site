@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+// German counterpart of /privacy (FXR-3379). Still the PLACEHOLDER of publication gate G4;
+// the marker below blocks the deploy (tools/deploy-gate.mjs) for as long as it exists.
+---
+<Base title="Datenschutz" description="Datenschutzerklärung von fixedr.com." bare>
+  <PageHead eyebrow="Rechtliches">Datenschutz</PageHead>
+  <article class="post">
+  <div class="callout" data-blocker="WPAC26-PLACEHOLDER-DO-NOT-PUBLISH">
+    <p><strong>Platzhalter.</strong> Die endgültige Datenschutzerklärung wird ergänzt, bevor
+    diese Website öffentlich wird. Was schon feststeht und sich nicht ändert:</p>
+  </div>
+  <ul>
+    <li>Diese Website setzt keine Cookies und enthält weder Tracker von Dritten noch
+      Werbepixel. Deine Daten werden nie verkauft oder weitergegeben.</li>
+    <li>Alle Inhalte (Schriften, Bilder, Stile) kommen von dieser Domain – nichts wird von
+      Dritten geladen.</li>
+    <li>Die Warteliste arbeitet mit bestätigter Anmeldung (Double-Opt-in): Du stehst erst auf
+      der Liste, wenn du den Link in der Bestätigungsmail angeklickt hast. Der Link gilt
+      48 Stunden; unbestätigte Anmeldungen werden innerhalb eines Tages nach Ablauf gelöscht.</li>
+    <li>Zu jeder Anmeldung speichern wir deine E-Mail-Adresse, die Sprache, die Seite, auf der
+      du dich angemeldet hast, die Zeitpunkte von Anmeldung, Bestätigung und Abmeldung sowie die
+      Fassung des Einwilligungstexts, dem du zugestimmt hast. Keinen Namen, keine IP-Adresse.</li>
+    <li>Jede E-Mail enthält einen Link zur Abmeldung mit einem Klick. Nach der Abmeldung behalten
+      wir nur den Nachweis, dass du zugestimmt und dich abgemeldet hast (Adresse, Zeitpunkte,
+      Fassung der Einwilligung) – damit wir ihn vorlegen können und dir nicht wieder schreiben.</li>
+  </ul>
+
+  <div class="callout" data-blocker="WPAC26-PLACEHOLDER-DO-NOT-PUBLISH">
+    <p><strong>Platzhalter – Abschnitte, die vor der Veröffentlichung noch geschrieben werden:</strong></p>
+    <ul>
+      <li>[PLATZHALTER] Verantwortlicher: Name und Postanschrift (aus dem Impressum), Kontaktadresse für Datenschutzanfragen.</li>
+      <li>[PLATZHALTER] Zweck und Rechtsgrundlage der E-Mails an die Warteliste: Einwilligung, Art. 6 Abs. 1 lit. a DSGVO; Widerruf jederzeit, ohne dass die frühere Verarbeitung davon berührt wird.</li>
+      <li>[PLATZHALTER] Rechtsgrundlage und Dauer, für die der Nachweis über Einwilligung und Abmeldung nach dem Widerruf aufbewahrt wird.</li>
+      <li>[PLATZHALTER] Empfänger und Auftragsverarbeiter: der Hoster des Anmeldeservers und der Dienst, der die E-Mails versendet (Namen, Standorte, Verträge zur Auftragsverarbeitung, gegebenenfalls Übermittlungen außerhalb der EU).</li>
+      <li>[PLATZHALTER] Server-Logdateien der Website und des Anmeldeservers: was protokolliert wird und wie lange.</li>
+      <li>[PLATZHALTER] Deine Rechte (Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch) und wie du sie ausübst; Beschwerderecht bei einer Aufsichtsbehörde.</li>
+    </ul>
+  </div>
+  </article>
+</Base>
