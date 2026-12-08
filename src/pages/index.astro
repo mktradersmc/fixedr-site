@@ -141,8 +141,8 @@ const ergebnis = [
 // ── Preisblock nach E-C319 / E-C321 ─────────────────────────────────────────────────
 // Jede Stufe hat ALLE Funktionen; unterschieden wird nur die Zahl der gleichzeitig
 // handelbaren Konten und das, was daraus zwingend folgt (Verteilen auf mehrere Konten).
-// Basispreis nach E-C321, hoehere Stufen und Schwellen sind NICHT entschieden: sie stehen
-// als „to be announced" da, nicht als erfundene Zahl. Kein Preisanker mit Summe („ueber
+// Preise und Kontenzahlen nach E-C341 (Michael 2026-12-08): €29 · €59 · €99 im Monat
+// mit 1 · 5 · unbegrenzt Konten (FXR-3353 C1). Kein Preisanker mit Summe („ueber
 // 100") — nicht nachgemessen; genannt werden nur die Gattungen ohne Preis.
 // Stufennamen nach Kontenzahl, nicht „Basic" (klingt abgespeckt).
 const ersetzt = ['a charting subscription', 'a journal subscription', 'a replay subscription'];
@@ -163,14 +163,14 @@ const stufen = [
     konten: ['1 account at a time'],
   },
   {
-    name: 'A few accounts', preis: 'To be announced', einheit: '', offen: true,
+    name: 'A few accounts', preis: '€59', einheit: '/ month', offen: false,
     satz: 'Several accounts at once, at one firm or at several.',
-    konten: ['A few accounts at a time (number to be announced)', 'One order, distributed across your accounts'],
+    konten: ['5 accounts at a time', 'One order, distributed across your accounts'],
   },
   {
-    name: 'Many accounts', preis: 'To be announced', einheit: '', offen: true,
+    name: 'Many accounts', preis: '€99', einheit: '/ month', offen: false,
     satz: 'For running many accounts in parallel.',
-    konten: ['Many or unlimited accounts (to be decided)', 'One order, distributed across your accounts'],
+    konten: ['Unlimited accounts at a time', 'One order, distributed across your accounts'],
   },
 ];
 

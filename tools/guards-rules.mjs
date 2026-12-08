@@ -29,11 +29,13 @@ export const CLAIM_RULES = [
     // abgeloest und fallen wieder in die Regel. Jedes ANDERE Eurozeichen (andere Zahl,
     // Zahl vor dem Zeichen) bleibt gesperrt — so kann kein erfundener Stufenpreis und
     // kein Preisanker mit Summe unbemerkt auf die Seite kommen.
+    // E-C341 (Michael 2026-12-08): die drei Stufenpreise sind entschieden, €29 · €59 · €99
+    // (1 · 5 · unbegrenzt Konten); genau diese drei Betraege sind erlaubt (FXR-3353 C1).
     id: 'eurozeichen',
-    re: /€(?!29\b)/,
-    why: 'Eurozeichen außerhalb des einen erlaubten Preises €29 (E-C321; höhere Stufen offen)',
-    trips: ['39 € pro Monat', '€100 per month', '€199', '€19 / month', '€69 / month', '€290'],
-    passes: ['no currency signs anywhere', 'One account is listed at €29 / month'],
+    re: /€(?!(29|59|99)\b)/,
+    why: 'Eurozeichen außerhalb der drei entschiedenen Preise €29 · €59 · €99 (E-C341)',
+    trips: ['39 € pro Monat', '€100 per month', '€199', '€19 / month', '€49 / month', '€69 / month', '€79 / month', '€290', '€599'],
+    passes: ['no currency signs anywhere', 'One account is listed at €29 / month', '€59 / month', '€99 / month'],
   },
   {
     id: 'waehrungsbetrag',
