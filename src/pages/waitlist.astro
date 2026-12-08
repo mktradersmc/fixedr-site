@@ -116,6 +116,12 @@ const hasEndpoint = WAITLIST_ENDPOINT.length > 0;
 
   {hasEndpoint ? (
     <script>
+      // FXR-3079: Herkunft = Kanal-Link /s/<id>, wenn die Sitzung über einen kam, sonst diese Seite. Schlüssel und
+      // Muster wie SOURCE_KEY/SOURCE_PATTERN in src/channels.ts — dieses Skript steht in einem Ausdruck und wird
+      // deshalb wörtlich ausgeliefert (kein import möglich); tools/channels-check.mjs prüft die Gleichheit.
+      const channelSource = (() => {
+        try { const s = sessionStorage.getItem('fixedr.source') || ''; return /^\/s\/[a-z0-9-]{1,20}$/.test(s) ? s : null; } catch { return null; }
+      })();
       // FXR-1938: Anmeldung beim Lizenzserver. JSON, weil der Server den gezeigten Wortlaut
       // der Einwilligung mit seinem Register vergleicht.
       import { describeSignup, MESSAGES } from '../content/waitlist-antwort.mjs';
@@ -148,7 +154,7 @@ const hasEndpoint = WAITLIST_ENDPOINT.length > 0;
               consent: true,
               consentVersion: form.dataset.consentVersion,
               consentText: document.getElementById('consent-text')?.textContent ?? '',
-              source: window.location.pathname,
+              source: channelSource ?? window.location.pathname,
               website: (document.getElementById('website')).value,
             }),
           });

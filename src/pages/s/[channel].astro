@@ -1,0 +1,28 @@
+---
+// FXR-3079 — Quellen-Link je Kanal: /s/<id> merkt sich den Kanal (sessionStorage) und leitet weiter.
+// Ohne Skript greift der sichtbare Link; die Herkunft zählt dann als die Seite, auf der das Formular steht.
+import { CHANNELS, SOURCE_KEY } from '../../channels';
+
+export function getStaticPaths() {
+  return CHANNELS.map((channel) => ({ params: { channel: channel.id }, props: { channel } }));
+}
+
+const { channel } = Astro.props;
+const source = `/s/${channel.id}`;
+---
+<!DOCTYPE html>
+<html lang="en" data-channel-stub>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FixedR</title>
+    <script is:inline define:vars={{ key: SOURCE_KEY, source, target: channel.target }}>
+      try { sessionStorage.setItem(key, source); } catch (e) { /* Speicher gesperrt: Herkunft bleibt die Formularseite */ }
+      location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p><a href={channel.target}>Continue to FixedR</a></p>
+  </body>
+</html>
