@@ -25,6 +25,8 @@ interface ParsedSection {
 interface ParsedChapter {
   chapter: number;
   title: string;
+  /** FXR-3071 — `kind: "prologue"`: das Eroeffnungskapitel vor den acht (Echtzeit-Backtest); zaehlt nicht zu den acht. */
+  prologue: boolean;
   sections: ParsedSection[];
 }
 
@@ -69,7 +71,8 @@ function parseChapter(raw: string): ParsedChapter {
       const body = nl === -1 ? '' : p.slice(nl + 1);
       return { heading, html: paragraphsToHtml(body) };
     });
-  return { chapter: Number(chapterMatch[1]), title: titleMatch[1], sections };
+  const prologue = /kind:\s*"prologue"/.test(frontmatter);
+  return { chapter: Number(chapterMatch[1]), title: titleMatch[1], prologue, sections };
 }
 
 const rawModules = import.meta.glob('/src/content/lead-magnet/*.md', {
@@ -79,9 +82,13 @@ const rawModules = import.meta.glob('/src/content/lead-magnet/*.md', {
 }) as Record<string, string>;
 
 const parsedAll = Object.values(rawModules).map(parseChapter);
-const toc = parsedAll.find((c) => c.chapter === 0);
+const toc = parsedAll.find((c) => c.chapter === 0 && !c.prologue);
 if (!toc) throw new Error('00-inhalt.md (Inhaltsverzeichnis) fehlt unter src/content/lead-magnet/.');
-const chapters = parsedAll.filter((c) => c.chapter > 0).sort((a, b) => a.chapter - b.chapter);
+const chapters = parsedAll.filter((c) => c.chapter > 0 && !c.prologue).sort((a, b) => a.chapter - b.chapter);
+// FXR-3071 — hoechstens ein Eroeffnungskapitel; es steht vor den acht und traegt keine Nummer.
+const prologues = parsedAll.filter((c) => c.prologue);
+if (prologues.length > 1) throw new Error(`Hoechstens ein Eroeffnungskapitel erwartet, gefunden: ${prologues.length}.`);
+const prologue = prologues[0] ?? null;
 if (chapters.length !== 8) {
   throw new Error(`Erwartet 8 Kapitel, gefunden: ${chapters.length}.`);
 }
@@ -124,6 +131,12 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     <section class="page toc-page">
       <h2 class="section-label">Contents</h2>
       <ol class="toc">
+        {prologue && (
+          <li>
+            <span class="toc-num mono">—</span>
+            <span class="toc-title">{prologue.title}</span>
+          </li>
+        )}
         {chapters.map((ch) => (
           <li>
             <span class="toc-num mono">{pad2(ch.chapter)}</span>
@@ -143,10 +156,28 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
         today, in behavior, never by name.
       </p>
       <p>
-        Eight chapters, about 20 minutes end to end. Read them in order, or open the one
-        that matches what is happening on your account right now.
+        {prologue
+          ? 'A short opening chapter, then eight chapters, about 25 minutes end to end. Read them in order, or open the one that matches what is happening on your account right now.'
+          : 'Eight chapters, about 20 minutes end to end. Read them in order, or open the one that matches what is happening on your account right now.'}
       </p>
     </section>
+
+    {prologue && (
+      <section class="page chapter-page">
+        <div class="running-head mono">
+          {SITE_TITLE} · Before the eight
+        </div>
+        <h2 class="chapter-title">{prologue.title}</h2>
+        <div class="chapter-body">
+          {prologue.sections.map((sec) => (
+            <>
+              <h3>{sec.heading}</h3>
+              <Fragment set:html={sec.html} />
+            </>
+          ))}
+        </div>
+      </section>
+    )}
 
     {chapters.map((ch) => (
       <section class="page chapter-page">
