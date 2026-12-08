@@ -1,0 +1,10 @@
+# FixedR - security contact (RFC 9116)
+#
+# Found a vulnerability in FixedR Cockpit (desktop application, phone app), the FixedR license server
+# or this website? Please write to the address below. Describe what you found, how to reproduce it and
+# which version you used. Please do not test against other customers' accounts or data.
+# We confirm receipt within two working days and keep you informed until the issue is fixed.
+Contact: mailto:security@fixedr.com
+Expires: 2027-11-30T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://fixedr.com/.well-known/security.txt
