@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!--
+  FXR-3074 — Vorlage einer Newsletter-Ausgabe (HTML-Fassung, gleicher Inhalt wie issue-template.md).
+  Schlicht gehalten: eine Spalte, Systemschrift, keine Bilder, keine Zaehlpixel von uns, keine Kurzlinks.
+  [[...]] beim Setzen fuellen · {{ ... }} Platzhalter des Versanddienstes · [IMPRINT] bis FXR-3028.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[subject]]</title>
+</head>
+<body style="margin:0;padding:0;background:#f7f7f4;">
+<div style="display:none;max-height:0;overflow:hidden;">[[one sentence that is not the first sentence of the letter]]</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f7f4;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #dcdfe3;border-radius:6px;">
+<tr><td style="padding:28px 28px 8px 28px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#1c1f23;">
+<p style="margin:0 0 16px 0;">Hi,</p>
+<p style="margin:0 0 16px 0;">[[Opening paragraph — Michael, in his own words, two to four sentences.]]</p>
+
+<h2 style="font-size:18px;margin:28px 0 8px 0;">Rule Watch</h2>
+<ul style="margin:0 0 16px 0;padding-left:20px;">
+<li style="margin:0 0 8px 0;">[[approved Rule Watch line: firm — programme, rules, state, checked on, source]]</li>
+</ul>
+
+<h2 style="font-size:18px;margin:28px 0 8px 0;">Real time</h2>
+<p style="margin:0 0 16px 0;">[[One session from "The week, played through". In R, never in money.]]</p>
+
+<h2 style="font-size:18px;margin:28px 0 8px 0;">One rule, explained</h2>
+<p style="margin:0 0 16px 0;">[[One rule mechanic with one example in round numbers.]]</p>
+
+<h2 style="font-size:18px;margin:28px 0 8px 0;">Builder's note</h2>
+<p style="margin:0 0 16px 0;">[[Three sentences from Michael.]]</p>
+
+<p style="margin:24px 0 0 0;">Michael<br>Founder, FixedR</p>
+</td></tr>
+<tr><td style="padding:16px 28px 24px 28px;border-top:1px solid #dcdfe3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5f6670;">
+<p style="margin:0 0 8px 0;">You're getting this because you joined the waitlist on fixedr.com and confirmed your address. <a href="{{ unsubscribe }}" style="color:#5f6670;">Unsubscribe with one click</a>.</p>
+<p style="margin:0;">[IMPRINT] · FixedR is software, not investment advice. Trading involves risk of loss.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
