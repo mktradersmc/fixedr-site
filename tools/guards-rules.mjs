@@ -38,6 +38,37 @@ export const CLAIM_RULES = [
     passes: ['no currency signs anywhere', 'One account is listed at €29 / month', '€59 / month', '€99 / month'],
   },
   {
+    // FXR-3393 / E-C341 (Michael 2026-12-08: „die kontozahl RAUS"): die Zahl der
+    // gleichzeitig handelbaren Konten je Stufe ist nie kundensichtbar — weder auf den
+    // Preiskarten noch in Fliesstext (FAQ), in keiner Sprache. Gesperrt sind die Formen,
+    // in denen eine Stufe ihre Kontozahl nennt; Bedienbeispiele der Bildschirmzeichnungen
+    // („Place across 3 accounts", „Ein Ticket · drei Konten") bleiben erlaubt.
+    id: 'kontozahl',
+    re: /\b(?:\d+|one|five|unlimited|ein|eins|fünf|unbegrenzt\w*)\s+(?:accounts?|Kont(?:o|en))\s+(?:tradable\s+|handelbar\s+)?(?:at a time|at once|gleichzeitig|zugleich|parallel)\b|\bup to \d+ accounts?\b|\bbis zu \d+ Konten\b|\b1\s?[,·]\s?5\s?(?:,|·|and|und)\s?(?:unlimited|unbegrenzt)|['">✓]\s*(?:\d+|Unlimited|Unbegrenzt\w*)\s+(?:accounts?|Kont(?:o|en))\s*['"<]/i,
+    why: 'Kontozahl einer Stufe (E-C341: „die kontozahl RAUS" — nie kundensichtbar)',
+    trips: [
+      "konten: ['1 account at a time']",
+      'Unlimited accounts at a time',
+      'One account tradable at a time.',
+      '€29, €59 and €99 a month for 1, 5 and unlimited accounts',
+      "punkte: ['Up to 3 accounts', 'Payout protection']",
+      '<li><span class="hak">✓</span>1 account</li>',
+      "punkte: ['Unlimited accounts']",
+      '5 Konten gleichzeitig',
+      'bis zu 3 Konten',
+      '1 · 5 · unbegrenzt Konten',
+    ],
+    passes: [
+      'Place across 3 accounts',
+      'Send to 2 accounts',
+      '3 accounts · 2 configured',
+      'Ein Ticket · drei Konten',
+      'You choose how many accounts you trade at once.',
+      'Several accounts at once, at one firm or at several.',
+      'One order, distributed across your accounts',
+    ],
+  },
+  {
     id: 'waehrungsbetrag',
     re: /\d\s?(eur|usd|gbp|chf)\b/i,
     why: 'Währungsbetrag',

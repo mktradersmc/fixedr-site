@@ -141,10 +141,11 @@ const ergebnis = [
 // ── Preisblock nach E-C319 / E-C321 ─────────────────────────────────────────────────
 // Jede Stufe hat ALLE Funktionen; unterschieden wird nur die Zahl der gleichzeitig
 // handelbaren Konten und das, was daraus zwingend folgt (Verteilen auf mehrere Konten).
-// Preise und Kontenzahlen nach E-C341 (Michael 2026-12-08): €29 · €59 · €99 im Monat
-// mit 1 · 5 · unbegrenzt Konten (FXR-3353 C1). Kein Preisanker mit Summe („ueber
-// 100") — nicht nachgemessen; genannt werden nur die Gattungen ohne Preis.
-// Stufennamen nach Kontenzahl, nicht „Basic" (klingt abgespeckt).
+// Preise nach E-C341 (Michael 2026-12-08): €29 · €59 · €99 im Monat inklusive
+// Umsatzsteuer (FXR-3353 C1). Kein Preisanker mit Summe („ueber 100") — nicht
+// nachgemessen; genannt werden nur die Gattungen ohne Preis.
+// FXR-3393: Stufennamen Basic · Advanced · Pro (E-C341), die Kontozahl steht auf
+// keiner Karte („die kontozahl RAUS"); der Waechter-Eintrag `kontozahl` sperrt sie.
 const ersetzt = ['a charting subscription', 'a journal subscription', 'a replay subscription'];
 const inJederStufe = [
   'Mandatory stop, position size from your risk',
@@ -158,19 +159,19 @@ const inJederStufe = [
 ];
 const stufen = [
   {
-    name: 'One account', preis: '€29', einheit: '/ month', offen: false,
-    satz: 'One account tradable at a time.',
-    konten: ['1 account at a time'],
+    name: 'Basic', preis: '€29', einheit: '/ month incl. VAT', offen: false,
+    satz: '',
+    konten: [],
   },
   {
-    name: 'A few accounts', preis: '€59', einheit: '/ month', offen: false,
+    name: 'Advanced', preis: '€59', einheit: '/ month incl. VAT', offen: false,
     satz: 'Several accounts at once, at one firm or at several.',
-    konten: ['5 accounts at a time', 'One order, distributed across your accounts'],
+    konten: ['One order, distributed across your accounts'],
   },
   {
-    name: 'Many accounts', preis: '€99', einheit: '/ month', offen: false,
+    name: 'Pro', preis: '€99', einheit: '/ month incl. VAT', offen: false,
     satz: 'For running many accounts in parallel.',
-    konten: ['Unlimited accounts at a time', 'One order, distributed across your accounts'],
+    konten: ['One order, distributed across your accounts'],
   },
 ];
 
@@ -599,7 +600,7 @@ const bekommst = [
           <div class="karte">
             <span class="zeile"><span class="name">{p.name}</span></span>
             <span class:list={['preis', p.offen && 'offen']}><b>{p.preis}</b>{p.einheit && <span>{p.einheit}</span>}</span>
-            <span class="satz">{p.satz}</span>
+            {p.satz && <span class="satz">{p.satz}</span>}
             <ul>
               <li><span class="hak">✓</span>Everything in the list above</li>
               {p.konten.map((x) => <li><span class="hak">✓</span>{x}</li>)}
