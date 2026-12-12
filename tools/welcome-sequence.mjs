@@ -34,11 +34,15 @@ export const FOOTER = [
   '[IMPRINT] · FixedR is software, not investment advice. Trading involves risk of loss.',
 ];
 
+/** FXR-3400: Zeilenenden neutral lesen — ein Arbeitsbaum mit core.autocrlf=true liefert CRLF, sonst LF; die Pruefung sieht immer LF. */
+export const toLf = (text) => text.replace(/\r\n/g, '\n');
+const readText = (file) => toLf(readFileSync(file, 'utf8'));
+
 export function parseMail(source) {
-  const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(source);
+  const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(toLf(source));
   if (!m) return null;
   const head = {};
-  for (const line of m[1].split(/\r?\n/)) {
+  for (const line of m[1].split('\n')) {
     const kv = /^(\w+):\s*(.*)$/.exec(line);
     if (kv) head[kv[1]] = kv[2].replace(/^"(.*)"$/, '$1');
   }
@@ -105,7 +109,7 @@ export function checkSequence(mails, { final = false, html = null } = {}) {
     if (!/\n\s*Michael(\n|$)/.test(`\n${m.body.split(/\n/).slice(-3).join('\n')}`)) add('sequence.sender', `${where}: must end with Michael`);
     for (const f of checkIssue(textOf(m), { final })) add(f.rule, `${where}: ${f.detail}`);
     if (html && html[m.mail] !== undefined) {
-      if (html[m.mail].replace(/\r\n/g, '\n') !== htmlOf(m)) add('html.inSync', `${where}: html/mail-${m.mail}.html differs from the .md — run build`);
+      if (toLf(html[m.mail]) !== htmlOf(m)) add('html.inSync', `${where}: html/mail-${m.mail}.html differs from the .md — run build`);
       for (const f of checkIssue(html[m.mail], { final })) add(f.rule, `${where} (html): ${f.detail}`);
     } else if (html) add('html.inSync', `${where}: html/mail-${m.mail}.html missing — run build`);
   }
@@ -120,14 +124,14 @@ export function checkSequence(mails, { final = false, html = null } = {}) {
 }
 
 function readMails() {
-  return readdirSync(DIR).filter((n) => /^mail-\d\.md$/.test(n)).sort().map((n) => parseMail(readFileSync(path.join(DIR, n), 'utf8')));
+  return readdirSync(DIR).filter((n) => /^mail-\d\.md$/.test(n)).sort().map((n) => parseMail(readText(path.join(DIR, n))));
 }
 
 function readHtml(mails) {
   const out = {};
   for (const m of mails) {
     const f = path.join(HTML_DIR, `mail-${m.mail}.html`);
-    if (existsSync(f)) out[m.mail] = readFileSync(f, 'utf8');
+    if (existsSync(f)) out[m.mail] = readText(f);
   }
   return out;
 }
@@ -172,6 +176,15 @@ function rotprobe() {
   const htmlHit = checkSequence(good, { html: { ...readHtml(good), 3: '<p>stale</p>' } }).some((f) => f.rule === 'html.inSync');
   console.log(`${htmlHit ? 'rot wie erwartet' : 'FEHLT'}  html.inSync`);
   if (!htmlHit) bad += 1;
+  // FXR-3400: dieselbe Strecke als CRLF-Ausspielung (Quellen und HTML) muss genauso gruen sein wie mit LF.
+  const lfSources = readdirSync(DIR).filter((n) => /^mail-\d\.md$/.test(n)).sort().map((n) => readText(path.join(DIR, n)));
+  const crlf = (t) => t.replace(/\n/g, '\r\n');
+  const crlfMails = lfSources.map((t) => parseMail(crlf(t)));
+  const crlfHtml = Object.fromEntries(Object.entries(readHtml(good)).map(([k, v]) => [k, crlf(v)]));
+  const crlfFindings = checkSequence(crlfMails, { html: crlfHtml });
+  const crlfSame = JSON.stringify(crlfMails) === JSON.stringify(good);
+  console.log(`${!crlfFindings.length && crlfSame ? 'gruen wie erwartet' : 'ROT'}  crlf.neutral`);
+  if (crlfFindings.length || !crlfSame) { report(crlfFindings); bad += 1; }
   const finalHit = checkSequence(good, { final: true }).some((f) => f.rule === 'final.placeholders');
   console.log(`${finalHit ? 'rot wie erwartet' : 'FEHLT'}  final.placeholders`);
   if (!finalHit) bad += 1;
