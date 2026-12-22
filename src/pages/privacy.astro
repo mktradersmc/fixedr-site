@@ -1,50 +1,126 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-// ⚠️ PLATZHALTER — Publikations-Gate G4: Die finale Datenschutzerklärung hängt vom
-// Warteliste-Dienst-Entscheid (E-C132) und vom Hosting ab. Der Marker unten blockiert
-// den Deploy (tools/deploy-gate.mjs), solange er existiert.
+import { PROVIDER, CONTACT_EMAIL } from '../provider';
+// Privacy policy of fixedr.com. Structure and wording follow the TAOW website privacy notice
+// (theartofwriting-web/content/gen/legal.en.mjs), facts come from fixedr-server/BETRIEB.md
+// and from the live nginx setup of the test server (log rotation). Controller: src/provider.ts.
+// E-C161: "no third-party trackers" rather than "does not track you" - the own funnel
+// measurement (waitlist, source link) must not contradict the sentence.
 ---
 <Base title="Privacy" description="Privacy policy for fixedr.com." bare>
   <PageHead eyebrow="Legal">Privacy</PageHead>
   <article class="post">
-  {/* HTML-Kommentare überleben den Astro-Build NICHT — der Marker muss als Attribut in dist/ ankommen */}
-  <div class="callout" data-blocker="WPAC26-PLACEHOLDER-DO-NOT-PUBLISH">
-    <p><strong>Placeholder.</strong> The final privacy policy is added before this site goes
-    public. What is already decided and will not change:</p>
-  </div>
-  <ul>
-    {/* E-C161: „keine Fremd-Tracker" statt „trackt dich nicht" — die eigene
-        Funnel-Messung (Warteliste, Quellen-Link) darf den Satz nicht widerlegen. */}
-    <li>This site sets no cookies, carries no third-party trackers and no advertising
-      pixels. Your data is never sold or shared.</li>
-    <li>All assets (fonts, images, styles) are served from this domain — nothing is loaded
-      from third parties.</li>
-    {/* FXR-1938: die Anmeldung speichert die Herkunftsseite JE Adresse — der fruehere Satz
-        „a count, not a profile, not tied to an identity" stimmte damit nicht mehr. */}
-    <li>The waitlist uses a confirmed signup (double opt-in): you are on the list only after
-      you click the link in the confirmation e-mail. The link is valid for 48 hours;
-      unconfirmed signups are deleted within a day after it expires.</li>
-    <li>For each signup we store your e-mail address, the language, the page you signed up
-      on, the time of signup, confirmation and unsubscribe, and the version of the consent
-      text you agreed to. No name, no IP address.</li>
-    <li>Every e-mail carries a one-click unsubscribe link. After you unsubscribe we keep only
-      the record that you agreed and unsubscribed (address, times, consent version), so that
-      we can show it and do not write to you again.</li>
-  </ul>
+    <p>
+      In short: this site sets no cookies, carries no third-party trackers and no advertising
+      pixels, and loads no fonts, scripts or images from other servers. Your data is never sold.
+      What is processed is the server log, your data if you join the waitlist, and your e-mail if
+      you write to us.
+    </p>
 
-  {/* FXR-1938: Abschnitte, die die Anmeldung braucht und die NICHT erfunden werden duerfen.
-      Jeder ist als Platzhalter markiert; der Marker oben haelt den Deploy weiter auf. */}
-  <div class="callout" data-blocker="WPAC26-PLACEHOLDER-DO-NOT-PUBLISH">
-    <p><strong>Placeholder — sections still to be written before publication:</strong></p>
+    <h2>1 &middot; Controller</h2>
+    <address>
+      {PROVIDER.name}<br />
+      {PROVIDER.street}<br />
+      {PROVIDER.postcodeCity}<br />
+      {PROVIDER.country}
+    </address>
+    <p>
+      Privacy questions and requests:
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. No data protection officer has been
+      appointed, as there is no legal obligation to do so.
+    </p>
+
+    <h2>2 &middot; Visiting the website (server log)</h2>
+    <p>
+      When you open a page, the web server processes the data your browser transmits: IP address,
+      time, the address requested, the referring page, browser identification and the server&rsquo;s
+      response. We need this to deliver the page and to detect faults and attacks. The legal basis
+      is our legitimate interest in a secure, working service (Art. 6 (1) (f) GDPR). The access
+      log is rotated daily and the rotated files are deleted after 14 rotations.
+    </p>
+    <p>
+      All assets of the site (fonts, images, styles) are served from this domain; nothing is loaded
+      from third parties.
+    </p>
+    <p>
+      The site and the signup service run on a virtual server operated by us, located in the
+      United States. Your request therefore reaches a server outside the EU/EEA. The same server
+      holds the data described in section 3.
+    </p>
+
+    <h2>3 &middot; Waitlist and e-mails</h2>
+    <p>
+      If you join the waitlist, we store your e-mail address, the language, the page you signed up
+      on, the time of signup, confirmation and unsubscribe, and the version and wording of the
+      consent text you agreed to. No name and no IP address are stored with the signup.
+    </p>
+    <p>
+      The waitlist uses a confirmed signup (double opt-in): we first send one confirmation e-mail,
+      and you are on the list only after you click the link in it. The link is valid for 48 hours;
+      unconfirmed signups are deleted within a day after it expires.
+    </p>
+    <p>
+      We write to you about your seat in the founders circle and the launch, and occasionally about
+      the topics of the guide and about FixedR. Every e-mail carries a one-click unsubscribe link.
+      We do not measure opens or clicks.
+    </p>
+    <p>
+      <strong>Legal basis.</strong> Your consent, Art. 6 (1) (a) GDPR. You can withdraw it at any
+      time with one click on the unsubscribe link in any e-mail, or with a message to
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. The withdrawal does not affect the
+      processing carried out before it. We then stop writing to you.
+    </p>
+    <p>
+      <strong>Proof of consent.</strong> After you unsubscribe we keep only the record that you
+      agreed and unsubscribed (address, times, version of the consent text), so that we can show it
+      and do not write to you again. The legal basis is our legitimate interest in being able to
+      prove consent and to defend against claims, Art. 6 (1) (f) GDPR; we keep the record only for
+      as long as we need it for this purpose.
+    </p>
+    <p>
+      <strong>Contact by e-mail.</strong> If you write to us, we process your address and your
+      message in order to answer (Art. 6 (1) (b) or (f) GDPR) and delete the correspondence when the
+      matter is settled and no statutory retention duty applies.
+    </p>
+
+    <h2>4 &middot; Recipients and processors</h2>
     <ul>
-      <li>[PLACEHOLDER] Controller: name and postal address (from the imprint), contact e-mail for privacy requests.</li>
-      <li>[PLACEHOLDER] Purpose and legal basis of the waitlist e-mails: consent, Art. 6(1)(a) GDPR; withdrawal at any time without affecting earlier processing.</li>
-      <li>[PLACEHOLDER] Legal basis for keeping the proof of consent and unsubscribe after withdrawal, and for how long.</li>
-      <li>[PLACEHOLDER] Recipients and processors: the host of the signup server and the provider that sends the e-mails (names, locations, data processing agreements, transfers outside the EU if any).</li>
-      <li>[PLACEHOLDER] Server log files of the website and the signup server: what is logged, for how long.</li>
-      <li>[PLACEHOLDER] Your rights (access, rectification, erasure, restriction, portability, objection) and how to use them; right to lodge a complaint with a supervisory authority.</li>
+      <li>
+        <strong>Hosting of the site and the signup service:</strong> the server described in
+        section 2, operated by us, United States.
+      </li>
+      <li>
+        <strong>Sending of transactional e-mails</strong> (confirmation, unsubscribe and account
+        e-mails): Resend (Plus Five Five, Inc., San Francisco, USA), as our processor. The address
+        and the content of the e-mail are transferred to the USA.
+      </li>
+      <li>
+        <strong>Newsletter list:</strong> Brevo (Sendinblue SAS, Paris, France), as our processor.
+        After you confirm, your e-mail address, the language, the page you signed up on and the
+        version and time of your consent are passed to Brevo; an unsubscribe is synchronised in
+        both directions. Brevo&rsquo;s own double opt-in is not used.
+      </li>
     </ul>
-  </div>
+    <p>
+      Where data is transferred to a country outside the EU/EEA, this takes place on the basis of
+      an adequacy decision of the European Commission or of standard contractual clauses. We do not
+      pass your data on to anyone else.
+    </p>
+
+    <h2>5 &middot; Your rights</h2>
+    <p>
+      You have the right to access your data, to have it corrected or deleted, to have its
+      processing restricted, to data portability, and to object to processing based on legitimate
+      interest (Art. 15 to 21 GDPR). You can withdraw consent at any time with effect for the
+      future. An e-mail to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is enough.
+    </p>
+    <p>
+      You also have the right to lodge a complaint with a data protection supervisory authority,
+      for example the one where you live or work.
+    </p>
+
+    <h2>6 &middot; No automated decision-making</h2>
+    <p>No automated decision-making and no profiling take place on this website.</p>
   </article>
 </Base>

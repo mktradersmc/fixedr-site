@@ -1,17 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-// ⚠️ PLATZHALTER — Publikations-Gate G4: Diese Seite braucht Michaels Impressums-Entscheid
-// (Adresse!). Der Marker unten wird von tools/deploy-gate.mjs erkannt und VERWEIGERT den
-// Deploy, solange er existiert. Marker erst entfernen, wenn das echte Impressum drinsteht.
+import { PROVIDER, CONTACT_EMAIL } from '../provider';
+// Provider identification pursuant to Section 5 DDG, structured like the TAOW legal notice
+// (theartofwriting-web/content/gen/legal.en.mjs). Provider details: src/provider.ts.
+// No phone number and no VAT ID are held for this provider, so neither is shown.
 ---
 <Base title="Imprint" description="Imprint / legal notice for fixedr.com." bare>
   <PageHead eyebrow="Legal">Imprint</PageHead>
   <article class="post">
-  {/* HTML-Kommentare überleben den Astro-Build NICHT — der Marker muss als Attribut in dist/ ankommen */}
-  <div class="callout" data-blocker="WPAC26-PLACEHOLDER-DO-NOT-PUBLISH">
-    <p><strong>Placeholder.</strong> The legal notice (provider identification pursuant to
-    § 5 DDG) is added before this site goes public. This build is for local review only.</p>
-  </div>
+    <h2>Information under Section 5 DDG (German Digital Services Act)</h2>
+    <address>
+      {PROVIDER.name}<br />
+      {PROVIDER.street}<br />
+      {PROVIDER.postcodeCity}<br />
+      {PROVIDER.country}
+    </address>
+
+    <h2>Contact</h2>
+    <p>E-mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+
+    <h2>Responsible for content under Section 18 (2) MStV</h2>
+    <p>{PROVIDER.responsible}</p>
+
+    <h2>Consumer dispute resolution</h2>
+    <p>
+      We are neither willing nor obliged to take part in dispute resolution proceedings before a
+      consumer arbitration board.
+    </p>
+
+    <h2>Liability for content and links</h2>
+    <p>
+      The content of this site has been prepared with care. The providers of external sites we link
+      to are responsible for their content; if we learn of an infringement, we remove the link.
+    </p>
   </article>
 </Base>
