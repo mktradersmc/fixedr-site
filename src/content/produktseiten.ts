@@ -72,7 +72,7 @@ export const SEITEN: Record<string, Produktseite> = {
           },
           {
             "b": "Flatten time.",
-            "t": "Enforced on the account it belongs to, not remembered separately by you."
+            "t": "Watched on the account it belongs to and shown to you in time, not remembered separately by you."
           },
           {
             "b": "Before, not after.",
@@ -133,7 +133,7 @@ export const SEITEN: Record<string, Produktseite> = {
       {
         "h2": "What still depends on the broker",
         "ps": [
-          "The stop itself sits with the broker, not with us. If FixedR were to go offline, an order already placed with a stop attached still closes where it was set — the software watches and enforces the rule, it does not stand between your stop and the market."
+          "The stop itself sits with the broker, not with us. If FixedR were to go offline, an order already placed with a stop attached still closes where it was set — the software watches the rule and warns you, it does not stand between your stop and the market."
         ]
       }
     ]
@@ -462,7 +462,7 @@ export const SEITEN: Record<string, Produktseite> = {
       {
         "h2": "Notes, and the part that never gets automated",
         "ps": [
-          "Below the fields there is a plain-text note, for whatever the automatic part left out — why you actually took the trade, what the session felt like. Nothing enforces a structure there; the format is your own words.",
+          "Below the fields there is a plain-text note, for whatever the automatic part left out — why you actually took the trade, what the session felt like. Nothing prescribes a structure there; the format is your own words.",
           "Journaling usually fails for a boring reason: it is work that happens after the trade, exactly when there is the least appetite for it. A journal that fills itself is the one still there after four weeks."
         ]
       }
@@ -662,15 +662,15 @@ export const SEITEN: Record<string, Produktseite> = {
   // FXR-1765: drei Seiten nach Stand November 2026, gleiches Muster wie oben.
   "protection": {
     "eyebrow": "The trade",
-    "h1": "Your firm's rules, enforced where the order executes.",
+    "h1": "Your firm's rules, watched where the order executes.",
     "tabs": [
       "Guard",
       "Rules",
       "News"
     ],
     "chrom": "guard active · rules per account",
-    "lede": "A prop firm's programme is a list of limits, and each account has its own copy of it. The guard holds that list for every account and enforces it in the terminal itself, at the place the order is executed.",
-    "claim": "A rule you have to remember is a rule you will eventually break. The guard remembers it for you, on every account, and tells you when it is not running.",
+    "lede": "A prop firm's programme is a list of limits, and each account has its own copy of it. The guard holds that list for every account and watches it in the terminal itself, at the place the order is executed. When a rule is at risk it shows you the numbers and asks you to confirm.",
+    "claim": "A rule you have to remember is a rule you will eventually break. The guard remembers it for you, on every account, warns you before you break it, and tells you when it is not running.",
     "bloecke": [
       {
         "h2": "The programme's rules, per account",
@@ -693,9 +693,9 @@ export const SEITEN: Record<string, Produktseite> = {
         ]
       },
       {
-        "h2": "Enforced in the terminal",
+        "h2": "Watched in the terminal",
         "ps": [
-          "In MetaTrader, the FixedR Expert Advisor runs inside the terminal and enforces the rules there — where the order is executed, not in a window beside it. For NinjaTrader the same is built."
+          "In MetaTrader, the FixedR Expert Advisor runs inside the terminal and watches the rules there — where the order is executed, not in a window beside it. For NinjaTrader the same is built."
         ]
       },
       {
@@ -731,7 +731,7 @@ export const SEITEN: Record<string, Produktseite> = {
       {
         "h2": "A net, not a guarantor",
         "ps": [
-          "The guard enforces the rules it knows, on the accounts it is running on. It is a net, not a guarantor: it does not decide your trades, and the stop that holds a position still sits with the broker."
+          "The guard watches the rules it knows, on the accounts it is running on, and warns you with the numbers. You can still send the order after confirming; only your firm or broker can reject it. It is a net, not a guarantor: it does not decide your trades, and the stop that holds a position still sits with the broker."
         ]
       }
     ]

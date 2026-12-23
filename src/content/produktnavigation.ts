@@ -199,7 +199,7 @@ export const BANNER_LANES: BannerLane[] = [
       {
         "icon": "ladder",
         "title": "Protection",
-        "text": "Drawdown, daily loss and news windows, enforced in the terminal",
+        "text": "Drawdown, daily loss and news windows, watched in the terminal",
         "slug": "protection"
       },
       {
