@@ -8,8 +8,8 @@ const shot = shotIn('de');
 
 export const OVERVIEW_DE: DocOverview = {
   title: 'Was FixedR tut',
-  description: 'Die FixedR Docs: was du einstellst, was du siehst und was du entscheidest. Ein Trade auf viele Konten, Warnung vor dem Senden, Handy-App, Journal, Charts.',
-  lead: 'Für Trader mit mehreren Konten bei mehreren Firmen. Du setzt Entry und Stop einmal. FixedR rechnet je Konto die Größe aus deinem Risiko in R und den Regeln der Firma, und warnt mit Zahlen, bevor die Order rausgeht.',
+  description: 'Die FixedR Docs: was du einstellst, was du siehst und was du entscheidest. Geordnet nach Üben, Ausführen und Messen.',
+  lead: 'Hier steht, was du in FixedR einstellst, was du dann siehst und was du selbst entscheidest. Geordnet wie die Arbeit: üben, ausführen, messen.',
   html: `<p>Ein Challenge-Konto, Grundrisiko 0,50 % je Trade. Das Konto steht bei +2,40 %. So liest sich der nächste Trade im Programm:</p>
 ${shot('risk', 'Risiko eines Kontos für den nächsten Trade', { cls: 'wide' })}
 ${calc('Zahlen aus der Aufnahme · Beispieldaten', [['Grundrisiko', '0,50 %'], ['Konto steht über +1 %', '0,75 %'], ['gerundet auf ganze Kontrakte', '3 Kontrakte'], ['Risiko dieses Trades', '0,60 %']])}
@@ -41,9 +41,9 @@ ${shot('steps', 'Risiko nach Kontostand in Stufen, darunter die Bremsen', { cls:
 <p>Je Firma legst du fest, an wen jeder Trade geht: an alle Konten, reihum an ein Konto oder reihum an mehrere. Verbietet die Firma das Kopieren, bleibt ein Konto je Trade.</p>
 ${shot('firm', 'Verteilung in der Firma: alle Konten, ein Konto reihum oder mehrere reihum', { cls: 'wide' })}
 <p>Was daraus folgt, siehst du, bevor es zählt: die nächsten Trades, je Konto mit Risiko. Die Vorschau lässt sich durchspielen. Stell einen Trade auf Gewinn oder Verlust, und die folgenden rechnen sich neu.</p>` },
-      { id: 'platforms', h: 'Zwei Plattformen, ein Ticket', html: `
+      { id: 'platforms', h: 'Zwei Plattformen, ein Orderfenster', html: `
 <p>MetaTrader 5 und NinjaTrader 8, CFD und Futures. Eine Order kann an Konten auf beiden Plattformen gehen.</p>
-<p>Liest du EURUSD und führst im 6E-Future aus, schaltest du im Orderticket „Verknüpftes Instrument handeln“ ein. Umgekehrt notierte Paare wie USDJPY und 6J gehen damit noch nicht.</p>
+<p>Liest du EURUSD und führst im 6E-Future aus, schaltest du im Orderfenster „Verknüpftes Instrument handeln“ ein. Umgekehrt notierte Paare wie USDJPY und 6J gehen damit noch nicht.</p>
 <p>Der Stop liegt beim Broker, nicht bei uns. Limit- und Stop-Einstiege, die in NinjaTrader noch warten, hält das FixedR-Add-on auf deinem Rechner. NinjaTrader muss dafür laufen.</p>` },
       { id: 'lifecycle', h: 'Wenn ein Konto zu Ende ist', html: `
 <p>Du entfernst das Konto. Sein Terminal wird beendet, Trades und Statistik bleiben erhalten. Wieder einschalten lässt es sich nicht.</p>` },
@@ -51,7 +51,7 @@ ${shot('firm', 'Verteilung in der Firma: alle Konten, ein Konto reihum oder mehr
 <ul>
 <li>Kein Trade-Copier, der einen Trade blind wiederholt, ohne das Regelwerk des Kontos zu kennen.</li>
 <li>Kein Bot und keine Signale. Jeden Trade setzt du selbst.</li>
-<li>Kein Raten: Ein Konto ohne zugeordnetes Programm bekommt keinen Trade, die anderen schon.</li>
+<li>Kein Raten. Ein Konto, dem kein Programm zugeordnet ist, bekommt keinen Trade. Die anderen schon.</li>
 </ul>` },
     ],
   },
@@ -73,7 +73,7 @@ ${shot('firm', 'Verteilung in der Firma: alle Konten, ein Konto reihum oder mehr
         ['Stop vorhanden', 'FixedR', 'Ohne Stop geht keine Order raus'],
       ]) },
       { id: 'see', h: 'Was du siehst', html: `
-<p>Im Orderticket steht je Konto: das Risiko dieses Trades in Prozent, die Größe in Kontrakten oder Lots und wie viel bis Tagesverlust und Gesamtverlust bleibt. Die Ansicht „Konten“ zeigt dazu den Stand und den Abstand zum Ziel.</p>
+<p>Im Orderfenster steht je Konto: das Risiko dieses Trades in Prozent, die Größe in Kontrakten oder Lots und wie viel bis Tagesverlust und Gesamtverlust bleibt. Die Ansicht „Konten“ zeigt dazu den Stand und den Abstand zum Ziel.</p>
 ${shot('risk', 'Risiko und Abstand zu den Grenzen eines Kontos', { cls: 'wide' })}
 ${calc('Beispiel · Zahlen aus der Aufnahme', [['Risiko dieses Trades', '0,60 %'], ['Tagesverlust, noch frei', '2,00 %'], ['Gesamtverlust, noch frei', '4,00 %'], ['Bis zum Ziel', '3,60 %'], ['Ergebnis', 'keine Warnung']])}
 <p>Passt der Trade nicht in den freien Raum, gilt deine Einstellung: FixedR verkleinert ihn oder sendet ihn für dieses Konto nicht.</p>` },
@@ -91,9 +91,7 @@ ${shot('limits', 'Eigene Grenzen eines Kontos', { cls: 'wide' })}
 <li><b>Die erreichte Grenze der Firma.</b> Ist Tagesverlust oder Gesamtverlust erreicht, nimmt das Konto keinen Trade mehr an.</li>
 <li><b>Firma und Broker.</b> Was sie ablehnen, lehnen sie weiter ab. Daran ändert FixedR nichts.</li>
 </ul>
-${limit('Grenze der Zusage', 'Eine Warnung ist ein Netz, kein Garant. Sie rechnet mit dem Stand, den FixedR von der Plattform bekommt, und verhindert keinen Verlust.')}` },
-      { id: 'scope', h: 'Was diese Seite nicht beschreibt', html: `
-<p>Die Docs erklären, was du einstellst, was du siehst und was daraufhin geschieht. Rechenwege und die innere Reihenfolge der Prüfungen gehören nicht dazu.</p>` },
+${limit('Was wir nicht zusagen', 'Eine Warnung ist ein Netz, mehr nicht. Sie rechnet mit dem Stand, den FixedR von deiner Plattform bekommt. Einen Verlust verhindert sie nicht.')}` },
     ],
   },
 
@@ -129,8 +127,8 @@ ${limit('Grenze der Zusage', 'Eine Warnung ist ein Netz, kein Garant. Sie rechne
   journal: {
     title: 'Journal, das sich selbst füllt',
     nav: 'Journal',
-    description: 'Der Plan steht im Orderticket, das Ergebnis im Trade. Beides liegt im Journal, ohne dass du etwas tippst.',
-    lead: 'Ein Journal, das Tippen verlangt, wird eine Woche lang geführt. Dieses entsteht aus der Order: Der Plan steht im Orderticket, das Ergebnis im Trade.',
+    description: 'Der Plan steht im Orderfenster, das Ergebnis im Trade. Beides liegt im Journal, ohne dass du etwas tippst.',
+    lead: 'Ein Journal, das Tippen verlangt, wird eine Woche lang geführt. Dieses entsteht aus der Order: Der Plan steht im Orderfenster, das Ergebnis im Trade.',
     figure: shot('journal', 'Journal-Übersicht eines Monats in R', { cls: 'wide' }),
     sections: [
       { id: 'automatic', h: 'Was von selbst entsteht', html: `
@@ -185,7 +183,7 @@ ${shot('journal-trade', 'Durchsicht eines Trades: Aufnahme im Chart, daneben die
 <p>Zehn Anordnungen, vom Einzelchart bis zum Raster. Jede Kachel hat ihr eigenes Symbol, ihren Zeitrahmen und ihre Indikatoren. Zeitrahmen, Fadenkreuz und Bildlauf kannst du koppeln. Weitere Fenster legst du auf andere Monitore.</p>` },
       { id: 'trade', h: 'Den Trade im Chart führen', html: `
 <p>Mit dem Long- und Short-Werkzeug zeichnest du Einstieg, Stop und Ziel. Am offenen Trade ziehst du Stop und Ziel, setzt den Stop auf Einstieg oder schließt einen Teil.</p>
-<p>Willst du dich davor schützen, nachzufassen, eröffnest du mit „Set and Forget“. Danach lässt sich höchstens noch der Stop auf Einstieg setzen.</p>` },
+<p>Drehst du am laufenden Trade mehr, als ihm guttut, eröffnest du mit „Set and Forget“. Danach lässt sich höchstens noch der Stop auf Einstieg setzen.</p>` },
     ],
   },
 
@@ -193,7 +191,7 @@ ${shot('journal-trade', 'Durchsicht eines Trades: Aufnahme im Chart, daneben die
     title: 'Planung am Chart',
     nav: 'Planung',
     description: 'Die Woche mit ihren Nachrichten sehen, bevor sie beginnt, und Pläne je Symbol anlegen.',
-    lead: 'Eine Handelswoche hat eine Form, die du vorher kennst: wann Nachrichten kommen und welche Tage ruhig sind. Die Planung legt sie unter deine Charts.',
+    lead: 'Wann die Nachrichten kommen und welche Tage ruhig sind, weißt du, bevor die Woche anfängt. Die Planung legt das unter deine Charts.',
     figure: shot('week', 'Wochenkalender mit den wichtigen Veröffentlichungen je Tag', { cls: 'wide', cap: 'Wochenkalender' }),
     sections: [
       { id: 'plan', h: 'Einen Plan anlegen', html: `
@@ -261,8 +259,8 @@ ${shot('journal-trade', 'Durchsicht eines Trades: Aufnahme im Chart, daneben die
   'replay-and-backtest': {
     title: 'Replay und Backtest',
     nav: 'Replay und Backtest',
-    description: 'Vergangene Kurse Kerze für Kerze handeln, mit Ergebnissen in R. Zum Üben, nicht als Hauptsache.',
-    lead: 'FixedR ist kein Backtest-Werkzeug. Zum Üben ist trotzdem alles da: Du handelst vergangene Kurse wie live, und die Zukunft bleibt verdeckt.',
+    description: 'Vergangene Kurse handeln, als wären sie live, mit Ergebnissen in R. Auf Wunsch mit laufender Uhr und den Regeln einer Challenge.',
+    lead: 'Üben heißt hier: Du handelst vergangene Kurse, als wären sie live. Was danach kommt, bleibt verdeckt, und das Ergebnis steht in R.',
     sections: [
       { id: 'modes', h: 'Zwei Arten', html: table(['', 'Backtest', 'Echtzeit-Simulation'], [
         ['Uhr', 'anhalten, eine Kerze weiter, einen Schritt zurück', 'läuft durch, ohne Pause und ohne Rücksprung, 1× bis 60×'],
@@ -295,7 +293,7 @@ ${calc('Risiko 0,50 % je Trade', [['Stop getroffen', '−1 R · −0,50 %'], ['A
       { id: 'no-money', h: 'Warum kein Geld auf dem Schirm steht', html: `
 <p>FixedR zeigt Ergebnisse in R und Prozent. Einen Geldmodus oder einen Schalter dafür gibt es nicht. Drei Gründe:</p>
 <ul>
-<li><b>Deine Firma misst in Prozent.</b> Drawdown, Tagesverlust, Ziel und Konsistenz sind Anteile des Kontos. Was zählt, ist dein Abstand dazu.</li>
+<li><b>Deine Limits sind Anteile des Kontos.</b> Ob die Firma bei Drawdown, Tagesverlust und Ziel Prozent schreibt oder einen Betrag: Was zählt, ist dein Abstand dazu.</li>
 <li><b>Ein Betrag sagt nichts darüber, ob er angemessen ist.</b> Nach dem Wechsel auf ein größeres Konto fehlt dir der Maßstab. In R bleibt er derselbe.</li>
 <li><b>Ein laufender Betrag wird zur Miete, zum Abendessen, zum Gehalt.</b> Genau dann verschiebst du Stops. Die Zahl hilft dir bei keiner Entscheidung, denn dein Risiko kennst du schon.</li>
 </ul>
@@ -303,7 +301,7 @@ ${calc('Risiko 0,50 % je Trade', [['Stop getroffen', '−1 R · −0,50 %'], ['A
       { id: 'chips', h: 'Ist das nicht wie Casino-Chips?', html: `
 <p>Nein. Ein Chip versteckt das Risiko: kein festgelegter Verlust, der nächste Einsatz ist immer möglich. R legt das Risiko fest, bevor es den Trade gibt. Das Geld verschwindet vom Schirm, das Risiko steht darauf.</p>` },
       { id: 'process', h: 'Vier Fragen an deine Strategie', html: `
-<p>FixedR gibt dir keine Strategie vor. Es hält Platz für deine Antworten auf vier Fragen:</p>
+<p>Eine Strategie bekommst du von FixedR nicht. Du bekommst den Ort, an dem du vier Fragen an deine eigene beantwortest:</p>
 <ol>
 <li><b>Was genau ist meine Strategie?</b> Als Schritte, nicht als Gefühl.</li>
 <li><b>Erkenne ich mein Setup zuverlässig?</b> Vor dem Trade, nicht danach.</li>
@@ -325,14 +323,14 @@ ${calc('Risiko 0,50 % je Trade', [['Stop getroffen', '−1 R · −0,50 %'], ['A
 ${shot('new-account', 'Neues Konto: Firma, Programm, Plattform und Name', { cls: 'wide' })}
 <p>Erkennt FixedR die Firma eines Kontos nicht, fragt es dich. Bis dahin bekommt das Konto keinen Trade.</p>` },
       { id: 'firms', h: 'Welche Firmen es gibt', html: `
-<p>Gepflegt werden Apex, FTMO, IQ Capital und Lucid, je Firma mit ihren Programmen. Weitere sind in Vorbereitung. Wir pflegen die Regelwerke und liefern Änderungen aus. Was eine Firma nicht nennt, steht im Programm als „nicht belegt“ da.</p>` },
+<p>Apex, FTMO, IQ Capital und Lucid, je Firma mit ihren Programmen. Für andere Firmen gibt es noch kein Regelwerk. Wir pflegen die vier und liefern Änderungen nach. Was eine Firma nicht nennt, steht im Programm als „nicht belegt“ da.</p>` },
       { id: 'target', h: 'Ziel erreicht', html: `
 <p>Erreicht ein Challenge-Konto sein Gewinnziel, schließt FixedR die offenen Trades. Das ist voreingestellt. Ausschalten kannst du es nach einer Rückfrage.</p>` },
       { id: 'closing', h: 'Zwangsschluss und Nacht', html: `
 <p>Nennt die Firma eine Uhrzeit, zu der alles geschlossen sein muss, schließt FixedR die Positionen rechtzeitig und nimmt bis zur nächsten Sitzung keine neuen an. Verbietet die Firma das Halten, ohne eine Uhrzeit zu nennen, sagt FixedR dir das. Dann achtest du selbst darauf.</p>` },
       { id: 'payout', h: 'Vor der Auszahlung', html: `
 <p>Auf Wunsch schließt FixedR ein Konto, sobald es alle Bedingungen für die Auszahlung erfüllt, und warnt vor jedem weiteren Trade. So verspielst du nicht, was schon verdient ist. Voreingestellt ist das nicht.</p>` },
-      { id: 'limits', h: 'Was du wissen solltest', html: limit('Grenze der Zusage', 'Firmen ändern ihre Regeln. Maßgeblich ist immer, was deine Firma schreibt. Fehlt etwas oder stimmt etwas nicht, sag uns Bescheid.') },
+      { id: 'limits', h: 'Was du wissen solltest', html: limit('Was wir nicht zusagen', 'Firmen ändern ihre Regeln. Maßgeblich ist immer, was deine Firma schreibt. Fehlt etwas oder stimmt etwas nicht, sag uns Bescheid.') },
     ],
   },
 
@@ -357,7 +355,7 @@ ${shot('new-account', 'Neues Konto: Firma, Programm, Plattform und Name', { cls:
       { id: 'trade', h: 'Der erste Trade', html: `
 <ol class="steps">
 <li>Mit einem Testkonto im Testmodus beginnen. So siehst du den ganzen Weg bis ins Journal.</li>
-<li>Einstieg und Stop im Chart setzen. Größe und Risiko je Konto stehen im Orderticket.</li>
+<li>Einstieg und Stop im Chart setzen. Größe und Risiko je Konto stehen im Orderfenster.</li>
 <li>Den Raum bis zu den Grenzen ansehen und senden.</li>
 </ol>` },
       { id: 'guides', h: 'Anleitungen im Programm', html: `
