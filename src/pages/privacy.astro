@@ -12,7 +12,7 @@ import { PROVIDER, CONTACT_EMAIL } from '../provider';
       In short: this site sets no cookies, carries no third-party trackers and no advertising
       pixels, and loads no fonts, scripts or images from other servers. Your data is never sold.
       What is processed is the server log, your data if you join the waitlist, and your e-mail if
-      you write to us. What the application sends with the licence check is in section 4.
+      you write to us.
     </p>
 
     <h2>1 &middot; Controller</h2>
@@ -81,36 +81,7 @@ import { PROVIDER, CONTACT_EMAIL } from '../provider';
       matter is settled and no statutory retention duty applies.
     </p>
 
-    {/* ENTWURF, FXR-3988/FXR-4048 (2026-12-24): nicht live, bevor Michael zustimmt. Beschreibt die App NACH der Anpassung auf FXR-4048
-        (Abdruecke nur gehandelter Konten); vorher sendet sie je eingerichtetem Konto einen. Der Marker unten laesst
-        tools/deploy-gate.mjs jede Veroeffentlichung verweigern, solange die Luecke offen ist. */}
-    <Fragment set:html={"<!-- WPAC26-PLACEHOLDER-DO-NOT-PUBLISH: open gap in section 4 -->"} />
-    <h2 id="licence-check">4 &middot; Licence check in the application</h2>
-    <p>
-      FixedR checks your licence when it starts and about every hour after that. What goes to our
-      licence server is your licence key, a random ID of your installation, the version of the
-      application, the time, and one fingerprint for each account you trade on.
-    </p>
-    <p>
-      Until your licence is confirmed for the first time, and during the trial, one fingerprint goes
-      along for each broker account you have set up, plus up to three fingerprints of your computer.
-      They are made from an ID of the hardware, an ID of the Windows installation and a random ID.
-    </p>
-    <p>
-      The fingerprint of an account is a long string of characters, made from platform, server and
-      account number (without the server for NinjaTrader). The account number itself is not sent, and
-      neither are balance, positions or trades. A fingerprint is not anonymous: someone who tries out
-      platform, server and possible account numbers could match it to an account.
-    </p>
-    <p>
-      We need the fingerprints to count your trading accounts and to tell whether an account or a
-      computer has already used the trial. The server keeps the fingerprints of the trial for 730
-      days. It stores fingerprints of your trading accounts only if your licence has a limit on the
-      number of accounts.
-    </p>
-    <p><strong>[OPEN: how long the fingerprints of trading accounts are kept has not been decided yet.]</strong></p>
-
-    <h2>5 &middot; Recipients and processors</h2>
+    <h2>4 &middot; Recipients and processors</h2>
     <ul>
       <li>
         <strong>Hosting of the site and the signup service:</strong> the server described in
@@ -134,7 +105,7 @@ import { PROVIDER, CONTACT_EMAIL } from '../provider';
       pass your data on to anyone else.
     </p>
 
-    <h2>6 &middot; Your rights</h2>
+    <h2>5 &middot; Your rights</h2>
     <p>
       You have the right to access your data, to have it corrected or deleted, to have its
       processing restricted, to data portability, and to object to processing based on legitimate
@@ -146,6 +117,6 @@ import { PROVIDER, CONTACT_EMAIL } from '../provider';
       for example the one where you live or work.
     </p>
 
-    <h2>7 &middot; No automated decision-making</h2>
+    <h2>6 &middot; No automated decision-making</h2>
     <p>No automated decision-making and no profiling take place on this website.</p>
 </TextPage>

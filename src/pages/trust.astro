@@ -15,7 +15,7 @@ import ReifegradChip from '../components/ReifegradChip.astro';
   <div class="two">
     <div><b>Stays on your machine</b><ul><li>Broker connections, market data, order execution, your journal, account
         configuration and trading history — the whole working system.</li></ul></div>
-    <div><b>Leaves the machine</b><ul><li>Your FixedR account (e-mail address and password) with the licence check, fingerprints of accounts (during the trial also of your computer), and the
+    <div><b>Leaves the machine</b><ul><li>Your FixedR account (e-mail address and password) with the licence check, and the
         allocation step that decides account order and per-account risk when a trade goes to
         several accounts at once.</li>
         <li>An automatic error report when the application hits a fault, and the check for updates.</li>
@@ -43,13 +43,7 @@ import ReifegradChip from '../components/ReifegradChip.astro';
   <p>
     Your FixedR account is an e-mail address and a password you choose on the registration
     page; the licence belongs to that account, and every start checks it, so registration,
-    sign-in and the licence check need an internet connection. With every licence check goes one
-    fingerprint for each account you trade on, made from platform, server and account number (without the
-    server for NinjaTrader). Until the licence is confirmed for the first time, and during the trial, it is
-    one for each broker account you have set up, plus up to three fingerprints of your computer. The account
-    number itself is not sent. A fingerprint is not anonymous, because it could be matched to an
-    account by trial and error; <a href="/privacy#licence-check">the details are in the privacy policy</a>.
-    The allocation step sends the
+    sign-in and the licence check need an internet connection. The allocation step sends the
     account IDs and risk percentages a distribution decision needs. None of this carries a
     price, a symbol or a trade.
     <ReifegradChip id="local-only" /> The server never learns what you trade.

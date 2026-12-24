@@ -115,7 +115,8 @@ for (const [width, theme] of [[1440, 'light'], [1440, 'dark'], [390, 'light'], [
     const problems = [];
     page.on('pageerror', (e) => problems.push(`script error: ${e.message}`));
     page.on('console', (m) => { if (m.type() === 'error') problems.push(`console: ${m.text()}`); });
-    page.on('requestfailed', (r) => problems.push(`request failed: ${r.url()}`));
+    // A request cut off by going to the next page (late picture on a busy machine) is no missing file: that one answers with 404 below.
+    page.on('requestfailed', (r) => { if (r.failure()?.errorText !== 'net::ERR_ABORTED') problems.push(`request failed: ${r.url()} ${r.failure()?.errorText}`); });
     page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()}: ${r.url()}`); });
     for (const route of routes.filter((r) => isGerman(r) === (lang === 'de'))) {
       problems.length = 0;
