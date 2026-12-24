@@ -5,94 +5,110 @@
 // mapping is a prefix, not a table. `tools/i18n-check.mjs` proves that parity on dist/.
 export type Lang = 'en' | 'de';
 
-export const LANGS: Lang[] = ['en', 'de'];
-
 /** `Astro.currentLocale` → Lang. Anything unknown is English, the default locale. */
 export const langOf = (locale: string | undefined): Lang => (locale === 'de' ? 'de' : 'en');
 
-/** `/product` → `/de/product` for German; English paths stay as they are. */
+/** `/docs` → `/de/docs` for German; English paths stay as they are. */
 export const localizePath = (path: string, lang: Lang): string => {
   if (lang === 'en') return path;
-  if (path === '/') return '/de';
-  // Anchors and absolute downloads keep working: only site-internal page paths get the prefix.
-  return `/de${path}`;
+  return path === '/' ? '/de' : `/de${path}`;
 };
 
-/** `/de/product` → `/product`, `/de` → `/`. English paths are returned unchanged. */
+/** `/de/docs` → `/docs`, `/de` → `/`. English paths are returned unchanged. */
 export const stripLocale = (path: string): string => {
   if (path === '/de') return '/';
-  if (path.startsWith('/de/')) return path.slice(3);
-  return path;
+  return path.startsWith('/de/') ? path.slice(3) : path;
 };
 
-/** Strings of the shared chrome: header, footer, layouts, small components. */
+/**
+ * `Astro.url.pathname` → language-neutral page path. During the build the pathname carries `.html`
+ * (`build.format: 'file'`), so the ending is cut before anything is compared or linked.
+ */
+export const neutralPath = (pathname: string): string =>
+  stripLocale(pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/');
+
+/** Strings of the shared frame: header, footer, layouts, small components. */
 export const UI = {
   en: {
+    claim: 'The trading environment for prop traders',
     homeLabel: 'FixedR home',
-    logoAlt: 'FixedR — trade calm. by design.',
-    navProduct: 'Product',
-    navMethodology: 'Methodology',
+    skip: 'Skip to content',
+    navLabel: 'Main navigation',
+    menuLabel: 'Menu',
+    themeLabel: 'Light or dark',
+    langSwitchLabel: 'Language',
+    navOneTrade: 'One trade, many accounts',
+    navPricing: 'Pricing',
     navTrust: 'Trust',
-    navManifesto: 'Manifesto',
     navFaq: 'FAQ',
     navBlog: 'Blog',
-    langSwitchLabel: 'Language',
-    cta: 'Join the waitlist',
-    footerBrand: 'The trading environment for prop-firm accounts. Windows, local-first: your trading data stays on your machine.',
     navHelp: 'Help',
-    footerProduct: 'Product',
-    footerFeatures: 'Features',
-    footerRead: 'Read',
-    footerLegal: 'Legal',
+    waitlist: 'Waitlist',
     footerImprint: 'Imprint',
     footerPrivacy: 'Privacy',
+    disclaimerShort: 'No bot, no signals, no promise of profit. Trading is risky.',
     footerDisclaimer:
-      'FixedR is a local-first Windows application. It places orders through your own MetaTrader or NinjaTrader installation and does not hold accounts, funds or market data. Nothing on this site is investment advice. Prop-firm names are used to describe compatibility and belong to their owners.',
+      'FixedR is a Windows application. It places orders through your own MetaTrader or NinjaTrader installation and holds no accounts, funds or market data. Nothing on this site is investment advice. Prop-firm names describe compatibility and belong to their owners.',
     footerNoTrack: 'This site sets no cookies and loads nothing from third parties.',
+    captured: 'Captured in FixedR · sample data',
+    capturedGerman: 'Captured in FixedR, German interface · sample data',
     maturity: { built: 'built', 'in-progress': 'in progress', planned: 'planned' },
-    featurePre: 'Product /',
-    keepReading: 'Keep reading',
-    allPagesKicker: 'All eleven',
-    allPagesTitle: 'Everything the cockpit does',
-    notOpenYet: 'FixedR is not open for sign-up yet.',
+    moved: 'This page has moved.',
+    movedTo: 'Continue to',
     blogInThisPost: 'In this post',
     blogReadingTime: (minutes: number) => `Reading time · about ${minutes} minutes`,
     blogAllPosts: '← All posts',
-    blogJoin: 'Join the FixedR waitlist',
+    blogKeepReading: 'Keep reading',
     blogRead: 'Read →',
+    joinTitle: 'FixedR is not open yet.',
+    joinText: 'Leave your address. You get a message as soon as you can install it.',
+    docsSearch: 'Search',
+    docsSearchEmpty: 'Nothing found.',
+    docsSearchFailed: 'The search could not be loaded. Please reload the page.',
+    docsContents: 'Contents',
+    docsOnThisPage: 'On this page',
+    docsBack: 'Back',
+    docsNext: 'Next',
   },
   de: {
+    claim: 'Die Trading-Umgebung für Prop-Trader',
     homeLabel: 'FixedR Startseite',
-    logoAlt: 'FixedR — Trade Calm. By Design.',
-    navProduct: 'Produkt',
-    navMethodology: 'Methodik',
+    skip: 'Zum Inhalt springen',
+    navLabel: 'Hauptnavigation',
+    menuLabel: 'Menü',
+    themeLabel: 'Hell oder dunkel',
+    langSwitchLabel: 'Sprache',
+    navOneTrade: 'Ein Trade, viele Konten',
+    navPricing: 'Preise',
     navTrust: 'Vertrauen',
-    navManifesto: 'Manifest',
     navFaq: 'FAQ',
     navBlog: 'Blog',
-    langSwitchLabel: 'Sprache',
-    cta: 'Auf die Warteliste',
-    footerBrand: 'Die Trading-Umgebung für Prop-Firm-Konten. Windows, Local-first: Deine Trading-Daten bleiben auf deinem Rechner.',
     navHelp: 'Hilfe',
-    footerProduct: 'Produkt',
-    footerFeatures: 'Funktionen',
-    footerRead: 'Lesen',
-    footerLegal: 'Rechtliches',
+    waitlist: 'Warteliste',
     footerImprint: 'Impressum',
     footerPrivacy: 'Datenschutz',
+    disclaimerShort: 'Kein Bot, keine Signale, kein Gewinnversprechen. Trading ist riskant.',
     footerDisclaimer:
-      'FixedR ist eine Local-first-Anwendung für Windows. Sie platziert Orders über deine eigene MetaTrader- oder NinjaTrader-Installation und verwahrt weder Konten noch Gelder noch Marktdaten. Nichts auf dieser Website ist Anlageberatung. Namen von Prop Firms beschreiben die Kompatibilität und gehören ihren Inhabern.',
+      'FixedR ist eine Anwendung für Windows. Sie platziert Orders über deine eigene MetaTrader- oder NinjaTrader-Installation und verwahrt weder Konten noch Gelder noch Marktdaten. Nichts auf dieser Website ist Anlageberatung. Namen von Prop Firms beschreiben die Kompatibilität und gehören ihren Inhabern.',
     footerNoTrack: 'Diese Website setzt keine Cookies und lädt nichts von Dritten.',
+    captured: 'Aufnahme aus FixedR · Beispieldaten',
+    capturedGerman: 'Aufnahme aus FixedR · Beispieldaten',
     maturity: { built: 'gebaut', 'in-progress': 'in Arbeit', planned: 'geplant' },
-    featurePre: 'Produkt /',
-    keepReading: 'Weiterlesen',
-    allPagesKicker: 'Alle elf',
-    allPagesTitle: 'Alles, was das Cockpit kann',
-    notOpenYet: 'Für FixedR kannst du dich noch nicht anmelden.',
+    moved: 'Diese Seite ist umgezogen.',
+    movedTo: 'Weiter zu',
     blogInThisPost: 'In diesem Beitrag',
     blogReadingTime: (minutes: number) => `Lesezeit · etwa ${minutes} Minuten`,
     blogAllPosts: '← Alle Beiträge',
-    blogJoin: 'Auf die FixedR-Warteliste',
+    blogKeepReading: 'Weiterlesen',
     blogRead: 'Lesen →',
+    joinTitle: 'FixedR ist noch nicht offen.',
+    joinText: 'Trag dich ein. Du bekommst eine Nachricht, sobald du es installieren kannst.',
+    docsSearch: 'Suchen',
+    docsSearchEmpty: 'Nichts gefunden.',
+    docsSearchFailed: 'Die Suche konnte nicht geladen werden. Bitte lade die Seite neu.',
+    docsContents: 'Inhalt',
+    docsOnThisPage: 'Auf dieser Seite',
+    docsBack: 'Zurück',
+    docsNext: 'Weiter',
   },
 } as const;

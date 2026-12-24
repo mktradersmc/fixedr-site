@@ -1,6 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
+import TextPage from '../../layouts/TextPage.astro';
 import { PROVIDER, CONTACT_EMAIL } from '../../provider';
 // German counterpart of /privacy (FXR-3379): faithful translation of src/pages/privacy.astro
 // (state of commit 1c15de2). Facts come from fixedr-server/BETRIEB.md and the nginx setup of
@@ -11,9 +10,7 @@ import { PROVIDER, CONTACT_EMAIL } from '../../provider';
 const COUNTRY_DE: Record<string, string> = { Germany: 'Deutschland' };
 const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
 ---
-<Base title="Datenschutz" description="Datenschutzerklärung von fixedr.com." bare>
-  <PageHead eyebrow="Rechtliches">Datenschutz</PageHead>
-  <article class="post">
+<TextPage title="Datenschutz" description="Datenschutzerklärung von fixedr.com." crumb="Rechtliches" h1="Datenschutz">
     <p>
       Kurz gesagt: Diese Website setzt keine Cookies, enthält keine Tracker von Dritten und keine
       Werbepixel und lädt keine Schriften, Skripte oder Bilder von anderen Servern. Deine Daten
@@ -66,7 +63,7 @@ const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
       gilt 48 Stunden; unbestätigte Anmeldungen werden innerhalb eines Tages nach Ablauf gelöscht.
     </p>
     <p>
-      Wir schreiben dir zu deinem Platz im Gründerkreis und zum Start, gelegentlich auch zu den
+      Wir schreiben dir zum Start, gelegentlich auch zu den
       Themen des Leitfadens und zu FixedR. Jede E-Mail enthält einen Link zur Abmeldung mit einem
       Klick. Öffnungen und Klicks messen wir nicht.
     </p>
@@ -132,5 +129,4 @@ const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
 
     <h2>6 &middot; Keine automatisierte Entscheidungsfindung</h2>
     <p>Auf dieser Website findet keine automatisierte Entscheidungsfindung und kein Profiling statt.</p>
-  </article>
-</Base>
+</TextPage>

@@ -1,0 +1,7 @@
+---
+import { langOf, UI } from '../i18n';
+interface Props { id: string }
+const t = UI[langOf(Astro.currentLocale)];
+const { id } = Astro.props;
+---
+<div class="search" role="search"><label class="sr" for={id}>{t.docsSearch}</label><input id={id} type="search" placeholder={t.docsSearch} autocomplete="off" /><div class="results" aria-live="polite"></div></div>

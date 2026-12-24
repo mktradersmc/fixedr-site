@@ -1,0 +1,143 @@
+---
+// Docs frame in the approved design B (FXR-3988): contents on the left, text, headings on the right.
+import '../styles/shared.css';
+import '../styles/docs.css';
+import SiteHead from '../components/SiteHead.astro';
+import Logo from '../components/Logo.astro';
+import Switches from '../components/Switches.astro';
+import DocsSearch from '../components/DocsSearch.astro';
+import { langOf, localizePath, UI } from '../i18n';
+import { docs, docHref, GROUPS } from '../docs';
+
+interface Props { title: string; description: string; current?: string; headings: { id: string; h: string }[] }
+const { title, description, current, headings } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = UI[lang];
+const l = (href: string) => localizePath(href, lang);
+const set = docs(lang);
+const FOOT: [string, string][] = [['/trust', t.navTrust], ['/faq', t.navFaq], ['/blog', t.navBlog], ['/hilfe', t.navHelp], ['/imprint', t.footerImprint], ['/privacy', t.footerPrivacy]];
+---
+<!doctype html>
+<html lang={lang} data-lang={lang} data-theme="light">
+  <head><SiteHead title={title} description={description} /></head>
+  <body class="docs-page">
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="top"><div class="top-in">
+      <button type="button" class="menu-btn" data-toggle-menu aria-expanded="false" aria-controls="docs-contents" aria-label={t.docsContents}>≡</button>
+      <a class="brand" href={l('/')} aria-label={t.homeLabel}><Logo /></a><a class="brand-docs" href={docHref(lang)}>DOCS</a>
+      <DocsSearch id="docs-search" />
+      <div class="top-tools"><Switches /><a class="btn primary" href={l('/waitlist')}>{t.waitlist}</a></div>
+    </div></header>
+    <div class="scrim" data-close-menu></div>
+    <div class="frame">
+      <nav class="side" id="docs-contents" aria-label={t.docsContents}>
+        <DocsSearch id="docs-search-side" />
+        <h4>Start</h4>
+        <a href={docHref(lang)} aria-current={current ? undefined : 'page'}>{lang === 'de' ? 'Überblick' : 'Overview'}</a>
+        <a href={`${l('/')}#pricing`}>{t.navPricing}</a>
+        {GROUPS.map((g) => (<>
+          <h4>{g[lang]}</h4>
+          {g.slugs.map((slug) => <a href={docHref(lang, slug)} aria-current={slug === current ? 'page' : undefined}>{set[slug].nav}</a>)}
+        </>))}
+      </nav>
+      <main class="main" id="main"><div class="col docs-head">
+        <slot />
+        <footer class="foot">
+          <p>FixedR · {t.disclaimerShort}</p>
+          <p>{FOOT.map(([href, label], i) => <>{i > 0 && ' · '}<a href={l(href)}>{label}</a></>)}</p>
+        </footer>
+      </div></main>
+      <aside class="toc" aria-label={t.docsOnThisPage}><h4>{t.docsOnThisPage}</h4><div class="toc-list">{headings.map((s) => <a href={`#${s.id}`} set:html={s.h} />)}</div></aside>
+    </div>
+    <div id="docs-search-config" hidden data-index={l('/docs/search.json')} data-empty={t.docsSearchEmpty} data-failed={t.docsSearchFailed}></div>
+    <script>
+      // ── Search over all docs pages: every word must occur; a hit in the heading counts most. ──
+      type Entry = { t: string; p: string; u: string; x: string };
+      const config = document.getElementById('docs-search-config')!.dataset;
+      let loading: Promise<Entry[]> | null = null;
+      const load = () => (loading ??= fetch(config.index!).then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<Entry[]>;
+      }).catch((error) => { loading = null; throw error; }));
+      const fold = (s: string) => s.toLowerCase();
+      const find = (entries: Entry[], query: string) => {
+        const words = fold(query).split(/\s+/).filter(Boolean);
+        return entries
+          .map((e) => {
+            const title = fold(e.t), rest = fold(`${e.p} ${e.x}`);
+            let score = 0;
+            for (const w of words) {
+              if (title.startsWith(w)) score += 6;
+              else if (title.includes(w)) score += 4;
+              else if (rest.includes(w)) score += 1;
+              else return { e, score: 0 };
+            }
+            return { e, score };
+          })
+          .filter((h) => h.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 10)
+          .map((h) => h.e);
+      };
+      const snippet = (e: Entry, query: string) => {
+        const at = fold(e.x).indexOf(fold(query).split(/\s+/)[0]);
+        const from = Math.max(0, at - 34);
+        return `${from > 0 ? '… ' : ''}${e.x.slice(from, from + 96)} …`;
+      };
+      for (const box of document.querySelectorAll<HTMLElement>('.search')) {
+        const input = box.querySelector('input')!;
+        const list = box.querySelector<HTMLElement>('.results')!;
+        const close = () => list.classList.remove('open');
+        const note = (text: string) => { const p = document.createElement('p'); p.textContent = text; list.replaceChildren(p); list.classList.add('open'); };
+        const run = async () => {
+          const query = input.value.trim();
+          if (query.length < 2) return close();
+          let entries: Entry[];
+          try { entries = await load(); } catch { return note(config.failed!); }
+          if (input.value.trim() !== query) return;
+          const hits = find(entries, query);
+          if (!hits.length) return note(config.empty!);
+          list.replaceChildren(...hits.map((e) => {
+            const a = document.createElement('a');
+            a.href = e.u;
+            const where = document.createElement('small');
+            where.textContent = e.p;
+            const text = document.createElement('span');
+            text.textContent = snippet(e, query);
+            a.append(where, e.t, text);
+            return a;
+          }));
+          list.classList.add('open');
+        };
+        input.addEventListener('focus', () => { load().catch(() => {}); run(); });
+        input.addEventListener('input', run);
+        box.addEventListener('keydown', (event) => {
+          const items = [...list.querySelectorAll('a')];
+          const at = items.indexOf(document.activeElement as HTMLAnchorElement);
+          if (event.key === 'Escape') { close(); input.blur(); }
+          else if (event.key === 'ArrowDown' && items.length) { event.preventDefault(); items[Math.min(at + 1, items.length - 1)].focus(); }
+          else if (event.key === 'ArrowUp' && at >= 0) { event.preventDefault(); (at === 0 ? input : items[at - 1]).focus(); }
+          else if (event.key === 'Enter' && document.activeElement === input && items[0]) items[0].click();
+        });
+        document.addEventListener('click', (event) => {
+          const target = event.target as HTMLElement;
+          if (!box.contains(target) || target.closest('.results a')) close();
+        });
+      }
+
+      // ── Mark the section being read ──
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc-list a')];
+      const heads = links.map((a) => document.getElementById(a.hash.slice(1))).filter((h): h is HTMLElement => !!h);
+      if (heads.length) {
+        const spy = () => {
+          let current = 0;
+          heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= 120) current = i; });
+          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = heads.length - 1;
+          links.forEach((a, i) => a.classList.toggle('on', i === current));
+        };
+        addEventListener('scroll', spy, { passive: true });
+        spy();
+      }
+    </script>
+  </body>
+</html>

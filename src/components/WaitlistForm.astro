@@ -1,0 +1,156 @@
+---
+// The waitlist form, one component for the home page and for /waitlist, both languages (FXR-3988).
+//
+// With PUBLIC_WAITLIST_ENDPOINT the form talks to the licence server (FXR-1938, double opt-in): the
+// consent text with its version goes along, the server compares it with its own register. Answers
+// follow the server and never claim a sent link it did not confirm (FXR-2058).
+// Without an endpoint it opens the visitor's mail program instead of pretending to send.
+//
+// The texts reach the script through `data-texts`. The script is therefore the same for both
+// languages, carries no sentence of the other one, and is a real module: it used to sit inside an
+// expression and was shipped literally, `import` included, which is a syntax error in the browser.
+import { WAITLIST_ENDPOINT, WAITLIST_EMAIL, WAITLIST_CONSENT_TEXT, WAITLIST_CONSENT_TEXT_DE, WAITLIST_CONSENT_VERSION } from '../config';
+import { langOf, localizePath } from '../i18n';
+import * as answerEn from '../content/waitlist-antwort.mjs';
+import * as answerDe from '../content/waitlist-antwort.de.mjs';
+
+interface Props {
+  /** /waitlist shows the notes and, in the mail variant, the platform choice. */
+  full?: boolean;
+}
+const { full = false } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const de = lang === 'de';
+const l = (href: string) => localizePath(href, lang);
+const hasEndpoint = WAITLIST_ENDPOINT.length > 0;
+const { MESSAGES, STATES } = de ? answerDe : answerEn;
+const t = de
+  ? { email: 'E-Mail-Adresse', hint: 'du@example.com', join: 'Auf die Warteliste', sending: 'Wird gesendet …', platform: 'Plattform', both: 'Beide',
+      mailSubject: 'FixedR Warteliste', mailText: 'Hallo,\n\nbitte setzt mich auf die Warteliste von FixedR.\n\n', mailEmail: 'E-Mail', mailPlatform: 'Plattform' }
+  : { email: 'Email address', hint: 'you@example.com', join: 'Join the waitlist', sending: 'Sending …', platform: 'Platform', both: 'Both',
+      mailSubject: 'FixedR waitlist', mailText: 'Hi,\n\nplease put me on the FixedR waitlist.\n\n', mailEmail: 'Email', mailPlatform: 'Platform' };
+const texts = JSON.stringify(hasEndpoint
+  ? { messages: MESSAGES, states: STATES, join: t.join, sending: t.sending }
+  : { invalid: MESSAGES.INVALID_EMAIL, subject: t.mailSubject, body: t.mailText, email: t.mailEmail, platform: t.mailPlatform });
+---
+<div class="waitlist-box">
+  <form
+    class="waitlist"
+    data-waitlist
+    novalidate
+    data-texts={texts}
+    data-endpoint={hasEndpoint ? WAITLIST_ENDPOINT : undefined}
+    data-consent-version={hasEndpoint ? WAITLIST_CONSENT_VERSION : undefined}
+    data-mailto={hasEndpoint ? undefined : WAITLIST_EMAIL}
+  >
+    <label class="sr" for="wl-email">{t.email}</label>
+    <input type="email" id="wl-email" name="email" required autocomplete="email" placeholder={t.hint} />
+    <button class="btn primary" type="submit">{t.join}</button>
+    {hasEndpoint && (
+      <>
+        {/* Trap field for bots: invisible for people, not reachable by tab. */}
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <label class="consent"><input type="checkbox" name="consent" required /><span data-consent-text>{de ? WAITLIST_CONSENT_TEXT_DE : WAITLIST_CONSENT_TEXT}</span></label>
+      </>
+    )}
+    {!hasEndpoint && full && (
+      <fieldset class="platforms"><legend>{t.platform}</legend>
+        {['MetaTrader', 'NinjaTrader', t.both].map((name, i) => (
+          <label><input type="radio" name="platform" value={name} checked={i === 0} /><span>{name}</span></label>
+        ))}
+      </fieldset>
+    )}
+    <p class="waitlist-note" role="status" aria-live="polite" data-status></p>
+  </form>
+  {hasEndpoint && (
+    <div class="sent" data-sent hidden tabindex="-1">
+      <p class="sent-title" data-sent-title></p>
+      <p data-sent-text></p>
+    </div>
+  )}
+  {hasEndpoint ? (
+    de
+      ? <p class="fine">Zuerst schicken wir dir eine Bestätigungsmail. Jede E-Mail enthält einen Link zur Abmeldung mit einem Klick. Einzelheiten in der <a href={l('/privacy')}>Datenschutzerklärung</a>.</p>
+      : <p class="fine">We send one confirmation e-mail first. Every e-mail carries a one-click unsubscribe link. Details in the <a href={l('/privacy')}>privacy policy</a>.</p>
+  ) : (
+    <>
+      {de
+        ? <p class="fine">Der Knopf öffnet dein Mailprogramm mit einer fertigen Nachricht. Deine Adresse wird für die Warteliste und die E-Mails dazu verwendet, sonst für nichts. Einzelheiten in der <a href={l('/privacy')}>Datenschutzerklärung</a>.</p>
+        : <p class="fine">The button opens your mail program with a prepared message. Your address is used for the waitlist and its e-mails, nothing else. Details in the <a href={l('/privacy')}>privacy policy</a>.</p>}
+      {full && (de
+        ? <p class="fine">Schon abgeschickt? <a href={l('/thanks')}>Weiter zu deinem Leitfaden</a>.</p>
+        : <p class="fine">Already sent it? <a href={l('/thanks')}>Continue to your guide</a>.</p>)}
+    </>
+  )}
+  <noscript><p class="fine">{de ? 'Für die Anmeldung muss JavaScript in deinem Browser aktiviert sein.' : 'Signing up needs JavaScript enabled in your browser.'}</p></noscript>
+</div>
+
+<script>
+  import { makeDescribe } from '../content/waitlist-antwort-regel.mjs';
+  import { SOURCE_KEY, SOURCE_PATTERN } from '../channels';
+  import { channelSource } from '../content/waitlist-herkunft.mjs';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-waitlist]')) {
+    const texts = JSON.parse(form.dataset.texts ?? '{}');
+    const box = form.parentElement!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const field = form.elements.namedItem('email') as HTMLInputElement;
+    const say = (text: string) => { status.textContent = text; };
+    field.addEventListener('input', () => say(''));
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = field.value.trim();
+      const valid = email !== '' && field.checkValidity();
+
+      if (!form.dataset.endpoint) {
+        if (!valid) { say(texts.invalid); field.focus(); return; }
+        const platform = new FormData(form).get('platform');
+        const body = `${texts.body}${texts.email}: ${email}\n${platform ? `${texts.platform}: ${platform}\n` : ''}`;
+        window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(texts.subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+
+      const fail = (text: string) => { say(text); button.disabled = false; button.textContent = texts.join; };
+      if (!valid) { field.focus(); return fail(texts.messages.INVALID_EMAIL); }
+      if (!(form.elements.namedItem('consent') as HTMLInputElement).checked) return fail(texts.messages.CONSENT_REQUIRED);
+      say('');
+      button.disabled = true;
+      button.textContent = texts.sending;
+      try {
+        const response = await fetch(form.dataset.endpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            lang: document.documentElement.lang === 'de' ? 'de' : 'en',
+            consent: true,
+            consentVersion: form.dataset.consentVersion,
+            consentText: form.querySelector('[data-consent-text]')?.textContent ?? '',
+            source: channelSource(SOURCE_KEY, SOURCE_PATTERN) ?? window.location.pathname,
+            website: (form.elements.namedItem('website') as HTMLInputElement).value,
+          }),
+        });
+        const result = makeDescribe(texts.messages, texts.states)(response.ok, await response.json().catch(() => ({})));
+        if (result.kind === 'error') return fail(result.text);
+        const sent = box.querySelector<HTMLElement>('[data-sent]')!;
+        box.querySelector('[data-sent-title]')!.textContent = result.title ?? '';
+        // The address is inserted as text, never as HTML.
+        const [before, after] = result.text.split('{email}');
+        const line = box.querySelector('[data-sent-text]')!;
+        line.textContent = before;
+        if (after !== undefined) {
+          const strong = document.createElement('strong');
+          strong.textContent = email;
+          line.append(strong, after);
+        }
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();
+      } catch {
+        fail(texts.messages.UNREACHABLE);
+      }
+    });
+  }
+</script>

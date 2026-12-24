@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import WaitlistForm from './WaitlistForm.astro';
+import { langOf, localizePath } from '../i18n';
+const lang = langOf(Astro.currentLocale);
+const de = lang === 'de';
+---
+<Base
+  title={de ? 'Warteliste' : 'Waitlist'}
+  description={de ? 'Trag dich in die Warteliste von FixedR ein. Du bekommst eine Nachricht, sobald du es installieren kannst.' : 'Join the FixedR waitlist. You get a message as soon as you can install it.'}
+>
+  <div class="join-page">
+    <section class="text-head"><div class="wrap">
+      <div>
+        <p class="crumb"><a href={localizePath('/', lang)}>FixedR</a> / {de ? 'Warteliste' : 'Waitlist'}</p>
+        <h1 class="long">{de ? 'FixedR ist noch nicht offen.' : 'FixedR is not open yet.'}</h1>
+        <p class="lead">{de
+          ? 'Trag dich ein. Du bekommst eine Nachricht, sobald du es installieren kannst.'
+          : 'Leave your address. You get a message as soon as you can install it.'}</p>
+        <p class="lead">{de
+          ? 'Dazu gibt es einen Leitfaden: acht kurze Kapitel über die Probleme, die eine Challenge öfter beenden als die Strategie.'
+          : 'With it comes a guide: eight short chapters on the problems that end a challenge more often than the strategy does.'}</p>
+      </div>
+      <WaitlistForm full />
+    </div></section>
+  </div>
+</Base>

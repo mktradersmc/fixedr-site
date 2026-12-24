@@ -1,0 +1,8 @@
+---
+// A capture of the application. `name` is a piece from src/assets/shots (tools/gen-shots.mjs).
+import { shotHtml } from '../shots';
+import { langOf } from '../i18n';
+interface Props { name: string; alt: string; cls?: string; cap?: string; dark?: boolean; plain?: boolean; eager?: boolean }
+const { name, alt, ...opt } = Astro.props;
+---
+<Fragment set:html={shotHtml(langOf(Astro.currentLocale), name, alt, opt)} />

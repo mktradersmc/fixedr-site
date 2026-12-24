@@ -1,0 +1,18 @@
+---
+// An old address that leads to its successor (FXR-3988). nginx answers it with 301 once the lines in
+// anhaenge/FXR-4104/nginx.md are in place; until then, and on any other host, this page does it.
+import Base from '../layouts/Base.astro';
+import { langOf, localizePath, UI } from '../i18n';
+import { redirectTarget } from '../redirects';
+import { neutralPath } from '../i18n';
+const lang = langOf(Astro.currentLocale);
+const t = UI[lang];
+const target = localizePath(redirectTarget(neutralPath(Astro.url.pathname)), lang);
+---
+<Base title={t.moved} description={t.moved}>
+  <meta http-equiv="refresh" content={`0; url=${target}`} slot="head" />
+  <header class="text-head only"><div class="wrap">
+    <h1>{t.moved}</h1>
+    <p class="lead">{t.movedTo} <a href={target}>{target.split('#')[0]}</a></p>
+  </div></header>
+</Base>

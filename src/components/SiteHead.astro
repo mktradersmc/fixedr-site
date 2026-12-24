@@ -1,0 +1,75 @@
+---
+// Everything in <head> that both frames share: the site frame (Base.astro) and the docs frame
+// (Docs.astro). One place, so title, hreflang, noindex, the language redirect and the theme are
+// identical on every page (FXR-3988). No trackers, no external resources: fonts come from
+// node_modules and are bundled by Astro.
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import { SITE_TITLE, DESCRIPTION, DESCRIPTION_DE } from '../config';
+import { langOf, localizePath, neutralPath, UI } from '../i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const lang = langOf(Astro.currentLocale);
+const { title, description = lang === 'de' ? DESCRIPTION_DE : DESCRIPTION } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE} · ${UI[lang].claim}`;
+const path = neutralPath(Astro.url.pathname);
+const alternateEn = new URL(path, Astro.site);
+const alternateDe = new URL(localizePath(path, 'de'), Astro.site);
+// The canonical address is the page's own hreflang address (never the `.html` of the build).
+const canonical = lang === 'de' ? alternateDe : alternateEn;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{/* E-C216: the site sits behind a login. Every page stays uncrawlable while that holds; the dist
+    guard (tools/guards.mjs --dist) breaks the build if this line is missing. */}
+<meta name="robots" content="noindex,nofollow" />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en" href={alternateEn} />
+<link rel="alternate" hreflang="de" href={alternateDe} />
+<link rel="alternate" hreflang="x-default" href={alternateEn} />
+{/* Theme: system setting unless the visitor chose with the switch (localStorage `fixedr-theme`).
+    Before the first paint, so the wrong theme never flashes. */}
+<script is:inline>
+  (function () {
+    var stored = null;
+    try { stored = localStorage.getItem('fixedr-theme'); } catch (e) { /* storage blocked: system setting */ }
+    var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+{/* FXR-3379 / FXR-3988 (Michael 2026-12-24): only the HOME page redirects by language. A German
+    browser gets German on its first visit of the home page; a choice made with the switch
+    (localStorage `fixedr-lang`, EN | DE) wins from then on. Every other address shows the language
+    its link names. The target is this page's own counterpart from the hreflang links above, only the
+    pathname is used, so the redirect stays on the host the visitor is on. */}
+<script is:inline>
+  (function () {
+    try {
+      var home = /^\/(de\/?)?(index(\.html)?)?$/.test(location.pathname);
+      if (!home) return;
+      var stored = localStorage.getItem('fixedr-lang');
+      var page = document.documentElement.lang === 'de' ? 'de' : 'en';
+      var wanted = stored === 'DE' ? 'de' : stored === 'EN' ? 'en'
+        : (page === 'en' && (navigator.language || '').toLowerCase().indexOf('de') === 0 ? 'de' : page);
+      if (wanted === page) return;
+      var alt = document.querySelector('link[rel="alternate"][hreflang="' + wanted + '"]');
+      if (!alt) return;
+      location.replace(new URL(alt.href).pathname + location.search + location.hash);
+    } catch (e) { /* storage blocked: stay on this page */ }
+  })();
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+<meta name="twitter:card" content="summary_large_image" />
+<slot />

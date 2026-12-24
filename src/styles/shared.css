@@ -1,0 +1,22 @@
+/* Rules both frames share (FXR-3988): the approved designs A (site) and B (docs) build on them.
+   Colours and type live in site.css and docs.css; this file knows only their variables. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0}
+img{max-width:100%;height:auto;display:block}
+html[data-theme=light] .only-dark,html[data-theme=dark] .only-light{display:none!important}
+.narrow-only{display:none}
+@media (max-width:760px){.wide-only{display:none!important}.narrow-only{display:block}
+/* A wide strip of the interface stays readable on a phone: it scrolls inside its frame. */
+.shot.wide .shot-frame{overflow-x:auto}.shot.wide img{min-width:660px;max-width:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--brand);color:#fff;padding:10px 16px}
+.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[hidden]{display:none!important}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.reifegrad{display:inline-block;font:600 10px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted);vertical-align:2px}
+.reifegrad-built{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.reifegrad-planned{border-style:dashed}

@@ -1,30 +1,26 @@
 ---
 // /trust — product\10 §6: vier Punkte, die kein größerer Anbieter glaubwürdig kopiert.
 // Kein Vergleich mit größeren Anbietern (R1) — die LAGE wird beschrieben, kein Name genannt.
-// FXR-239 (Kanvas v7): neues Gerüst, KEIN geänderter Text.
 import TextPage from '../layouts/TextPage.astro';
 import ReifegradChip from '../components/ReifegradChip.astro';
 ---
 <TextPage
   title="Trust"
   description="What stays on your machine, what leaves it, and why: local-only trading data, a licence check you can verify, and the stop-loss that stays with your broker no matter what happens to us."
-  eyebrow="Why trust a one-person team"
-  lede="That question is fair, and the honest answer isn't a promise — it's an architecture you can check. Your tool is tied to an account that belongs to someone else; that's true no matter who built it. Here's what changes when almost nothing leaves your machine."
+  lead="That question is fair, and the honest answer isn't a promise — it's an architecture you can check. Your tool is tied to an account that belongs to someone else; that's true no matter who built it. Here's what changes when almost nothing leaves your machine."
   h1="Why hand a one-person company your trading?"
-  seite="Trust"
-  hinweis="Reading time · about 4 minutes"
+  crumb="Trust"
+  note="Reading time · about 4 minutes"
 >
-  <Fragment slot="band">
-    <section class="trust-band"><div class="inner">
-      <div class="karte dunkel"><span class="lbl">Stays on your machine</span><ul><li>Broker connections, market data, order execution, your journal, account
+  <div class="two">
+    <div><b>Stays on your machine</b><ul><li>Broker connections, market data, order execution, your journal, account
         configuration and trading history — the whole working system.</li></ul></div>
-      <div class="karte hell"><span class="lbl">Leaves the machine</span><ul><li>Your FixedR account (e-mail address and password) with the licence check, and the
+    <div><b>Leaves the machine</b><ul><li>Your FixedR account (e-mail address and password) with the licence check, and the
         allocation step that decides account order and per-account risk when a trade goes to
         several accounts at once.</li>
         <li>An automatic error report when the application hits a fault, and the check for updates.</li>
         <li>Alerts to your phone, end-to-end encrypted through a relay that cannot read them.</li></ul></div>
-    </div></section>
-  </Fragment>
+  </div>
 
   <h2>What stays on your machine, what leaves it</h2>
   <p>
@@ -35,18 +31,14 @@ import ReifegradChip from '../components/ReifegradChip.astro';
     rule profiles. None of them carries your trading to us. The details follow below.
   </p>
 
-  {/* Vier-Karten-Zusammenfassung nach Kanvas — zusätzlich zu, nicht statt der
-      ausführlichen Abschnitte unten (dieselbe Schichtung wie auf /product: kurze
-      Karte + volle Tiefe). Kartentexte sind Kanvas-Wortlaut (E-C210), weil diese
-      Karten neu sind und keine bestehende Absatzfassung an dieser Stelle stand. */}
-  <div class="vier-karten">
-    <div class="karte"><span class="chip built">built</span><span class="t">Local-only</span><span class="d">The server never learns what you traded. Prices, positions and orders stay on your machine.</span></div>
-    <div class="karte"><span class="chip planned">planned</span><span class="t">If FixedR goes away</span><span class="d">If the license signature goes quiet for a stated stretch, the license check turns itself
-        off for good. The tool is meant to outlive the company that built it.</span></div>
-    <div class="karte"><span class="chip planned">planned</span><span class="t">Export, anytime</span><span class="d">Your data leaves in open formats, whenever you want it — a commitment, not yet a shipped screen.</span></div>
-    <div class="karte"><span class="chip built">built</span><span class="t">The stop-loss sits at the broker</span><span class="d">If everything else goes down — FixedR, your machine, your connection — the protection
-        already placed at the broker still holds.</span></div>
-  </div>
+  <ul>
+    <li><b>Local-only</b> <span class="reifegrad reifegrad-built">built</span><br />The server never learns what you traded. Prices, positions and orders stay on your machine.</li>
+    <li><b>If FixedR goes away</b> <span class="reifegrad reifegrad-planned">planned</span><br />If the license signature goes quiet for a stated stretch, the license check turns itself
+        off for good. The tool is meant to outlive the company that built it.</li>
+    <li><b>Export, anytime</b> <span class="reifegrad reifegrad-built">built</span><br />Your data leaves in open formats, whenever you want it.</li>
+    <li><b>The stop-loss sits at the broker</b> <span class="reifegrad reifegrad-built">built</span><br />If everything else goes down — FixedR, your machine, your connection — the protection
+        already placed at the broker still holds.</li>
+  </ul>
 
   <p>
     Your FixedR account is an e-mail address and a password you choose on the registration
@@ -96,9 +88,8 @@ import ReifegradChip from '../components/ReifegradChip.astro';
 
   <h2>Export, on request</h2>
   <p>
-    <ReifegradChip id="data-export" /> A committed direction, not yet built: your journal and
-    trading records should leave in an open format whenever you ask, not only while you keep
-    paying.
+    <ReifegradChip id="data-export" /> “Export my data” in the user menu gives you a ZIP file with journal, trades,
+    strategies and captures, the tables as CSV and JSON. Passwords are not included.
   </p>
 
   <h2>The stop-loss lives with your broker</h2>
@@ -109,9 +100,9 @@ import ReifegradChip from '../components/ReifegradChip.astro';
     resting where the broker enforces it, not waiting on us to still be there.
   </p>
 
-  <span class="ln" aria-hidden="true"></span>
+  <hr />
   <p>
-    Trust is an architecture question first. What FixedR does with that architecture is on
-    <a href="/product">Product</a>. <a href="/waitlist">Join the waitlist →</a>
+    Trust is an architecture question first. What FixedR does with that architecture is in the
+    <a href="/docs">Docs</a>. <a href="/waitlist">Join the waitlist →</a>
   </p>
 </TextPage>

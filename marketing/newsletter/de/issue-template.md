@@ -26,7 +26,7 @@ Hi,
 
 ## Aus der Werkstatt
 
-[[Drei Sätze: was sich in FixedR geändert hat, was kaputt war, was ein Mitglied des Gründerkreises gesagt hat (nur mit Erlaubnis).]]
+[[Drei Sätze: was sich in FixedR geändert hat, was kaputt war, was ein Trader gesagt hat (nur mit Erlaubnis).]]
 
 Michael
 Gründer, FixedR

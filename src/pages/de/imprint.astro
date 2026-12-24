@@ -1,6 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
+import TextPage from '../../layouts/TextPage.astro';
 import { PROVIDER, CONTACT_EMAIL } from '../../provider';
 // German counterpart of /imprint (FXR-3379): faithful translation of src/pages/imprint.astro
 // (state of commit 1c15de2). Provider details: src/provider.ts. No phone number and no VAT ID
@@ -9,9 +8,7 @@ import { PROVIDER, CONTACT_EMAIL } from '../../provider';
 const COUNTRY_DE: Record<string, string> = { Germany: 'Deutschland' };
 const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
 ---
-<Base title="Impressum" description="Impressum (Anbieterkennzeichnung) von fixedr.com." bare>
-  <PageHead eyebrow="Rechtliches">Impressum</PageHead>
-  <article class="post">
+<TextPage title="Impressum" description="Impressum (Anbieterkennzeichnung) von fixedr.com." crumb="Rechtliches" h1="Impressum">
     <h2>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</h2>
     <address>
       {PROVIDER.name}<br />
@@ -38,5 +35,4 @@ const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
       die wir verlinken, sind deren Anbieter verantwortlich; erfahren wir von einer Rechtsverletzung,
       entfernen wir den Link.
     </p>
-  </article>
-</Base>
+</TextPage>

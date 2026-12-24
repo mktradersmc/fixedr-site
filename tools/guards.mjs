@@ -131,10 +131,9 @@ function isChannelStub(file) {
 }
 let kopfbandGeprueft = 0;
 if (distMode) {
-  // FXR-239: `feat-head` ist das Kopfband der acht Feature-Seiten (Kanvas v5). Es trägt
-  // dieselbe Zusage wie `page-head` — Eyebrow, H1, Lede auf Tinte — nur in eigener
-  // Gestalt. Die Regel prüft die Zusage, nicht den Klassennamen einer Bauform.
-  const HEAD_RE = /class="[^"]*\b(?:page-head|home-hero|waitlist-hero|feat-head|text-head)\b[^"]*"/;
+  // FXR-3988: `hero` = Startseite (Entwurf A), `text-head` = Textseiten, Warteliste, Danke, 404 und
+  // Umleitungen, `docs-head` = Docs (Entwurf B, dort bewusst ohne dunkles Band).
+  const HEAD_RE = /class="[^"]*\b(?:hero|text-head|docs-head)\b[^"]*"/;
   for (const file of walk(scanDir, exts)) {
     const rel = relative(root, file);
     const fileBasename = basename(file);
@@ -144,9 +143,8 @@ if (distMode) {
     const html = readFileSync(file, 'utf8');
     if (!HEAD_RE.test(html)) {
       findings.push(
-        `${rel} — [kopfband-fehlt] Seite ohne header.page-head/.home-hero/.waitlist-hero ` +
-          `im gebauten HTML (G2, FXR-142: jede Seite außer der Druckseite trägt das ` +
-          `dunkle Kopfband oder den Hero).`
+        `${rel} — [kopfband-fehlt] Seite ohne .hero, .text-head oder .docs-head im gebauten HTML ` +
+          `(G2: jede Seite außer der Druckseite steht in einem der freigegebenen Rahmen, FXR-3988).`
       );
     }
     for (const farbe of RETIRED_COLOR_VALUES) {
@@ -198,68 +196,6 @@ if (distMode) {
   }
 }
 
-// ── Hero-Bildkarte: der Screenshot wird VOLLSTAENDIG und RANDLOS gezeigt ──────────
-//
-// ⚠️ 2026-09-11, FUENFTE Fassung. Dieses Tor ist dreimal an einem Tag umgeschrieben
-// worden, weil sich die Zusage dreimal geaendert hat. Deshalb misst es jetzt nicht mehr
-// eine BAUFORM, sondern das, was ueber alle drei Runden gleich blieb: **es darf nichts
-// vom Screenshot verlorengehen.** Wer die naechste Bauform waehlt, muss dieses Tor nicht
-// anfassen, solange sie das einhaelt.
-//
-// Die Runden, als Beleg fuer die Regel dahinter:
-//   1. Runde 15 (FXR-164): Buehne WUCHS beim Ueberfahren; Tor mass die Bewegung.
-//   2. Kanvas v4: Verwandlung zurueckgenommen; Tor mass die feste Flaeche + scale(.45).
-//   3. Michael: „kann man es vollstaendig anzeigen?" — die feste Flaeche schnitt 22 %
-//      ab; Tor mass danach `inset: 0` + `object-fit: contain`.
-//   4. Michael: „koennen wir die karte in der hoehe verkleinern, sodass das bild passt?"
-//      — jetzt nimmt die Karte ihre Hoehe vom Bild, `object-fit` entfaellt ganz.
-//
-// Gemessen wird deshalb NEGATIV, an den zwei Wegen, auf denen ein Bild beschnitten wird:
-//   · ein `transform: scale(...)` auf `.stage-content` (Runde 2 — schnitt rechts/unten)
-//   · ein `object-fit: cover` auf Bild oder Film in der Karte (schneidet die Seiten)
-// Dazu positiv: der Filmschleier hat weiterhin BEIDE Ausloeser.
-let buehneCssGeprueft = 0;
-if (distMode) {
-  const astroDir = join(scanDir, '_astro');
-  const cssFiles = existsSync(astroDir) ? readdirSync(astroDir).filter((n) => n.endsWith('.css')) : [];
-  const SCALE_RE = /\.stage-content\s*\{[^}]*transform:\s*scale\(/;
-  const COVER_RE = /\.stage-content[^{]*\{[^}]*object-fit:\s*cover/;
-  const HOVER_TRIGGER_RE = /\.stage:hover\s*\.stage-veil/;
-  const CLASS_TRIGGER_RE = /\.stage\.is-hover\s*\.stage-veil/;
-  buehneCssGeprueft = cssFiles.length;
-  const lies = (name) => readFileSync(join(astroDir, name), 'utf8');
-  const hatScale = cssFiles.some((n) => SCALE_RE.test(lies(n)));
-  const hatCover = cssFiles.some((n) => COVER_RE.test(lies(n)));
-  const hoverAusloeser = cssFiles.some((n) => HOVER_TRIGGER_RE.test(lies(n)));
-  const klassenAusloeser = cssFiles.some((n) => CLASS_TRIGGER_RE.test(lies(n)));
-  if (cssFiles.length === 0) {
-    findings.push('[buehne-inhalt-fehlt] dist/_astro/ enthält keine .css-Datei — Prüfung konnte nichts messen.');
-  } else if (hatScale) {
-    findings.push(
-      `dist/_astro/*.css — [buehne-inhalt-skaliert] auf ".stage-content" liegt ein ` +
-        `"transform: scale(...)". Eine skalierte feste Fläche ist größer als die Karte und ` +
-        `wird von ihr abgeschnitten — 2026-09-11 waren das 22 % (720×450 Fläche, 562×351 Karte).`
-    );
-  } else if (hatCover) {
-    findings.push(
-      `dist/_astro/*.css — [buehne-bild-beschnitten] in der Bildkarte steht "object-fit: cover". ` +
-        `Damit verliert jeder Screenshot, dessen Seitenverhältnis nicht exakt dem der Karte ` +
-        `entspricht, seine Ränder — bei 2880×1662 wären das je ~110 px links und rechts, ` +
-        `mitten in die linke Leiste mit Logo und Bereichen.`
-    );
-  } else if (!hoverAusloeser) {
-    findings.push(
-      `dist/_astro/*.css — [buehne-ausloeser-hover-fehlt] der Filmschleier hängt nicht an ":hover" — ` +
-        `ohne JavaScript bliebe die Karte dann tot.`
-    );
-  } else if (!klassenAusloeser) {
-    findings.push(
-      `dist/_astro/*.css — [buehne-ausloeser-klasse-fehlt] der Filmschleier hängt nicht an ` +
-        `".stage.is-hover" (Chrome rechnet :hover während des Bildlaufs nicht neu).`
-    );
-  }
-}
-
 const wo = distMode ? 'dist/ (ausgeliefertes HTML)' : 'src/ (Quellen)';
 if (findings.length) {
   console.error(`WÄCHTER ROT in ${wo} — ${findings.length} Fund(e):\n`);
@@ -269,7 +205,6 @@ if (findings.length) {
 const noindexSatz = distMode ? ` + noindex-Anwesenheit über ${noindexGeprueft} Seite(n)` : '';
 const kopfbandSatz = distMode ? ` + Kopfband/Hero-Anwesenheit über ${kopfbandGeprueft} Seite(n)` : '';
 const sprachschalterSatz = distMode ? ` + Sprachschalter-Position über ${sprachschalterGeprueft} Seite(n)` : '';
-const buehneSatz = distMode ? ` + Bühne-Inhaltsskalierung über ${buehneCssGeprueft} CSS-Datei(en)` : '';
 console.log(
-  `Wächter grün: ${ALL_RULES.length} Regeln über ${dateien} Datei(en) in ${wo}${noindexSatz}${kopfbandSatz}${sprachschalterSatz}${buehneSatz}.`
+  `Wächter grün: ${ALL_RULES.length} Regeln über ${dateien} Datei(en) in ${wo}${noindexSatz}${kopfbandSatz}${sprachschalterSatz}.`
 );

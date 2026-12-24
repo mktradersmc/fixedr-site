@@ -1,22 +1,17 @@
 ---
 // German counterpart of /faq (FXR-3379) — same frame, German wording.
 import TextPage from '../../layouts/TextPage.astro';
-
-// Same arrow in every entry — kept in one place so the eight entries cannot differ.
-const arrow = '<svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"></path></svg>';
 ---
 <TextPage
   title="FAQ"
   description="Häufige Fragen zu FixedR: warum nur Prop-Firm-Konten, Unterstützung für MetaTrader und NinjaTrader, Daten auf dem eigenen Rechner, Anzeige nur in R."
-  eyebrow="Fragen, klar beantwortet"
   h1="FAQ"
-  seite="FAQ"
-  hinweis="Acht Fragen. Fehlt deine, gehört sie ins Formular der Warteliste."
+  crumb="FAQ"
+  note="Acht Fragen. Fehlt deine, gehört sie ins Formular der Warteliste."
 >
-  <div class="faq-liste">
-    <details class="eintrag" open>
-      <summary><span class="frage">Warum ist FixedR nur für Prop-Firm-Konten gedacht?</span><span class="pfeil" set:html={arrow} /></summary>
-      <div class="antwort">
+  <div class="faq">
+    <details open>
+      <summary>Warum ist FixedR nur für Prop-Firm-Konten gedacht?</summary>
         <p>
           Aus Überzeugung und als feste Regel. FixedR führt die Order, die du setzt, auf mehreren
           Konten gleichzeitig aus, und Software, die Orders anfasst, darf nie in die Lage kommen,
@@ -25,35 +20,29 @@ const arrow = '<svg width="12" height="12" viewBox="0 0 10 10" fill="none" strok
           die erste Stelle setzt – die Challenge verlangt sie ohnehin. Für private Konten ist
           FixedR nicht gemacht.
         </p>
-      </div>
     </details>
 
-    <details class="eintrag">
-      <summary><span class="frage">Mit welchen Plattformen arbeitet es?</span><span class="pfeil" set:html={arrow} /></summary>
-      <div class="antwort">
+    <details>
+      <summary>Mit welchen Plattformen arbeitet es?</summary>
         <p>
-          MetaTrader und NinjaTrader. FixedR sitzt als Cockpit neben deiner Plattform – es
+          MetaTrader und NinjaTrader. FixedR sitzt neben deiner Plattform – es
           platziert, bemisst und führt das Journal –, während die Plattform der Ort der
           Ausführung bleibt.
         </p>
-      </div>
     </details>
 
-    <details class="eintrag">
-      <summary><span class="frage">Wirklich gar keine Geldanzeige? Nicht einmal als Option?</span><span class="pfeil" set:html={arrow} /></summary>
-      <div class="antwort">
+    <details>
+      <summary>Wirklich gar keine Geldanzeige? Nicht einmal als Option?</summary>
         <p>
           Wirklich. Es gibt keinen Geldmodus und keinen versteckten Schalter. Das Fehlen ist
           Absicht: Eine Option, die du in einem schwachen Moment einschalten kannst, bindet dich
-          nicht. Die einzige Ausnahme ist die Kontogröße, die du einmal eingibst, wenn du ein
-          Konto verbindest – danach ist alles R.
+          nicht. Die einzige Ausnahme ist die Kontogröße: Sie kommt aus dem Programm deiner Firma,
+          oder du gibst sie ein. Alles andere steht in R und Prozent.
         </p>
-      </div>
     </details>
 
-    <details class="eintrag">
-      <summary><span class="frage">Wo liegen meine Daten?</span><span class="pfeil" set:html={arrow} /></summary>
-      <div class="antwort">
+    <details>
+      <summary>Wo liegen meine Daten?</summary>
         <p>
           Auf deinem Rechner. FixedR ist eine Local-first-Anwendung für Windows: Dein Journal,
           deine Kontokonfiguration und deine Trading-Aufzeichnungen liegen in einer lokalen
@@ -62,12 +51,10 @@ const arrow = '<svg width="12" height="12" viewBox="0 0 10 10" fill="none" strok
           wird. Dafür brauchst du eine Internetverbindung. Die vollständige Liste dessen, was die
           Grenze überquert, steht unter <a href="/de/trust">Vertrauen</a>.
         </p>
-      </div>
     </details>
 
-    <details class="eintrag">
-      <summary><span class="frage">Trackt mich diese Website?</span><span class="pfeil" set:html={arrow} /></summary>
-      <div class="antwort">
+    <details>
+      <summary>Trackt mich diese Website?</summary>
         <p>
           Keine Tracker von Dritten, keine Werbepixel, keine Cookies, keine externen Schriften
           oder Skripte. Nichts über dich wird verkauft oder weitergegeben. Was wir zählen: wie
@@ -75,12 +62,10 @@ const arrow = '<svg width="12" height="12" viewBox="0 0 10 10" fill="none" strok
           – eine Zahl, kein Profil. Das Formular der Warteliste ist das Einzige, das überhaupt
           Daten irgendwohin sendet, und nur das, was du hineinschreibst.
         </p>
-      </div>
     </details>
 
-    <details class="eintrag">
-      <summary><span class="frage">Was genau bedeutet R?</span><span class="pfeil" set:html={arrow} /></summary>
-      <div class="antwort">
+    <details>
+      <summary>Was genau bedeutet R?</summary>
         <p>
           R ist der Betrag, den du bei einem Trade zu riskieren beschlossen hast – festgelegt
           durch deinen Stop, vor dem Einstieg. Ein Trade, der in den Stop läuft, ist
@@ -89,34 +74,28 @@ const arrow = '<svg width="12" height="12" viewBox="0 0 10 10" fill="none" strok
           Risiko definiert ist, bleiben Ergebnisse vergleichbar – über Instrumente, Kontogrößen
           und die Zeit hinweg.
         </p>
-      </div>
     </details>
 
-    <details class="eintrag">
-      <summary><span class="frage">Hilft mir FixedR, meine Evaluation zu bestehen?</span><span class="pfeil" set:html={arrow} /></summary>
-      <div class="antwort">
+    <details>
+      <summary>Hilft mir FixedR, meine Evaluation zu bestehen?</summary>
         <p>
           Das kann kein Werkzeug versprechen, und du solltest jedem misstrauen, das es tut. Was
-          FixedR leistet, ist strukturell: Es macht den disziplinierten Weg zum einzigen Weg, den
-          die Software anbietet – verpflichtende Stops, festes Risiko, keine Geldzahl, gegen die
-          du in Tilt geraten kannst. Das Trading bleibt deins.
+          FixedR leistet, ist überschaubar: Vor jedem Trade stehen Stop und Risiko fest, vor dem Senden
+          siehst du den Abstand zu den Grenzen deiner Firma, und keine Geldzahl steht auf dem Schirm,
+          gegen die du in Tilt geraten kannst. Das Trading bleibt deins.
         </p>
-      </div>
     </details>
 
-    <details class="eintrag">
-      <summary><span class="frage">Wann kann ich es bekommen? Was kostet es?</span><span class="pfeil" set:html={arrow} /></summary>
-      <div class="antwort">
+    <details>
+      <summary>Wann kann ich es bekommen? Was kostet es?</summary>
         <p>
           Für FixedR kannst du dich noch nicht anmelden. Jede Stufe hat alle Funktionen, und die
           Stufen unterscheiden sich nur darin, wie viele Konten du gleichzeitig tradest: Basic
-          kostet €29, Advanced €59 und Pro €99 im Monat, wie auf der
-          <a href="/de#pricing">Startseite</a> aufgeführt.
-          Der Weg hinein ist die <a href="/de/waitlist">Warteliste</a> – Einladungen gehen in der
-          Reihenfolge der Anmeldung raus, und der Gründerpreis steht in der Einladung.
+          kostet €29, Advanced €59 und Pro €99 im Monat, inklusive Mehrwertsteuer. Die Übersicht steht
+          auf der <a href="/de#pricing">Startseite</a>.
+          Der Weg hinein ist die <a href="/de/waitlist">Warteliste</a>: Du bekommst
+          eine Nachricht, sobald du FixedR installieren kannst.
         </p>
-      </div>
     </details>
-    <span class="schluss"></span>
   </div>
 </TextPage>

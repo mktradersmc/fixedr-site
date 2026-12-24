@@ -23,19 +23,14 @@ export const CLAIM_RULES = [
     passes: ['+2.4 R', 'the $ symbol never appears next to a number'],
   },
   {
-    // E-C319 / E-C321 (Michael 2026-11-19): genau EIN Betrag ist erlaubt — €29, der
-    // Preis der Basisstufe, als Vorschlag markiert. Die hoeheren Stufen haben noch keinen
-    // Preis und stehen als „to be announced" da; die frueheren €19/€39/€69 (FXR-164) sind
-    // abgeloest und fallen wieder in die Regel. Jedes ANDERE Eurozeichen (andere Zahl,
-    // Zahl vor dem Zeichen) bleibt gesperrt — so kann kein erfundener Stufenpreis und
-    // kein Preisanker mit Summe unbemerkt auf die Seite kommen.
-    // E-C341 (Michael 2026-12-08): die drei Stufenpreise sind entschieden, €29 · €59 · €99
-    // (1 · 5 · unbegrenzt Konten); genau diese drei Betraege sind erlaubt (FXR-3353 C1).
+    // E-C341 (Michael 2026-12-08): die drei Stufenpreise sind entschieden, 29 · 59 · 99 Euro. Genau diese drei
+    // Betraege sind erlaubt, mit dem Zeichen davor („€29", Fliesstext) oder dahinter („29 €", Preisliste nach
+    // Entwurf A, FXR-3988; im gebauten HTML steht dort ein Tag zwischen Zahl und Zeichen). Alles andere faellt.
     id: 'eurozeichen',
-    re: /€(?!(29|59|99)\b)/,
+    re: /(?<!(?<![\d.,])(?:29|59|99)(?:\s|&nbsp;|<[^>]*>)*)€(?!(?:29|59|99)\b)/,
     why: 'Eurozeichen außerhalb der drei entschiedenen Preise €29 · €59 · €99 (E-C341)',
-    trips: ['39 € pro Monat', '€100 per month', '€199', '€19 / month', '€49 / month', '€69 / month', '€79 / month', '€290', '€599'],
-    passes: ['no currency signs anywhere', 'One account is listed at €29 / month', '€59 / month', '€99 / month'],
+    trips: ['39 € pro Monat', '€100 per month', '€199', '€19 / month', '€49 / month', '€69 / month', '€79 / month', '€290', '€599', '49 € im Monat', '129 €', '1.299 €', '19<small>€ im Monat</small>'],
+    passes: ['no currency signs anywhere', 'One account is listed at €29 / month', '€59 / month', '€99 / month', '29 €', '59 € im Monat, inkl. MwSt.', '99<small data-x>€ per month</small>'],
   },
   {
     id: 'waehrungsbetrag',
@@ -63,7 +58,7 @@ export const CLAIM_RULES = [
     re: /\b(39|49)\s?(\$|€|usd|eur|\/\s?mo|per month|a month|monthly)/i,
     why: 'Preisnennung (E-C009 offen — Website nennt KEINE Preise)',
     trips: ['49 per month', '39/mo'],
-    passes: ['pricing is announced with the founders circle'],
+    passes: ['every tier has every feature'],
   },
   {
     id: 'nutzerzahlen',
@@ -92,6 +87,22 @@ export const CLAIM_RULES = [
     why: 'Rendite-/Winrate-Zahl',
     trips: ['a 70% win rate', '12 % return', 'a 62.5 % winrate'],
     passes: ['0.5 % risk per trade', 'the drawdown limit is defined in percent'],
+  },
+
+  // ── FXR-4104 / FXR-3988 (Michael 2026-12-24): kein Gruenderkreis, kein Gruenderpreis ──
+  {
+    id: 'gruenderkreis',
+    re: /\bfounders?['’]?s?\s+(?:circle|price|pricing|window|seat|conditions)|\bGründer(?:kreis|preis|fenster)/i,
+    why: 'Gründerkreis/Gründerpreis (entfallen, Michael 2026-12-24)',
+    trips: ['a seat in the founders circle', 'the founders price is stated in your invitation', 'the first founders window opens', 'dein Platz im Gründerkreis', 'der Gründerpreis'],
+    passes: ['Michael, founder of FixedR', 'Gründer, FixedR'],
+  },
+  {
+    id: 'erzwingen',
+    re: /\b(?:FixedR|the guard|der Wächter)\s+(?:enforces?|blocks?|erzwingt|verbietet)\b/i,
+    why: '„erzwingt" statt „warnt" (E-C339: FixedR warnt, fest ist nur der Stop)',
+    trips: ['FixedR enforces your limits', 'FixedR erzwingt das Tageslimit'],
+    passes: ['FixedR warns with numbers', 'FixedR warnt mit Zahlen', 'without a stop no order leaves'],
   },
 
   // ── E-C162 (2026-08-27) — Titel-/Sprachregeln aus Transkript Teil 3 ──────────

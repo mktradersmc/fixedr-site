@@ -64,7 +64,7 @@ Eine Anzeige in Währung auf einem fiktiven Konto spiegelt eine Greifbarkeit vor
 
 Denken in R kannst du auf jeder Plattform üben. Das Journal in R führen, die Gewinn-und-Verlust-Anzeige abkleben, im Kopf umrechnen. Viele disziplinierte Trader tun das, und es funktioniert – bis zu dem einen gestressten Abend, an dem es nicht funktioniert, weil das Geld immer nur einen Blick entfernt war.
 
-Wir sind beim Bau von [FixedR](/de/product) den anderen Weg gegangen: die Disziplin zur Struktur machen. Es gibt keine Geldanzeige zum Abdecken, weil es keine Geldanzeige gibt. Jeder Trade braucht einen Stop Loss, bevor es ihn geben kann – nicht als Ermahnung, sondern weil es ohne Stop kein R gibt und ohne R nichts zu zeigen. Die Positionsgröße ergibt sich aus dem Risiko-Prozentsatz. Das Journal, der Kalender, die Statistik: alles in R, vergleichbar über Konten und Monate hinweg, zur Währung kein Wort.
+Wir sind beim Bau von [FixedR](/de/docs) den anderen Weg gegangen: die Disziplin zur Struktur machen. Es gibt keine Geldanzeige zum Abdecken, weil es keine Geldanzeige gibt. Jeder Trade braucht einen Stop Loss, bevor es ihn geben kann – nicht als Ermahnung, sondern weil es ohne Stop kein R gibt und ohne R nichts zu zeigen. Die Positionsgröße ergibt sich aus dem Risiko-Prozentsatz. Das Journal, der Kalender, die Statistik: alles in R, vergleichbar über Konten und Monate hinweg, zur Währung kein Wort.
 
 Keine versteckte Einstellung. Kein Schalter, den jemand um Mitternacht nach einer Verlustserie umlegt. Dass das Geld fehlt, ist die Architektur.
 

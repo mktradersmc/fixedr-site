@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { langOf, localizePath } from '../i18n';
+interface Props { posts: any[]; description: string; lead: string }
+const { posts, description, lead } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const sorted = [...posts].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base title="Blog" description={description}>
+  <header class="text-head"><div class="wrap">
+    <p class="crumb"><a href={localizePath('/', lang)}>FixedR</a> / Blog</p>
+    <h1>Blog</h1>
+    <p class="lead">{lead}</p>
+  </div></header>
+  <div class="wrap"><div class="posts">
+    {sorted.map((p) => (
+      <a href={localizePath(`/blog/${p.slug}`, lang)}>
+        <time>{p.data.date.toISOString().slice(0, 10)}</time>
+        <h2>{p.data.title}</h2>
+        <p>{p.data.description}</p>
+      </a>
+    ))}
+  </div></div>
+</Base>

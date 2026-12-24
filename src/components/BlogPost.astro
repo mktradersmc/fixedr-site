@@ -1,0 +1,41 @@
+---
+// One post, both languages. The list of headings is read from the rendered text, so it cannot go stale.
+import Base from '../layouts/Base.astro';
+import { langOf, localizePath, UI } from '../i18n';
+const { post, posts } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = UI[lang];
+const l = (href: string) => localizePath(href, lang);
+const { Content, headings } = await post.render();
+const chapters = headings.filter((h: { depth: number }) => h.depth === 2);
+// Reading time from the raw text: 200 words per minute, whole minutes.
+const minutes = Math.max(1, Math.round(post.body.split(/\s+/).filter(Boolean).length / 200));
+const day = (d: Date) => d.toISOString().slice(0, 10);
+const more = posts
+  .filter((p: { slug: string }) => p.slug !== post.slug)
+  .sort((a: { data: { date: Date } }, b: { data: { date: Date } }) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+---
+<Base title={post.data.title} description={post.data.description}>
+  <header class="text-head"><div class="wrap">
+    <p class="crumb"><a href={l('/blog')}>Blog</a> / {day(post.data.date)}</p>
+    <h1 class="long">{post.data.title}</h1>
+    <p class="lead">{post.data.description}</p>
+  </div></header>
+  <div class="wrap text-body">
+    <aside>
+      <span>{t.blogInThisPost}</span>
+      {chapters.map((c: { slug: string; text: string }) => <a href={`#${c.slug}`}>{c.text}</a>)}
+      <span class="note">{t.blogReadingTime(minutes)}</span>
+    </aside>
+    <article class="prose">
+      <Content />
+      <hr />
+      <p><a href={l('/blog')}>{t.blogAllPosts}</a></p>
+      <h2>{t.blogKeepReading}</h2>
+      <div class="posts small">
+        {more.map((p: any) => <a href={l(`/blog/${p.slug}`)}><time>{day(p.data.date)}</time><h3>{p.data.title}</h3></a>)}
+      </div>
+    </article>
+  </div>
+</Base>

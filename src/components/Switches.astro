@@ -1,0 +1,41 @@
+---
+// Language and theme switch, shared by both frames. The two language links have a fixed place
+// (FXR-164) and are real links to this page in the other language; "current" is set at build time.
+import { langOf, localizePath, neutralPath, UI } from '../i18n';
+const lang = langOf(Astro.currentLocale);
+const t = UI[lang];
+const path = neutralPath(Astro.url.pathname);
+---
+<div class="lang" role="group" aria-label={t.langSwitchLabel}>
+  <a href={localizePath(path, 'de')} hreflang="de" lang="de" data-lang-de aria-current={lang === 'de' ? 'true' : undefined}>DE</a><a href={path} hreflang="en" lang="en" data-lang-en aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+</div>
+<button type="button" class="theme" data-toggle-theme aria-label={t.themeLabel} aria-pressed="false"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+<script>
+  // One document-level listener for language, theme and menu; both frames load it once.
+  const root = document.documentElement;
+  const themeButtons = document.querySelectorAll<HTMLElement>('[data-toggle-theme]');
+  const syncTheme = () => themeButtons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
+  const store = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* private mode: the choice lasts for this page */ } };
+  const setMenu = (open: boolean) => {
+    document.body.classList.toggle('menu-open', open);
+    document.querySelectorAll('[data-toggle-menu]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+  };
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('[data-lang-en]')) store('fixedr-lang', 'EN');
+    else if (target.closest('[data-lang-de]')) store('fixedr-lang', 'DE');
+    else if (target.closest('[data-toggle-theme]')) {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      store('fixedr-theme', root.dataset.theme);
+      syncTheme();
+    } else if (target.closest('[data-toggle-menu]')) setMenu(!document.body.classList.contains('menu-open'));
+    else if (target.closest('[data-close-menu], .nav-links a, .side a')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    try { if (localStorage.getItem('fixedr-theme')) return; } catch { /* no stored choice possible */ }
+    root.dataset.theme = e.matches ? 'dark' : 'light';
+    syncTheme();
+  });
+  syncTheme();
+</script>

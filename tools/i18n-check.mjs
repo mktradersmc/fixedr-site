@@ -48,6 +48,9 @@ const ALLOWED_TERMS = [
   'Calls', 'Call', 'Trading', 'Trader', 'Trade', 'Trades', 'Order', 'Orders', 'Local-first',
   // indicator names are never translated
   'Support and Resistance', 'ICT Sessions', 'Market Structure', 'Fair Value Gaps',
+  'Economic Calendar', 'Opening Gaps', 'Order Blocks', 'Auto Key Levels',
+  // labels of the application and terms without a German word in trading
+  'Set and Forget', 'Add-on', 'Future', 'Futures',
   // platforms and firms
   'MetaTrader', 'NinjaTrader', 'FTMO Swing', 'Apex PA',
   // FXR-3988: firm names of the rule profiles, and the payout as traders call it in German too
@@ -120,6 +123,7 @@ function selfTest() {
     'Lesezeit · etwa 6 Minuten',
     'Kein Stop, kein Trade. Das Risiko steht vor dem Einstieg fest.',
     'Plan your trade, trade your plan.',
+    'Mit „Set and Forget“ öffnen; das Add-on führt im 6E-Future aus.',
     'Support and Resistance, ICT Sessions, Market Structure und Fair Value Gaps',
     'FixedR Basic, Advanced und Pro – Drawdown, Stop Loss, Take Profit, Footprint, CVD und Prop Firm',
     'Art. 6 Abs. 1 lit. a DSGVO',

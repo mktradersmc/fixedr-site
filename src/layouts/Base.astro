@@ -1,356 +1,55 @@
 ---
-// Grund-Layout: Head (SEO/OG), Kopfleiste, Fußzeile. Keine Tracker, keine externen
-// Ressourcen — Fonts kommen aus node_modules und werden von Astro lokal gebündelt.
-// Runde 13 (FXR-142): Kopfleiste/Fußzeile jetzt auf Tinte (Referenz `export-web-v2`).
-// FXR-164 (Michael 2026-09-05: "Header muss in allen Ansichten gleich sein"): Kopfleiste
-// jetzt drei Zonen (Marke/Menü/Aktionen), gemessen an `temp/export-web-v3/FixedR Web
-// Home.html` (Runde 15). Ausschließlich hier geändert — keine Sonderfassung je Seite.
-import '@fontsource-variable/geist';
-import '@fontsource-variable/geist-mono';
+// Site frame in the approved design A (FXR-3988): header on ink, footer on ink, everything between
+// belongs to the page. The docs have their own frame (Docs.astro).
 import '@fontsource-variable/space-grotesk';
-import '../styles/global.css';
-import '../styles/mega.css';
-import { SITE_TITLE, TAGLINE, DESCRIPTION, DESCRIPTION_DE } from '../config';
-import Icon from '../components/Icon.astro';
-import { langOf, localizePath, stripLocale, UI } from '../i18n';
-import { bannerLanes, featurePages } from '../i18n/content';
+import '../styles/shared.css';
+import '../styles/site.css';
+import SiteHead from '../components/SiteHead.astro';
+import Logo from '../components/Logo.astro';
+import Switches from '../components/Switches.astro';
+import { langOf, localizePath, neutralPath, UI } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
-  narrow?: boolean;
-  /** Seiten mit eigenen <section>-Bändern setzen das Innen-Wrapping selbst. */
-  bare?: boolean;
 }
-// FXR-3379: the language comes from the route (`/de/...` → German), never from a prop —
-// a page cannot end up with German text inside an English frame or the other way round.
+// The language comes from the route (`/de/...` is German), never from a prop.
 const lang = langOf(Astro.currentLocale);
 const t = UI[lang];
 const l = (href: string) => localizePath(href, lang);
-const BANNER_LANES = bannerLanes(lang);
-const FEATURE_PAGES = featurePages(lang);
-const { title, description = lang === 'de' ? DESCRIPTION_DE : DESCRIPTION, narrow = false, bare = false } = Astro.props;
-const fullTitle = title ? `${title} — ${SITE_TITLE}` : `${SITE_TITLE} — ${TAGLINE}`;
-// Aktive Seite in der Kopfleiste (Kanvas 2026-09-02): Marke statt Neutral auf dem
-// Nav-Ziel, das der aktuellen Seite entspricht. Nur /product, /methodology, /trust
-// tragen ein eigenes Nav-Ziel — Home hat keins, deshalb bleibt dort alles neutral.
-// FXR-164 (gefunden beim Sichtprüfen): `build.format: 'file'` (astro.config.mjs) liefert
-// Astro.url.pathname WÄHREND des Baus mit ".html"-Endung (z. B. "/product.html" statt
-// "/product") — der Vergleich unten traf deshalb auf JEDER Seite ins Leere, kein
-// aria-current wurde je gesetzt. Erst die Endung abschneiden, dann vergleichen.
-// FXR-3379: `path` is the language-neutral path (`/de/product` → `/product`), so the
-// active-page logic below is written once for both languages.
-const localPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
-const path = stripLocale(localPath);
-// Counterparts for hreflang and for the language switch. Every page exists in both
-// languages (tools/i18n-check.mjs breaks the build otherwise), so this is a prefix.
-const pathEn = path;
-const pathDe = localizePath(path, 'de');
-const alternateEn = new URL(pathEn, Astro.site);
-const alternateDe = new URL(pathDe, Astro.site);
-// FXR-3988: the canonical address is the page's own hreflang address. It used to be built from
-// `Astro.url.pathname`, which carries `.html` during the build (see above) — `/product.html` as
-// canonical next to `/product` as hreflang names two addresses for one page.
-const canonical = lang === 'de' ? alternateDe : alternateEn;
-const isActive = (href: string) => (path === href ? 'page' : undefined);
-// FXR-239: „Product" bleibt auch auf den acht Unterseiten das aktive Nav-Ziel — sonst
-// stünde man auf /product/metrics und die Leiste zeigte nirgends, wo man ist.
-const inProduct = path === '/product' || path.startsWith('/product/');
+const path = neutralPath(Astro.url.pathname);
+const { title, description } = Astro.props;
+const FOOT: [string, string][] = [
+  ['/docs', 'Docs'], ['/trust', t.navTrust], ['/faq', t.navFaq], ['/blog', t.navBlog], ['/hilfe', t.navHelp],
+  ['/imprint', t.footerImprint], ['/privacy', t.footerPrivacy],
+];
 ---
 <!doctype html>
-<html lang={lang} data-lang={lang}>
+<html lang={lang} data-lang={lang} data-theme="light">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    {/* E-C216 (2026-09-02): kein Produktivdeploy, die Site steht hinter einer
-        Login-Wall auf dem Testserver. JEDE Seite bleibt uncrawlbar, solange dieser
-        Zustand gilt — dazu public/robots.txt (Disallow: /) und der dist-Wächter
-        (tools/guards.mjs --dist), der den Bau bricht, wenn diese Zeile fehlt. */}
-    <meta name="robots" content="noindex,nofollow" />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={alternateEn} />
-    <link rel="alternate" hreflang="de" href={alternateDe} />
-    <link rel="alternate" hreflang="x-default" href={alternateEn} />
-    {/* FXR-3379 — first visit follows the browser language, a choice made with the
-        switch is remembered (localStorage `fixedr-lang`, EN | DE) and wins from then on.
-        FXR-3988 (Michael 2026-12-24): only the HOME page redirects. A German browser gets
-        German on its first visit of the home page; every other address shows the language
-        its link names, so a shared English link or the help page opened from the app is
-        never turned around. Inside the site the language is carried by the links.
-        Inline and before the body, so the wrong language never paints. The target is
-        this page's own counterpart from the hreflang links above — never built from
-        `location`, so an unknown URL served as 404 cannot redirect in a loop. Only the
-        pathname is used: the redirect stays on the host the visitor is on (test server,
-        local preview). Without JavaScript the page simply stays in its own language. */}
-    <script is:inline>
-      (function () {
-        try {
-          var home = /^\/(de\/?)?(index(\.html)?)?$/.test(location.pathname);
-          if (!home) return;
-          var stored = localStorage.getItem('fixedr-lang');
-          var page = document.documentElement.lang === 'de' ? 'de' : 'en';
-          // The browser language only ever leads from the English home page to the German one.
-          // Somebody who opens /de on purpose stays there unless they chose English before.
-          var wanted = stored === 'DE' ? 'de' : stored === 'EN' ? 'en'
-            : (page === 'en' && (navigator.language || '').toLowerCase().indexOf('de') === 0 ? 'de' : page);
-          if (wanted === page) return;
-          var alt = document.querySelector('link[rel="alternate"][hreflang="' + wanted + '"]');
-          if (!alt) return;
-          location.replace(new URL(alt.href).pathname + location.search + location.hash);
-        } catch (e) { /* storage blocked: stay on this page */ }
-      })();
-    </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <meta name="theme-color" content="#06070a" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="generator" content={Astro.generator} />
-    <slot name="head" />
+    <SiteHead title={title} description={description}><slot name="head" /></SiteHead>
   </head>
   <body>
-    <header class="site">
-      <div class="inner">
-        <a class="logo" href={l('/')} aria-label={t.homeLabel}>
-          {/* Die Aufstellung ist gezeichnet, nicht gesetzt: Bildmarke, Wortmarke und
-              Untertitel liegen als Pfade vor, damit sie unabhängig von geladenen
-              Schriften sitzen. Deshalb steht die Tagline hier nicht als Text. Auf
-              der jetzt dunklen Kopfleiste (Runde 13) braucht es die helle Variante. */}
-          <img src="/logo-full-on-dark.svg" alt={t.logoAlt} width="140" height="41" />
-        </a>
-        <nav>
-          {/* product §3 Stufe 1: /product und /methodology sind die zwei
-              Stockwerke des Angebots (R2), /trust die Vertrauensseite (§6). Reihenfolge
-              folgt der Kaufentscheidung: was es tut, wie es bindet, warum man ihm traut. */}
-          {/* FXR-239 — Form wortgleich nach `temp/export-web-v4`: der Klapp-Pfeil sitzt IM
-              Link (10×10, `margin-left:5px`, dreht 180°), es gibt keinen zweiten Knopf
-              daneben. „Product" bleibt damit ein Link und führt ohne JavaScript und mit
-              dem Finger auf die Nabe /product — dort stehen dieselben acht als Kacheln. */}
-          <span class="nav-item" data-mega-root>
-            <a href={l('/product')} aria-current={inProduct ? 'page' : undefined} aria-expanded="false" aria-controls="product-mega" data-mega-link>
-              {t.navProduct}<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"></path></svg>
-            </a>
-          </span>
-          <a href={l('/methodology')} aria-current={isActive('/methodology')}>{t.navMethodology}</a>
-          <a href={l('/trust')} aria-current={isActive('/trust')}>{t.navTrust}</a>
-          <a href={l('/manifesto')} aria-current={isActive('/manifesto')}>{t.navManifesto}</a>
-          <a href={l('/faq')} aria-current={isActive('/faq')}>{t.navFaq}</a>
-          <a href={l('/blog')} aria-current={isActive('/blog')}>{t.navBlog}</a>
-        </nav>
-        <span class="head-actions">
-          {/* Sprachwechsel (FXR-164, gemessen an `FixedR Web Home.html`: Höhe 26px,
-              Innenrand 0 9px, Rahmenradius außen 6px/innen 4px, Geist Mono 12/600).
-              Der Mechanismus bleibt unverändert (data-lang-switch, localStorage, reiner
-              UI-Zustand ohne Fließtext-Übersetzung) — nur die Gestalt wird zum
-              Segmentschalter statt Textlink ("EN / DE"). Ob echte DE-Übersetzung folgen
-              soll, ist weiter eine offene Frage an Michael (Protokoll).
-              FXR-164 (Michael 2026-09-05, "die sprachen ... die reihenfolge nicht
-              wechseln"): EN steht fest links, DE fest rechts — beide Glieder tragen ihre
-              Sprache als eigenes, unveränderliches Element (data-lang-en/-de). Nur die
-              Klasse "active" wandert per Skript zwischen ihnen, nie der Text. */}
-          {/* FXR-3379: the switch is now two real links to the same page in the other
-              language. Position stays fixed (EN left, DE right, FXR-164); "active" is set
-              at build time from the page language, so it is right without JavaScript. */}
-          <span class="lang-switch" data-lang-switch role="group" aria-label={t.langSwitchLabel}>
-            <a class:list={['seg', lang === 'en' && 'active']} href={pathEn} hreflang="en" lang="en" data-lang-en aria-current={lang === 'en' ? 'true' : undefined}>EN</a><a class:list={['seg', lang === 'de' && 'active']} href={pathDe} hreflang="de" lang="de" data-lang-de aria-current={lang === 'de' ? 'true' : undefined}>DE</a>
-          </span>
-          <a class="cta" href={l('/waitlist')}>{t.cta}</a>
-        </span>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="nav"><div class="wrap">
+      <a class="brand" href={l('/')} aria-label={t.homeLabel}><Logo /></a>
+      <nav class="nav-links" id="site-nav" aria-label={t.navLabel}>
+        <a href={l('/docs/one-trade-many-accounts')}>{t.navOneTrade}</a>
+        <a href={l('/docs')}>Docs</a>
+        <a href={`${l('/')}#pricing`}>{t.navPricing}</a>
+      </nav>
+      <div class="nav-tools">
+        <Switches />
+        <a class="btn primary small" href={path === '/' ? '#waitlist' : l('/waitlist')}>{t.waitlist}</a>
+        <button type="button" class="menu-btn" data-toggle-menu aria-expanded="false" aria-controls="site-nav" aria-label={t.menuLabel}>≡</button>
       </div>
-
-      {/* ── Produkt-Aufklappbanner ───────────────────────────────────────────
-          Form und Werte aus `temp/export-web-v5`: Overlay ueber volle Breite, vier
-          Lanes zu je einem Symbolkaestchen und einem Mono-Label, darunter die Punkte
-          mit eigenem Strichsymbol statt der Mono-Nummern aus v4. */}
-      <div class="mega" id="product-mega" hidden data-mega-panel>
-        <div class="inner">
-          {BANNER_LANES.map((lane) => (
-            <div class="mega-lane">
-              <span class="lane-head">
-                <span class="box"><Icon name={lane.icon} size={15} /></span>
-                <span class="name">{lane.name}</span>
-              </span>
-              {lane.items.map((item) => (
-                <a class="mega-item" href={l(`/product/${item.slug}`)}>
-                  <span class="ic"><Icon name={item.icon} size={15} stroke={1.5} /></span>
-                  <span class="tx">
-                    <span class="t">{item.title}</span>
-                    <span class="d">{item.text}</span>
-                  </span>
-                </a>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    </header>
-    <main class={narrow ? 'narrow' : undefined}>
-      {bare ? <slot /> : <div class="wrap"><slot /></div>}
-    </main>
-    <footer class="site ink">
-      <div class="inner">
-        {/* FXR-239 — Form wortgleich nach `temp/export-web-v4`: ein Raster über die
-            volle Inhaltsbreite, `minmax(0,1.4fr) repeat(4,minmax(0,1fr))`, Abstand 40.
-            Vorher war es ein `flex` mit `space-between`, das die Spalten
-            zusammendrängte statt sie über die Breite zu verteilen. Die Technik-Marken
-            unter dem Markentext gehören ebenfalls zur Vorlage. */}
-        <div class="footer-cols">
-          <div class="brand-col">
-            <img src="/logo-full-on-dark.svg" alt="FixedR" width="128" height="38" />
-            <p>{t.footerBrand}</p>
-            <span class="tech">
-              <span>MetaTrader</span><span>NinjaTrader</span>
-            </span>
-          </div>
-          <nav>
-            <div class="group">
-              <span class="group-label">{t.footerProduct}</span>
-              <a href={l('/product')}>{t.navProduct}</a>
-              <a href={l('/methodology')}>{t.navMethodology}</a>
-              <a href={l('/trust')}>{t.navTrust}</a>
-            </div>
-            {/* FXR-239: die acht Feature-Seiten auch in der Fußzeile — auf dem Handy ist
-                sie heute der EINZIGE Weg dorthin (`header.site nav` ist unter 780px
-                ausgeblendet, ein Mobil-Menü gibt es noch nicht). Aus derselben Quelle
-                wie das Banner, damit keine dritte Liste entsteht. */}
-            <div class="group">
-              <span class="group-label">{t.footerFeatures}</span>
-              {FEATURE_PAGES.map((p) => (
-                <a href={l(`/product/${p.slug}`)}>{p.title}</a>
-              ))}
-            </div>
-            <div class="group">
-              <span class="group-label">{t.footerRead}</span>
-              <a href={l('/manifesto')}>{t.navManifesto}</a>
-              <a href={l('/faq')}>{t.navFaq}</a>
-              <a href={l('/blog')}>{t.navBlog}</a>
-              <a href={l('/hilfe')}>{t.navHelp}</a>
-            </div>
-            <div class="group">
-              <span class="group-label">{t.footerLegal}</span>
-              <a href={l('/imprint')}>{t.footerImprint}</a>
-              <a href={l('/privacy')}>{t.footerPrivacy}</a>
-            </div>
-          </nav>
-        </div>
-        {/* FXR-239: dieser Absatz steht in `export-web-v4` und fehlte im Bau. Er ist
-            nicht Kosmetik — er sagt, dass FixedR keine Konten, Gelder oder Marktdaten
-            hält und keine Anlageberatung ist. Vorlage: 12px, `max-width: 90ch`. */}
-        <p class="footer-disclaimer">{t.footerDisclaimer}</p>
-        <div class="footer-legal">
-          <span class="mono">© FixedR</span>
-          <span class="notrack">{t.footerNoTrack}</span>
-        </div>
-      </div>
-    </footer>
-    <script>
-      // ── Produkt-Aufklappbanner (FXR-239) ──────────────────────────────────────
-      // Mechanik wortgleich nach `temp/export-web-v4`: das Ueberfahren EINES Nav-Glieds
-      // entscheidet — „Product" oeffnet, jedes andere schliesst (sonst bliebe das Menue
-      // stehen, waehrend man schon auf „Trust" zeigt). Das Verlassen der ganzen
-      // Kopfleiste schliesst ebenfalls; dazwischen liegt eine Luecke, weshalb die Regel
-      // an der Kopfleiste haengt und nicht am Menue.
-      //
-      // Zwei Zusaetze, die die GESTALT nicht anfassen und nur Sackgassen vermeiden:
-      // Tastaturfokus oeffnet (sonst waeren die acht Ziele per Tab unerreichbar) und Esc
-      // schliesst. Mit dem Finger gibt es kein Ueberfahren — dort fuehrt „Product" als
-      // Link auf die Nabe /product, wo dieselben acht als Kacheln stehen.
-      const megaHeader = document.querySelector('header.site');
-      const megaPanel = document.querySelector<HTMLElement>('[data-mega-panel]');
-      const megaLink = document.querySelector<HTMLElement>('[data-mega-link]');
-      const megaRoot = document.querySelector<HTMLElement>('[data-mega-root]');
-      if (megaHeader && megaPanel && megaLink && megaRoot) {
-        const setMega = (open: boolean) => {
-          megaPanel.hidden = !open;
-          megaLink.setAttribute('aria-expanded', open ? 'true' : 'false');
-          if (open) megaRoot.setAttribute('data-open', '');
-          else megaRoot.removeAttribute('data-open');
-        };
-        // BEFUND (Ereignisfolge headless mitgeschrieben, 2026-09-11): `mouseenter` ist auf
-        // Touch NICHT leer — Chromium feuert es beim Tippen synthetisch. Ohne Pruefung des
-        // Zeigertyps oeffnete das Menue beim Antippen und verdeckte das Linkziel. Die
-        // Hover-Strecke gehoert ausschliesslich der echten Maus, Enter wie Leave.
-        for (const link of Array.from(megaHeader.querySelectorAll('nav a'))) {
-          link.addEventListener('pointerenter', (e) => {
-            if ((e as PointerEvent).pointerType !== 'mouse') return;
-            setMega(link === megaLink);
-          });
-        }
-        megaHeader.addEventListener('pointerleave', (e) => {
-          if ((e as PointerEvent).pointerType !== 'mouse') return;
-          setMega(false);
-        });
-        // Nur Tastaturfokus, nie Zeigerfokus: ein Tippen fokussiert den Link, bevor es ihm
-        // folgt — ein bedingungsloser Fokus-Oeffner haette dabei das Menue aufgeklappt.
-        megaLink.addEventListener('focus', () => {
-          try {
-            if (megaLink.matches(':focus-visible')) setMega(true);
-          } catch {
-            /* ohne :focus-visible lieber nicht oeffnen */
-          }
-        });
-        megaHeader.addEventListener('focusout', (e) => {
-          const to = (e as FocusEvent).relatedTarget as Node | null;
-          if (!to || !megaHeader.contains(to)) setMega(false);
-        });
-        document.addEventListener('keydown', (e) => {
-          if ((e as KeyboardEvent).key !== 'Escape' || megaPanel.hidden) return;
-          setMega(false);
-          megaLink.focus();
-        });
-      }
-
-      // ── Reveal beim Hereinscrollen (v6, alle Seiten) ─────────────────────────
-      // Vorlage `export-web-v6`: IntersectionObserver mit `rootMargin: 0 0 -12% 0`,
-      // Startzustand `opacity:0; translateY(28px)`, Uebergang .8s ease.
-      //
-      // ⚠️ Der Anfangszustand wird NUR fuer Elemente gesetzt, die beim Laden UNTERHALB
-      // des Fensters liegen (`top > innerHeight`). Alles im ersten Bildschirm bleibt
-      // sofort sichtbar — sonst waere der Hero beim Laden fuer eine Sekunde leer.
-      // Aus demselben Grund steht `opacity:0` nicht im CSS: ohne JavaScript soll die
-      // Seite vollstaendig da sein, nicht unsichtbar.
-      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
-      if (revealEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const ioReveal = new IntersectionObserver(
-          (es) => es.forEach((e) => {
-            if (!e.isIntersecting) return;
-            const el = e.target as HTMLElement;
-            el.style.opacity = '1';
-            el.style.transform = 'none';
-            ioReveal.unobserve(el);
-          }),
-          { rootMargin: '0px 0px -12% 0px' },
-        );
-        for (const el of revealEls) {
-          if (el.getBoundingClientRect().top > window.innerHeight) {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(28px)';
-          }
-          ioReveal.observe(el);
-        }
-      }
-
-      // ── Language switch (FXR-3379) ───────────────────────────────────────────
-      // The two segments are real links to this page in the other language. A click
-      // stores the choice BEFORE the navigation, so the redirect in the head of the
-      // next page already sees it and the choice holds on every later visit.
-      const LANG_KEY = 'fixedr-lang';
-      for (const [selector, value] of [['[data-lang-en]', 'EN'], ['[data-lang-de]', 'DE']] as const) {
-        document.querySelector(selector)?.addEventListener('click', () => {
-          try {
-            localStorage.setItem(LANG_KEY, value);
-          } catch {
-            /* private mode: the link still leads to the other language */
-          }
-        });
-      }
-    </script>
+    </div></header>
+    <main id="main"><slot /></main>
+    <footer class="foot"><div class="wrap">
+      <span>FixedR · {t.claim}</span>
+      <span>{t.disclaimerShort}</span>
+      <span class="foot-links">{FOOT.map(([href, label]) => <a href={l(href)}>{label}</a>)}</span>
+      <span class="foot-legal">{t.footerDisclaimer} {t.footerNoTrack}</span>
+    </div></footer>
   </body>
 </html>

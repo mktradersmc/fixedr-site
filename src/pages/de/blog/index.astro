@@ -1,31 +1,10 @@
 ---
-// German counterpart of /blog (FXR-3379): lists the posts of the `blog-de` collection.
-import TextPage from '../../../layouts/TextPage.astro';
+import BlogIndex from '../../../components/BlogIndex.astro';
 import { getCollection } from 'astro:content';
-import { UI } from '../../../i18n';
-
-const t = UI.de;
-const posts = (await getCollection('blog-de')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const posts = await getCollection('blog-de');
 ---
-<TextPage
-  title="Blog"
+<BlogIndex
+  posts={posts}
   description="Essays über Trading, das beim Risiko anfängt: Denken in R, die Psychologie der Prop Firms und was Trading in Sachen Disziplin von der Luftfahrt lernen kann."
-  eyebrow="Lesen"
-  h1="Blog"
-  seite="Blog"
-  hinweis="Fünf Beiträge. Geschrieben für Prop-Trader, nicht für Suchmaschinen."
-  bare
->
-  <div class="blog-raster">
-    {posts.map((post, i) => (
-      <a href={`/de/blog/${post.slug}`} class:list={[i === 0 && 'gross']}>
-        <span class="datum">{post.data.date.toISOString().slice(0, 10)}</span>
-        <span class="t">{post.data.title}</span>
-        <span class="d">{post.data.description}</span>
-        <span class="read" aria-hidden="true">{t.blogRead}</span>
-      </a>
-    ))}
-  </div>
-</TextPage>
+  lead="Geschrieben für Prop-Trader, nicht für Suchmaschinen."
+/>

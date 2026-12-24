@@ -26,7 +26,7 @@ Hi,
 
 ## Builder's note
 
-[[Three sentences: what changed in FixedR, what was broken, what a founder said (only with permission).]]
+[[Three sentences: what changed in FixedR, what was broken, what a trader said (only with permission).]]
 
 Michael
 Founder, FixedR

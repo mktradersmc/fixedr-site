@@ -1,19 +1,19 @@
 ---
 mail: 5
 day: 14
-subject: "The founders window: [[D1: date]], [[D1: number]] seats"
-preheader: "Why seats are limited, and what founders get."
+subject: "What happens when FixedR opens"
+preheader: "Three tiers, the same features in each, and one mail on the day."
 ---
 Hi,
 
-the first founders window opens on [[D1: date of the first window]] with [[D1: number of seats]] seats.
+this is the last mail of this short series, so here is what comes next.
 
-Why limited: I'm one founder, and I answer support myself. Ten people I can actually talk to every two weeks are worth more to the product than a hundred I can't.
+FixedR is not open yet. When you can install it, you get exactly one mail that says so. No countdown and no last-chance mails.
 
-What founders get: [[D2: founders conditions]]
+There are three tiers, Basic, Advanced and Pro. Each one has every feature. You only choose how many accounts you trade in parallel. The prices are on the website: https://fixedr.com/#pricing
 
-What I ask in return: a short call every two weeks, and honest reports when something is wrong or missing.
+If you want to know how it works before that, the docs say what you set, what you see and what you decide: https://fixedr.com/docs
 
-[[Window open: link to apply — Window closed: "You'll get exactly one mail when it opens."]]
+And one thing I'd like to know from you: what would FixedR have to do so that you'd use it on your next challenge? Just hit reply. I read every answer myself.
 
 Michael

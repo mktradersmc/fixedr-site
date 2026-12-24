@@ -6,14 +6,15 @@
  *      (fixedr-server src/waitlist/service.js cleanSource: /^\/[a-z0-9/_-]{0,80}$/)
  *   2. dist/s/<id>.html existiert, traegt noindex und data-channel-stub, und ihr Skript — ausgefuehrt mit
  *      nachgebautem sessionStorage/location — legt genau `/s/<id>` ab und leitet auf das Ziel des Kanals
- *   3. das gebaute Wartelistenskript liest den Schluessel (sonst kaeme die Herkunft nie beim Server an); nur pruefbar,
- *      wenn mit PUBLIC_WAITLIST_ENDPOINT gebaut wurde
+ *   3. die Herkunftsfunktion des Formulars nimmt /s/<id> und keinen Fremdwert, und jede Seite mit Formular laedt ihr
+ *      Skript als Modul
  *   4. Rotprobe der Waechter-Ausnahme: eine Seite unter /s/ MIT Inhalt ist keine Weiterleitung
  * Exit 0 = gruen, 1 = Befund.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
+import { channelSource } from '../src/content/waitlist-herkunft.mjs';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const findings = [];
@@ -47,28 +48,24 @@ for (const c of channels) {
   if (replacedWith !== c.target) findings.push(`${c.id}: leitet auf ${replacedWith} statt ${c.target}`);
 }
 
-const astroDir = join(root, 'dist', '_astro');
-const waitlistHtml = existsSync(join(root, 'dist', 'waitlist.html')) ? readFileSync(join(root, 'dist', 'waitlist.html'), 'utf8') : '';
-if (/data-endpoint/.test(waitlistHtml)) {
-  const bundles = existsSync(astroDir) ? readdirSync(astroDir).filter((n) => n.endsWith('.js')).map((n) => readFileSync(join(astroDir, n), 'utf8')) : [];
-  const inline = [...waitlistHtml.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  const code = [...bundles, ...inline].find((c) => /consentVersion/.test(c) && /channelSource/.test(c));
-  if (!code) findings.push('Wartelistenskript liest den Kanal nicht (channelSource fehlt)');
-  else {
-    if (/^\s*import\s/m.test(code)) findings.push('Wartelistenskript enthaelt import, wird aber woertlich ausgeliefert (Syntaxfehler im Browser)');
-    try { new vm.Script(code); } catch (e) { findings.push(`Wartelistenskript ist kein gueltiges Skript: ${e.message}`); }
-    // die Herkunftsfunktion allein ausfuehren: mit /s/yt in der Sitzung → /s/yt; mit Fremdwert → null
-    const fn = (code.match(/const channelSource = (\(\(\) => \{[\s\S]*?\}\)\(\));/) || [])[1];
-    if (!fn) findings.push('channelSource-Ausdruck nicht gefunden');
-    else {
-      const run = (value) => vm.runInNewContext(fn, { sessionStorage: { getItem: (k) => (k === key ? value : null) } });
-      if (run('/s/yt') !== '/s/yt') findings.push(`Wartelistenskript liest Schluessel ${key} nicht (gleich SOURCE_KEY?)`);
-      if (run('https://evil.example/x') !== null) findings.push('Wartelistenskript nimmt einen Fremdwert als Herkunft');
-      if (!sourcePattern.test('/s/calc') || run('/s/calc') !== '/s/calc') findings.push('Muster im Wartelistenskript weicht von SOURCE_PATTERN ab');
-    }
-  }
-} else {
-  console.log('Hinweis: ohne PUBLIC_WAITLIST_ENDPOINT gebaut — Punkt 3 nicht pruefbar.');
+// FXR-3988: die Herkunft liest src/content/waitlist-herkunft.mjs; hier laeuft dieselbe Funktion, die das Formular
+// importiert. Dazu gilt fuer den gebauten Stand: jede Seite mit Formular laedt ihr Skript als Modul, und kein
+// woertlich ausgeliefertes Skript enthaelt ein import (genau das war bis 2026-12-24 der Fall: Syntaxfehler im Browser).
+const pattern = new RegExp((src.match(/SOURCE_PATTERN\s*=\s*\/(.+)\/;/) || [])[1] || '(?!)');
+const run = (value) => channelSource(key, pattern, { getItem: (k) => (k === key ? value : null) });
+if (run('/s/yt') !== '/s/yt' || run('/s/calc') !== '/s/calc') findings.push('waitlist-herkunft liest den Kanal nicht');
+if (run('https://evil.example/x') !== null) findings.push('waitlist-herkunft nimmt einen Fremdwert als Herkunft');
+let forms = 0;
+for (const page of ['index', 'de', 'waitlist', 'de/waitlist']) {
+  const file = join(root, 'dist', `${page}.html`);
+  if (!existsSync(file)) { findings.push(`dist/${page}.html fehlt`); continue; }
+  const html = readFileSync(file, 'utf8');
+  if (!/<form[^>]*data-waitlist/.test(html)) { findings.push(`${page}: Formular der Warteliste fehlt`); continue; }
+  forms += 1;
+  const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
+  for (const [, attrs, code] of scripts) if (!/type="module"/.test(attrs) && /^\s*import\s/m.test(code)) findings.push(`${page}: Skript mit import wird woertlich ausgeliefert`);
+  const code = scripts.map(([, attrs, inline]) => { const s = (attrs.match(/src="([^"]+)"/) || [])[1]; return s ? readFileSync(join(root, 'dist', s), 'utf8') : inline; }).join('\n');
+  if (!code.includes('consentVersion') || !code.includes(key)) findings.push(`${page}: das Skript des Formulars fehlt oder kennt den Kanal nicht`);
 }
 
 // Rotprobe der Ausnahme im Waechter (gleiche Bedingung wie tools/guards.mjs isChannelStub)
@@ -78,4 +75,4 @@ if (!exempt('<html data-channel-stub><body><p><a href="/">x</a></p></body></html
 if (exempt('<html data-channel-stub><body><main><h1>Seite</h1><a href="/">x</a></main></body></html>')) findings.push('Rotprobe: Seite mit Inhalt waere ausgenommen');
 
 if (findings.length) { for (const f of findings) console.log(`ROT  ${f}`); process.exitCode = 1; }
-else console.log(`gruen: ${channels.length} Kanaele, je /s/<id> legt die Herkunft ab und leitet weiter; Rotprobe der Ausnahme 2/2`);
+else console.log(`gruen: ${channels.length} Kanaele, je /s/<id> legt die Herkunft ab und leitet weiter; ${forms} Formularseiten; Rotprobe der Ausnahme 2/2`);

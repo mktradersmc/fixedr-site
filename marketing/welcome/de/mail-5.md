@@ -1,19 +1,19 @@
 ---
 mail: 5
 day: 14
-subject: "Das Gründerfenster: [[D1: Datum]], [[D1: Zahl]] Plätze"
-preheader: "Warum die Plätze begrenzt sind und was der Gründerkreis bekommt."
+subject: "Was passiert, wenn FixedR öffnet"
+preheader: "Drei Stufen, in jeder dieselben Funktionen, und genau eine Mail am Tag selbst."
 ---
 Hi,
 
-das erste Gründerfenster öffnet am [[D1: Datum des ersten Fensters]] mit [[D1: Zahl der Plätze]] Plätzen.
+das ist die letzte Mail dieser kurzen Reihe. So geht es weiter.
 
-Warum begrenzt: Ich bin ein einzelner Gründer und beantworte den Support selbst. Zehn Leute, mit denen ich alle zwei Wochen wirklich reden kann, bringen dem Produkt mehr als hundert, mit denen ich das nicht kann.
+FixedR ist noch nicht offen. Sobald du es installieren kannst, bekommst du genau eine Mail, in der das steht. Kein Countdown, keine Mail zur letzten Gelegenheit.
 
-Was der Gründerkreis bekommt: [[D2: Konditionen für den Gründerkreis]]
+Es gibt drei Stufen: Basic, Advanced und Pro. Jede hat alle Funktionen. Du wählst nur, wie viele Konten du parallel handelst. Die Preise stehen auf der Website: https://fixedr.com/de#pricing
 
-Was ich mir dafür wünsche: alle zwei Wochen ein kurzes Gespräch und ehrliche Rückmeldung, wenn etwas nicht stimmt oder fehlt.
+Wenn du vorher wissen willst, wie es arbeitet: Die Docs sagen, was du einstellst, was du siehst und was du entscheidest. https://fixedr.com/de/docs
 
-[[Fenster offen: Link zur Bewerbung – Fenster zu: „Du bekommst genau eine Mail, wenn es sich öffnet.“]]
+Und eines möchte ich von dir wissen: Was müsste FixedR können, damit du es in deiner nächsten Challenge benutzt? Antworte einfach auf diese Mail. Ich lese jede Antwort selbst.
 
 Michael

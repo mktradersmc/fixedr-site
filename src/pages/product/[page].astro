@@ -1,0 +1,7 @@
+---
+import Moved from '../../components/Moved.astro';
+import { REDIRECTS } from '../../redirects';
+export const getStaticPaths = () =>
+  Object.keys(REDIRECTS).filter((p) => p.startsWith('/product/')).map((p) => ({ params: { page: p.slice('/product/'.length) } }));
+---
+<Moved />

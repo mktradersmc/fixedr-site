@@ -1,0 +1,28 @@
+---
+// One docs page. The texts are our own HTML from src/docs, no input from outside.
+import Docs from '../layouts/Docs.astro';
+import { langOf, UI } from '../i18n';
+import { docs, docHref, groupOf, ORDER } from '../docs';
+import type { DocSlug } from '../docs/types';
+interface Props { slug: DocSlug }
+const { slug } = Astro.props;
+const lang = langOf(Astro.currentLocale);
+const t = UI[lang];
+const set = docs(lang);
+const page = set[slug];
+const at = ORDER.indexOf(slug);
+const before = at > 0 ? ORDER[at - 1] : undefined;
+const after = ORDER[at + 1];
+---
+<Docs title={`${page.title} · Docs`} description={page.description} current={slug} headings={page.sections}>
+  <p class="eyebrow"><a href={docHref(lang)}>Docs</a> / {groupOf(lang, slug)}</p>
+  <h1>{page.title}</h1>
+  {page.lead && <p class="lead" set:html={page.lead} />}
+  {page.short && <div class="hint"><span class="hint-label">{lang === 'de' ? 'Kurz' : 'In short'}</span><p set:html={page.short} /></div>}
+  {page.figure && <Fragment set:html={page.figure} />}
+  {page.sections.map((s) => (<><h2 id={s.id} set:html={s.h} /><Fragment set:html={s.html} /></>))}
+  <nav class="pn" aria-label={`${t.docsBack} / ${t.docsNext}`}>
+    <a href={docHref(lang, before)}><small>{t.docsBack}</small>← {before ? set[before].nav : (lang === 'de' ? 'Überblick' : 'Overview')}</a>
+    {after ? <a href={docHref(lang, after)}><small>{t.docsNext}</small>{set[after].nav} →</a> : <span></span>}
+  </nav>
+</Docs>

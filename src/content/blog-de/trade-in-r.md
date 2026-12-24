@@ -54,6 +54,6 @@ Am meisten zählt das im Prop-Trading, wo ein Trader oft mehrere Konten bei vers
 
 Ein R-Journal kannst du neben jeder Plattform von Hand führen, und disziplinierte Trader tun das seit Jahren in Tabellen. Die Reibung liegt darin, dass die Plattform weiter in Geld auf dich einredet, während dein Journal in R spricht – und unter Druck gewinnt meist die lautere Stimme.
 
-Genau diese Lücke soll [FixedR](/de/product) schließen. Die Einheit ist keine Spalte, die du ergänzt – sie ist die einzige Einheit, die die Anwendung kennt. Jeder Trade beginnt mit einem verpflichtenden Stop Loss, die Positionsgröße wird aus deinem Risiko-Prozentsatz abgeleitet, und das Ergebnis landet als Vielfaches von R im Kalender und im Journal. Ob ein Konto oder zehn, über MetaTrader und NinjaTrader hinweg: Die Historie bleibt eine Historie, in einer Einheit, lesbar in diesem Jahr und lesbar in fünf.
+Genau diese Lücke soll [FixedR](/de/docs) schließen. Die Einheit ist keine Spalte, die du ergänzt – sie ist die einzige Einheit, die die Anwendung kennt. Jeder Trade beginnt mit einem verpflichtenden Stop Loss, die Positionsgröße wird aus deinem Risiko-Prozentsatz abgeleitet, und das Ergebnis landet als Vielfaches von R im Kalender und im Journal. Ob ein Konto oder zehn, über MetaTrader und NinjaTrader hinweg: Die Historie bleibt eine Historie, in einer Einheit, lesbar in diesem Jahr und lesbar in fünf.
 
 Deine Kontogröße wird sich ändern. Deine Einheit sollte es nicht. Wenn du ein Cockpit willst, das den Trader misst statt das Konto, [trag dich in die Warteliste ein](/de/waitlist).

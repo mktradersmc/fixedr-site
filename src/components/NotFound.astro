@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { langOf, localizePath } from '../i18n';
+const lang = langOf(Astro.currentLocale);
+const de = lang === 'de';
+---
+<Base title={de ? 'Nicht gefunden' : 'Not found'} description={de ? 'Seite nicht gefunden.' : 'Page not found.'}>
+  <section class="text-head only"><div class="wrap">
+    <p class="crumb">404 / −1R</p>
+    <h1>{de ? 'Diese Seite wurde ausgestoppt.' : 'This page hit its stop.'}</h1>
+    <p class="lead">{de ? 'Der Verlust ist begrenzt. Genau darum geht es.' : "The loss is contained. That's the point."}</p>
+    <div class="cta">
+      <a class="btn primary" href={localizePath('/', lang)}>{de ? 'Zur Startseite' : 'To the home page'}</a>
+      <a class="btn ghost" href={localizePath('/docs', lang)}>{de ? 'In den Docs suchen' : 'Search the docs'}</a>
+    </div>
+  </div></section>
+</Base>

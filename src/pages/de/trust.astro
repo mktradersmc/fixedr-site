@@ -6,23 +6,20 @@ import ReifegradChip from '../../components/ReifegradChip.astro';
 <TextPage
   title="Vertrauen"
   description="Was auf deinem Rechner bleibt, was ihn verlässt und warum: Trading-Daten nur lokal, eine Lizenzprüfung, die du nachvollziehen kannst, und ein Stop Loss, der bei deinem Broker liegt – egal, was mit uns passiert."
-  eyebrow="Warum einem Ein-Personen-Team vertrauen"
-  lede="Die Frage ist berechtigt, und die ehrliche Antwort ist kein Versprechen – sie ist eine Architektur, die du prüfen kannst. Dein Werkzeug hängt an einem Konto, das jemand anderem gehört; das gilt, egal, wer es gebaut hat. Hier steht, was sich ändert, wenn fast nichts deinen Rechner verlässt."
+  lead="Die Frage ist berechtigt, und die ehrliche Antwort ist kein Versprechen – sie ist eine Architektur, die du prüfen kannst. Dein Werkzeug hängt an einem Konto, das jemand anderem gehört; das gilt, egal, wer es gebaut hat. Hier steht, was sich ändert, wenn fast nichts deinen Rechner verlässt."
   h1="Warum einem Ein-Personen-Unternehmen dein Trading anvertrauen?"
-  seite="Vertrauen"
-  hinweis="Lesezeit · etwa 4 Minuten"
+  crumb="Vertrauen"
+  note="Lesezeit · etwa 4 Minuten"
 >
-  <Fragment slot="band">
-    <section class="trust-band"><div class="inner">
-      <div class="karte dunkel"><span class="lbl">Bleibt auf deinem Rechner</span><ul><li>Broker-Verbindungen, Marktdaten, Orderausführung, dein Journal, die
+  <div class="two">
+    <div><b>Bleibt auf deinem Rechner</b><ul><li>Broker-Verbindungen, Marktdaten, Orderausführung, dein Journal, die
         Kontokonfiguration und die Trading-Historie – das ganze arbeitende System.</li></ul></div>
-      <div class="karte hell"><span class="lbl">Verlässt den Rechner</span><ul><li>Dein FixedR-Konto (E-Mail-Adresse und Passwort) mit der Lizenzprüfung und der
+    <div><b>Verlässt den Rechner</b><ul><li>Dein FixedR-Konto (E-Mail-Adresse und Passwort) mit der Lizenzprüfung und der
         Zuteilungsschritt, der über Kontoreihenfolge und Risiko je Konto entscheidet, wenn ein Trade
         an mehrere Konten zugleich geht.</li>
         <li>Ein automatischer Fehlerbericht, wenn die Anwendung auf einen Fehler läuft, und die Abfrage nach Updates.</li>
         <li>Alarme an dein Handy, Ende-zu-Ende-verschlüsselt über einen Vermittlungsserver, der sie nicht lesen kann.</li></ul></div>
-    </div></section>
-  </Fragment>
+  </div>
 
   <h2>Was auf deinem Rechner bleibt, was ihn verlässt</h2>
   <p>
@@ -33,14 +30,14 @@ import ReifegradChip from '../../components/ReifegradChip.astro';
     und Regelprofilen. Nichts davon trägt dein Trading zu uns. Die Einzelheiten folgen unten.
   </p>
 
-  <div class="vier-karten">
-    <div class="karte"><span class="chip built">gebaut</span><span class="t">Nur lokal</span><span class="d">Der Server erfährt nie, was du getradet hast. Kurse, Positionen und Orders bleiben auf deinem Rechner.</span></div>
-    <div class="karte"><span class="chip planned">geplant</span><span class="t">Falls es FixedR nicht mehr gibt</span><span class="d">Bleibt die Lizenzsignatur für einen festgelegten Zeitraum aus, schaltet sich die Lizenzprüfung
-        endgültig ab. Das Werkzeug soll das Unternehmen überdauern, das es gebaut hat.</span></div>
-    <div class="karte"><span class="chip planned">geplant</span><span class="t">Export, jederzeit</span><span class="d">Deine Daten gehen in offenen Formaten raus, wann immer du willst – eine Zusage, noch kein ausgelieferter Bildschirm.</span></div>
-    <div class="karte"><span class="chip built">gebaut</span><span class="t">Der Stop Loss liegt beim Broker</span><span class="d">Fällt alles andere aus – FixedR, dein Rechner, deine Verbindung –, hält der Schutz,
-        der schon beim Broker liegt, trotzdem.</span></div>
-  </div>
+  <ul>
+    <li><b>Nur lokal</b> <span class="reifegrad reifegrad-built">gebaut</span><br />Der Server erfährt nie, was du getradet hast. Kurse, Positionen und Orders bleiben auf deinem Rechner.</li>
+    <li><b>Falls es FixedR nicht mehr gibt</b> <span class="reifegrad reifegrad-planned">geplant</span><br />Bleibt die Lizenzsignatur für einen festgelegten Zeitraum aus, schaltet sich die Lizenzprüfung
+        endgültig ab. Das Werkzeug soll das Unternehmen überdauern, das es gebaut hat.</li>
+    <li><b>Export, jederzeit</b> <span class="reifegrad reifegrad-built">gebaut</span><br />Deine Daten gehen in offenen Formaten raus, wann immer du willst.</li>
+    <li><b>Der Stop Loss liegt beim Broker</b> <span class="reifegrad reifegrad-built">gebaut</span><br />Fällt alles andere aus – FixedR, dein Rechner, deine Verbindung –, hält der Schutz,
+        der schon beim Broker liegt, trotzdem.</li>
+  </ul>
 
   <p>
     Dein FixedR-Konto ist eine E-Mail-Adresse und ein Passwort, das du auf der
@@ -88,9 +85,8 @@ import ReifegradChip from '../../components/ReifegradChip.astro';
 
   <h2>Export, auf Wunsch</h2>
   <p>
-    <ReifegradChip id="data-export" /> Eine zugesagte Richtung, noch nicht gebaut: Dein Journal
-    und deine Trading-Aufzeichnungen sollen in einem offenen Format rausgehen, wann immer du es
-    verlangst – nicht nur, solange du zahlst.
+    <ReifegradChip id="data-export" /> „Meine Daten exportieren“ im Benutzermenü gibt dir eine ZIP-Datei mit Journal,
+    Trades, Strategien und Aufnahmen, die Tabellen als CSV und JSON. Passwörter sind nicht enthalten.
   </p>
 
   <h2>Der Stop Loss liegt bei deinem Broker</h2>
@@ -102,9 +98,9 @@ import ReifegradChip from '../../components/ReifegradChip.astro';
     wartet nicht darauf, dass es uns noch gibt.
   </p>
 
-  <span class="ln" aria-hidden="true"></span>
+  <hr />
   <p>
     Vertrauen ist zuerst eine Frage der Architektur. Was FixedR mit dieser Architektur macht,
-    steht unter <a href="/de/product">Produkt</a>. <a href="/de/waitlist">Auf die Warteliste →</a>
+    steht in den <a href="/de/docs">Docs</a>. <a href="/de/waitlist">Auf die Warteliste →</a>
   </p>
 </TextPage>

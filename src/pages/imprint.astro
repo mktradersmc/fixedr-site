@@ -1,14 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import TextPage from '../layouts/TextPage.astro';
 import { PROVIDER, CONTACT_EMAIL } from '../provider';
 // Provider identification pursuant to Section 5 DDG, structured like the TAOW legal notice
 // (theartofwriting-web/content/gen/legal.en.mjs). Provider details: src/provider.ts.
 // No phone number and no VAT ID are held for this provider, so neither is shown.
 ---
-<Base title="Imprint" description="Imprint / legal notice for fixedr.com." bare>
-  <PageHead eyebrow="Legal">Imprint</PageHead>
-  <article class="post">
+<TextPage title="Imprint" description="Imprint / legal notice for fixedr.com." crumb="Legal" h1="Imprint">
     <h2>Information under Section 5 DDG (German Digital Services Act)</h2>
     <address>
       {PROVIDER.name}<br />
@@ -34,5 +31,4 @@ import { PROVIDER, CONTACT_EMAIL } from '../provider';
       The content of this site has been prepared with care. The providers of external sites we link
       to are responsible for their content; if we learn of an infringement, we remove the link.
     </p>
-  </article>
-</Base>
+</TextPage>

@@ -1,0 +1,25 @@
+---
+// Reachable after a waitlist signup. The guide is printed by tools/build-lead-magnet.mjs.
+import Base from '../layouts/Base.astro';
+import { langOf, localizePath } from '../i18n';
+const lang = langOf(Astro.currentLocale);
+const de = lang === 'de';
+const guide = de ? '/downloads/fixedr-guide-de.pdf' : '/downloads/fixedr-guide.pdf';
+---
+<Base
+  title={de ? 'Danke' : 'Thanks'}
+  description={de ? 'Du stehst auf der Warteliste von FixedR. Hier ist dein Leitfaden.' : "You're on the FixedR waitlist. Here is your guide."}
+>
+  <section class="text-head only"><div class="wrap">
+    <p class="crumb"><a href={localizePath('/', lang)}>FixedR</a> / {de ? 'Warteliste' : 'Waitlist'}</p>
+    <h1>{de ? 'Du stehst auf der Liste.' : "You're on the list."}</h1>
+    <p class="lead">{de
+      ? 'Du bekommst eine Nachricht, sobald du FixedR installieren kannst. Bis dahin: acht kurze Kapitel, etwa 20 Minuten, über die Probleme, die eine Challenge öfter beenden als die Strategie.'
+      : 'You get a message as soon as you can install FixedR. Until then: eight short chapters, about 20 minutes, on the problems that end a challenge more often than the strategy does.'}</p>
+    <div class="cta">
+      <a class="btn primary" href={guide}>{de ? 'Leitfaden als PDF' : 'Guide as PDF'}</a>
+      <a class="btn ghost" href={localizePath('/docs', lang)}>{de ? 'In den Docs lesen' : 'Read the docs'}</a>
+    </div>
+    <p class="hero-facts">{de ? 'Falsches Postfach, oder du möchtest von der Liste?' : 'Wrong inbox, or want off the list?'} <a href={localizePath('/privacy', lang)}>{de ? 'Datenschutzerklärung' : 'Privacy policy'}</a></p>
+  </div></section>
+</Base>

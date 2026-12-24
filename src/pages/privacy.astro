@@ -1,6 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import TextPage from '../layouts/TextPage.astro';
 import { PROVIDER, CONTACT_EMAIL } from '../provider';
 // Privacy policy of fixedr.com. Structure and wording follow the TAOW website privacy notice
 // (theartofwriting-web/content/gen/legal.en.mjs), facts come from fixedr-server/BETRIEB.md
@@ -8,9 +7,7 @@ import { PROVIDER, CONTACT_EMAIL } from '../provider';
 // E-C161: "no third-party trackers" rather than "does not track you" - the own funnel
 // measurement (waitlist, source link) must not contradict the sentence.
 ---
-<Base title="Privacy" description="Privacy policy for fixedr.com." bare>
-  <PageHead eyebrow="Legal">Privacy</PageHead>
-  <article class="post">
+<TextPage title="Privacy" description="Privacy policy for fixedr.com." crumb="Legal" h1="Privacy">
     <p>
       In short: this site sets no cookies, carries no third-party trackers and no advertising
       pixels, and loads no fonts, scripts or images from other servers. Your data is never sold.
@@ -61,7 +58,7 @@ import { PROVIDER, CONTACT_EMAIL } from '../provider';
       unconfirmed signups are deleted within a day after it expires.
     </p>
     <p>
-      We write to you about your seat in the founders circle and the launch, and occasionally about
+      We write to you about the launch, and occasionally about
       the topics of the guide and about FixedR. Every e-mail carries a one-click unsubscribe link.
       We do not measure opens or clicks.
     </p>
@@ -122,5 +119,4 @@ import { PROVIDER, CONTACT_EMAIL } from '../provider';
 
     <h2>6 &middot; No automated decision-making</h2>
     <p>No automated decision-making and no profiling take place on this website.</p>
-  </article>
-</Base>
+</TextPage>

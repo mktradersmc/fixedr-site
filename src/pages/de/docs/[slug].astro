@@ -1,0 +1,6 @@
+---
+import DocArticle from '../../../components/DocArticle.astro';
+import { ORDER } from '../../../docs';
+export const getStaticPaths = () => ORDER.map((slug) => ({ params: { slug }, props: { slug } }));
+---
+<DocArticle slug={Astro.props.slug} />

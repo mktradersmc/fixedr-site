@@ -32,7 +32,7 @@ Nach einem Verlust ist der natürlichste Satz im Kopf eines Traders: *Das muss i
 
 Nahe am Gewinnziel gibt es eine besondere Art zu scheitern: der Trader, der wochenlang gut gehandelt hat, das Bestehen in Reichweite hat und plötzlich nicht mehr abdrücken kann – oder schlimmer, anfängt, winzige Gewinne mitzunehmen und Verluste laufen zu lassen, weil *heute nicht scheitern* das Ziel *gut handeln* ersetzt hat. Je näher das Bestehen, desto schwerer wiegt jeder Trade, und schwere Trades werden emotional geführt.
 
-Was die drei gemeinsam haben: In jedem Fall waren die erklärten Regeln des Traders in Ordnung. Die Regeln haben nur [*nichts getragen*](/de/methodology). Sie standen in einem Dokument oder lebten als Vorsatz, und Vorsätze sind genau das, was Tilt zuerst abschaltet.
+Was die drei gemeinsam haben: In jedem Fall waren die erklärten Regeln des Traders in Ordnung. Die Regeln haben nur [*nichts getragen*](/de/docs/what-is-r#process). Sie standen in einem Dokument oder lebten als Vorsatz, und Vorsätze sind genau das, was Tilt zuerst abschaltet.
 
 ## Willenskraft ist das falsche Werkzeug
 

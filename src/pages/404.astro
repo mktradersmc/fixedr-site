@@ -1,13 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import NotFound from '../components/NotFound.astro';
 ---
-<Base title="Not found" description="Page not found." bare>
-  <PageHead eyebrow="-1R">
-    This page hit its stop.
-    <Fragment slot="lede">The loss is contained — that's the point.</Fragment>
-  </PageHead>
-  <div class="wrap" style="text-align: center; padding: 48px 0;">
-    <a class="btn" href="/">Back to the cockpit</a>
-  </div>
-</Base>
+<NotFound />
