@@ -50,6 +50,7 @@ const PRICES: [string, string, string][] = [
 ---
 <Base>
   <section class="hero"><div class="wrap">
+    <div class="hero-top">
     <p class="kicker">{ui.claim}</p>
     <h1>{t('Woran ist deine letzte Challenge gescheitert?', 'What killed your last challenge?')}</h1>
     {/* Native <details> with one name: one reason open at a time, with keyboard and without JavaScript.
@@ -66,6 +67,7 @@ const PRICES: [string, string, string][] = [
         </details>
       ))}
     </div>
+    </div>
     <div class="turn">
       <h2>{t('Vielleicht solltest du es mal ganz anders angehen.', 'Maybe it’s time to go at it differently.')}</h2>
       <p class="hero-sub">{t('Mit einer Plattform, die dir kein Geld zeigt, sondern deinen Trade.', 'With a platform that doesn’t show you money. It shows you your trade.')}</p>
@@ -75,11 +77,11 @@ const PRICES: [string, string, string][] = [
   </div>
   <div class="rail" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><i class="r5"></i><i class="r6"></i><i class="r7"></i></div></section>
 
-  <section class="sec" id="shift"><div class="wrap">
-    <div class="sec-head"><span class="sec-no">02 / 05</span><h2>{t('Weg vom Geld. Hin zum Trade.', 'Off the money. Onto the trade.')}</h2>
+  <section class="sec" id="shift"><div class="wrap shift">
+    <div class="shift-text"><div class="sec-head"><span class="sec-no">02 / 05</span><h2>{t('Weg vom Geld. Hin zum Trade.', 'Off the money. Onto the trade.')}</h2>
       <p class="sec-lead">{t('Nicht: Wie viel bin ich hinten? Sondern: War das mein Trade? Darum steht bei uns kein Geld auf dem Schirm. Dein Risiko ist 1 R, dein Limit steht in Prozent.', 'Not: how much am I down? But: was that my trade? That’s why there’s no money on our screen. Your risk is 1R, your limit is a percentage.')}</p></div>
-    <Shot name="chart" cap={t('Laufender Trade', 'Running trade')} alt={t('Chart mit laufendem Trade: Stop bei −1 R, Ziel bei +2 R, Stand +0,55 R, kein Geldbetrag', 'Chart with a running trade: stop at −1R, target at +2R, currently +0.55R, no amount of money')} />
-    <p class="punch">{t('Üben, ausführen, messen: Das hast du in der Hand. Den Kurs nicht.', 'Practise, execute, measure: that part is yours. The price isn’t.')}</p>
+    <p class="punch">{t('Üben, ausführen, messen: Das hast du in der Hand. Den Kurs nicht.', 'Practise, execute, measure: that part is yours. The price isn’t.')}</p></div>
+    <Shot name="chart-r" cap={t('Laufender Trade', 'Running trade')} alt={t('Chart mit laufendem Trade: Stop bei −1 R, Ziel bei +2 R, Stand +0,55 R, kein Geldbetrag', 'Chart with a running trade: stop at −1R, target at +2R, currently +0.55R, no amount of money')} />
   </div></section>
 
   <section class="sec alt" id="pillars"><div class="wrap">
@@ -92,7 +94,7 @@ const PRICES: [string, string, string][] = [
         <p class="with">{t('Dabei: Charts mit Footprint und Tick-Kerzen, eigene Zeitrahmen, Wochenplanung, Alarme, Wirtschaftskalender, Replay und Backtest.', 'Included: charts with footprint and tick candles, your own timeframes, weekly planning, alerts, economic calendar, replay and backtest.')}</p>
         <a class="more-link" href={l('/docs/charts')}>{t('Üben in den Docs →', 'Practise in the docs →')}</a></div>
       <div class="pillar-shots pair-shots">
-        <Shot name="chart-plan" cls="c1" cap={t('Der Plan im Chart', 'The plan on the chart')} alt={t('Chart mit Levels und dem geplanten Trade: Entry, Stop und Ziel', 'Chart with levels and the planned trade: entry, stop and target')} />
+        <Shot name="chart-plan" cls="c1 focus-right" cap={t('Der Plan im Chart', 'The plan on the chart')} alt={t('Chart mit Levels und dem geplanten Trade: Entry, Stop und Ziel', 'Chart with levels and the planned trade: entry, stop and target')} />
         <Shot name="footprint" cls="c2" cap="Footprint" alt={t('Footprint-Kerzen mit Bid und Ask je Preisstufe', 'Footprint candles with bid and ask per price level')} />
       </div>
     </article>
@@ -113,9 +115,9 @@ const PRICES: [string, string, string][] = [
         <p>{t('Der Trade liegt schon im Journal. Du siehst in R, was funktioniert und was du dir schönredest.', 'The trade is already in your journal. In R, you see what works and what you’ve been kidding yourself about.')}</p>
         <p class="with">{t('Dabei: ein Bild je Einstieg, Änderung und Ausstieg, Bewertung gegen deinen Plan, Kennzahlen in R.', 'Included: a picture for every entry, change and exit, a rating against your plan, metrics in R.')}</p>
         <a class="more-link" href={l('/docs/journal')}>{t('Messen in den Docs →', 'Measure in the docs →')}</a></div>
-      <div class="pillar-shots pair-shots even">
-        <Shot name="journal-trade" cls="c1" cap={t('Derselbe Trade im Journal', 'The same trade in the journal')} alt={t('Journal: Bilder des Trades und die Schritte eröffnet, Stop auf Einstieg, geschlossen mit +2,0 R', 'Journal: pictures of the trade and its steps opened, stop to entry, closed at +2.0R')} />
-        <Shot name="metrics" cls="c2" cap={t('Der Monat in R', 'The month in R')} alt={t('Monatskalender mit dem Ergebnis je Tag in R und Prozent', 'Month calendar with the result per day in R and percent')} />
+      <div class="pillar-shots stack">
+        <Shot name="journal-trade" cls="wide" cap={t('Derselbe Trade im Journal', 'The same trade in the journal')} alt={t('Journal: Bilder des Trades und die Schritte eröffnet, Stop auf Einstieg, geschlossen mit +2,0 R', 'Journal: pictures of the trade and its steps opened, stop to entry, closed at +2.0R')} />
+        <Shot name="metrics-top" cls="wide" cap={t('Der Monat in R', 'The month in R')} alt={t('Monatskalender mit dem Ergebnis je Tag in R und Prozent', 'Month calendar with the result per day in R and percent')} />
       </div>
     </article>
   </div></section>

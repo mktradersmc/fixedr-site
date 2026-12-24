@@ -78,8 +78,8 @@ ${shot('risk', 'Risiko und Abstand zu den Grenzen eines Kontos', { cls: 'wide' }
 ${calc('Beispiel · Zahlen aus der Aufnahme', [['Risiko dieses Trades', '0,60 %'], ['Tagesverlust, noch frei', '2,00 %'], ['Gesamtverlust, noch frei', '4,00 %'], ['Bis zum Ziel', '3,60 %'], ['Ergebnis', 'keine Warnung']])}
 <p>Passt der Trade nicht in den freien Raum, gilt deine Einstellung: FixedR verkleinert ihn oder sendet ihn für dieses Konto nicht.</p>` },
       { id: 'decide', h: 'Was du entscheidest', html: `
-${shot('order-open-trade', 'Orderfenster mit Warnung: offenes Risiko und dieser Trade liegen zusammen über der eigenen Grenze', { cls: 'phone' })}
 <p>Eine Warnung hält die Order an und fragt dich. Du kannst den Trade ändern, das Konto auslassen oder mit „Trotzdem senden“ bestätigen. Die Bestätigung gilt für dieses Konto und diesen Grund.</p>
+${shot('order-open-trade', 'Orderfenster mit Warnung: offenes Risiko und dieser Trade liegen zusammen über der eigenen Grenze', { cls: 'phone' })}
 <p>Eigene Grenzen stellst du je Konto ein, zum Beispiel einen Tagesverlust, der enger ist als der der Firma.</p>
 ${shot('limits', 'Eigene Grenzen eines Kontos', { cls: 'wide' })}
 <blockquote>„Eigene Grenzen sind strenger als die Firma. FixedR warnt dort, du entscheidest beim Senden.“ <cite>Wortlaut im Programm</cite></blockquote>

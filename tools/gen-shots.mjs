@@ -27,11 +27,22 @@ const NAMES = {
 };
 const WORDLESS = { 'chart': 2360, 'chart-plan': 2360, 'footprint': 1100 };
 
+/** Pieces cut out of a capture: [capture, left, top, width, height] in parts of its size. */
+const CUTS = {
+  'chart-r': ['chart', 0.5, 0.03, 0.5, 0.47],
+  'metrics-top': ['metrics', 0, 0, 1, 0.525],
+};
+
 let count = 0; let bytes = 0;
-const convert = async (file, width) => {
-  const from = join(SOURCE, `${file}.png`);
+const convert = async (file, width, cut, from = join(SOURCE, `${file}.png`)) => {
   if (!existsSync(from)) return false;
-  const info = await sharp(from).resize({ width, withoutEnlargement: true }).webp({ quality: 80, effort: 5 }).toFile(join(OUT, `${file}.webp`));
+  let image = sharp(from);
+  if (cut) {
+    const { width: w, height: h } = await image.metadata();
+    const [left, top, right, bottom] = [cut[0] * w, cut[1] * h, (cut[0] + cut[2]) * w, (cut[1] + cut[3]) * h].map(Math.round);
+    image = image.extract({ left, top, width: right - left, height: bottom - top });
+  }
+  const info = await image.resize({ width, withoutEnlargement: true }).webp({ quality: 80, effort: 5 }).toFile(join(OUT, `${file}.webp`));
   count += 1; bytes += info.size;
   return true;
 };
@@ -39,6 +50,9 @@ const missing = [];
 for (const theme of ['light', 'dark']) {
   for (const [name, width] of Object.entries(WORDLESS)) if (!(await convert(`${name}-${theme}`, width))) missing.push(`${name}-${theme}`);
   for (const lang of ['de', 'en']) for (const [name, width] of Object.entries(NAMES)) if (!(await convert(`${name}-${lang}-${theme}`, width))) missing.push(`${name}-${lang}-${theme}`);
+}
+for (const [name, [source, ...cut]] of Object.entries(CUTS)) for (const suffix of ['light', 'dark', 'de-light', 'de-dark', 'en-light', 'en-dark']) {
+  await convert(`${name}-${suffix}`, 2360, cut, join(SOURCE, `${source}-${suffix}.png`));
 }
 console.log(`${count} pictures, ${Math.round(bytes / 1024)} KB${missing.length ? ` · not in the folder, left as they are: ${missing.length}` : ''}`);
 if (!count) process.exit(1);

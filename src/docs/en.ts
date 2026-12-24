@@ -78,8 +78,8 @@ ${shot('risk', 'Risk and distance to the limits of one account', { cls: 'wide' }
 ${calc('Example · numbers from the capture', [['Risk of this trade', '0.60 %'], ['Daily loss, still free', '2.00 %'], ['Total loss, still free', '4.00 %'], ['To the target', '3.60 %'], ['Result', 'no warning']])}
 <p>If the trade does not fit the free room, your setting applies: FixedR makes it smaller or does not send it for this account.</p>` },
       { id: 'decide', h: 'What you decide', html: `
-${shot('order-open-trade', 'Order window with a warning: open risk and this trade together exceed the trader’s own limit', { cls: 'phone' })}
 <p>A warning holds the order and asks you. You can change the trade, skip the account or confirm with “Send anyway”. The confirmation covers this account and this reason.</p>
+${shot('order-open-trade', 'Order window with a warning: open risk and this trade together exceed the trader’s own limit', { cls: 'phone' })}
 <p>You set your own limits per account, for example a daily loss tighter than the firm’s.</p>
 ${shot('limits', 'Settings of one account with its own daily loss', { cls: 'wide' })}
 <blockquote>“Own limits are stricter than the firm. FixedR warns there, you decide when sending.” <cite>Wording in the application</cite></blockquote>
