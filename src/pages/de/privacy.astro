@@ -90,26 +90,34 @@ const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
       besteht.
     </p>
 
-    {/* ENTWURF, FXR-3988/FXR-4048 (2026-12-24): nicht live, bevor Michael zustimmt. Fakten aus awesome-cockpit,
-        Zweig auftrag/fxr4048b: License.js (request, trialPrints), TrialMarks.js (accountPrintOf, deviceMarksFrom), seatIdentity.js. */}
+    {/* ENTWURF, FXR-3988/FXR-4048 (2026-12-24): nicht live, bevor Michael zustimmt. Beschreibt die App NACH der Anpassung auf FXR-4048
+        (Abdruecke nur gehandelter Konten); vorher sendet sie je eingerichtetem Konto einen. Der Marker unten laesst
+        tools/deploy-gate.mjs jede Veroeffentlichung verweigern, solange die Luecke offen ist. */}
+    <Fragment set:html={"<!-- WPAC26-PLACEHOLDER-DO-NOT-PUBLISH: open gap in section 4 -->"} />
     <h2 id="licence-check">4 &middot; Lizenzprüfung im Programm</h2>
     <p>
       FixedR prüft beim Start und danach etwa stündlich deine Lizenz. An unseren Lizenzserver gehen
       dabei dein Lizenzschlüssel, eine zufällige Kennung deiner Installation, die Programmversion,
-      der Zeitpunkt und je verbundenem Broker-Konto ein Abdruck.
+      der Zeitpunkt und ein Abdruck je Konto, auf dem du handelst.
     </p>
     <p>
-      Der Abdruck ist eine lange Zeichenfolge, gebildet aus Plattform, Server und Kontonummer
-      (bei NinjaTrader ohne Server). Die Kontonummer selbst geht nicht mit, ebenso wenig
+      Bis deine Lizenz zum ersten Mal bestätigt ist und während der Probezeit geht ein Abdruck je
+      eingerichtetem Broker-Konto mit, dazu bis zu drei Abdrücke deines Rechners. Sie entstehen aus
+      einer Kennung der Hardware, einer Kennung der Windows-Installation und einer zufälligen Kennung.
+    </p>
+    <p>
+      Der Abdruck eines Kontos ist eine lange Zeichenfolge, gebildet aus Plattform, Server und
+      Kontonummer (bei NinjaTrader ohne Server). Die Kontonummer selbst geht nicht mit, ebenso wenig
       Kontostand, Positionen oder Trades. Anonym ist ein Abdruck nicht: Wer Plattform, Server und
       mögliche Kontonummern durchprobiert, könnte ihn einem Konto zuordnen.
     </p>
     <p>
-      Wir brauchen die Abdrücke, um zu erkennen, welche Konten zu deinen Handelskonten zählen und
-      ob ein Konto die Probezeit schon genutzt hat. Vor und während der Probezeit geht zusätzlich
-      ein Abdruck deines Rechners mit, gebildet aus Kennungen der Hardware und der
-      Windows-Installation und einer zufälligen Kennung.
+      Wir brauchen die Abdrücke, um deine Handelskonten zu zählen und um zu erkennen, ob ein Konto
+      oder ein Rechner die Probezeit schon genutzt hat. Die Abdrücke der Probezeit bewahrt der Server
+      730 Tage auf. Abdrücke deiner Handelskonten speichert er nur, wenn deine Lizenz eine Grenze für
+      die Zahl der Konten hat.
     </p>
+    <p><strong>[OFFEN: Wie lange die Abdrücke der Handelskonten gespeichert bleiben, ist noch nicht festgelegt.]</strong></p>
 
     <h2>5 &middot; Empfänger und Auftragsverarbeiter</h2>
     <ul>
