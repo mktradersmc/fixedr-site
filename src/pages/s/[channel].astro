@@ -19,7 +19,7 @@ const source = `/s/${channel.id}`;
     <title>FixedR</title>
     <script is:inline define:vars={{ key: SOURCE_KEY, source, target: channel.target }}>
       try { sessionStorage.setItem(key, source); } catch (e) { /* Speicher gesperrt: Herkunft bleibt die Formularseite */ }
-      // FXR-3988: ein Kanal-Link ist ein Erstbesuch. Gemerkte Sprachwahl geht vor, sonst entscheidet die
+      // Ein Kanal-Link ist ein Erstbesuch. Gemerkte Sprachwahl geht vor, sonst entscheidet die
       // Browsersprache — dieselbe Regel wie auf der Startseite (Base.astro).
       var german = false;
       try {

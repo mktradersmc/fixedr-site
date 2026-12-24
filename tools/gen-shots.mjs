@@ -33,7 +33,7 @@ const JOBS = [
   [A + 'konten-3-hell-en.png', 'limits-en', [812, 246, 1100, 204]],
   [A + 'firma-hell.png', 'firm-light', [812, 44, 1100, 240]],
   [A + 'neues-konto-hell.png', 'new-account-light', [812, 44, 1100, 580]],
-  [A + 'abschnitt-challenge-hell.png', 'rules-light', [826, 872, 1080, 320]],
+  [A + 'abschnitt-challenge-hell.png', 'rules-light', [826, 862, 1080, 330]],
   [V + 'trading-light.png', 'chart-light', [0, 0, 1600, 838]],
   [V + 'trading-dark.png', 'chart-dark', [0, 0, 1600, 838]],
   [V + 'trading-light.png', 'timeframes-light', [46, 78, 830, 32]],

@@ -125,7 +125,7 @@ h2::before{position:static;display:block;margin-bottom:8px}
 h2{margin-top:48px}
 .pair{flex-direction:column}.pair .shot:first-child,.pair .shot:last-child{flex:none;width:100%}.pair .shot:last-child{max-width:320px}.cards,.pn{grid-template-columns:1fr}
 .row{grid-template-columns:28px minmax(0,1fr)}
-.row .go{grid-column:2;margin-top:6px}
+.row p{order:1}.row .go{grid-column:2;margin-top:6px;order:2}
 }
 /* Not in the draft: search inside the contents on small screens, longer hits, links in rows */
 .side .search{display:none}
@@ -141,3 +141,14 @@ h2{margin-top:48px}
 .steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--fm);color:var(--brand)}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:35px;bottom:4px;width:1px;background:var(--line)}
 @media (max-width:860px){.side .search{display:block;margin:0 0 22px;max-width:none}}
+/* Tables on a phone: one block per row, so no column hides beyond the edge */
+@media (max-width:600px){
+table{min-width:0}
+thead{display:none}
+table,tbody,tr,td{display:block}
+tr{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
+td{border:0;padding:0}
+td+td{margin-top:7px}
+td[data-head]::before{content:attr(data-head);display:block;font:600 10.5px/1.5 var(--fm);letter-spacing:.11em;text-transform:uppercase;color:var(--faint)}
+}
+.calc-row b{white-space:nowrap}

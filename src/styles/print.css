@@ -199,3 +199,6 @@ body.print-doc {
   margin: 0 0 3mm;
   max-width: 155mm;
 }
+
+/* German runs longer than English: a slightly smaller size keeps every chapter on one page (FXR-4104). */
+html[lang='de'] body.print-doc { font-size: 11.4pt; line-height: 1.56; }

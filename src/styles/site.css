@@ -2,7 +2,7 @@
    anhaenge/FXR-3988/entwurf-neu/quelle/design-a.mjs), plus the text pages in the same dress. */
 :root{--bg:#fff;--bg2:#f6f8fb;--text:#0b0f17;--muted:#576274;--faint:#7d8798;--line:#e3e8ef;--brand:#0a62cf;--brand-soft:#e4effb;
 --ink:#06070a;--ink2:#0c0e12;--inkline:#1c2027;--inkline2:#2b313a;--on:#f3f5f7;--onm:#98a1ab;--onf:#6b747e;--bri:#2e86f6;--red:#d9343a;--green:#12915a;
---ft:'Geist Variable','Geist',system-ui,sans-serif;--fm:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;--fd:'Space Grotesk','Geist Variable','Geist',system-ui,sans-serif}
+--ft:'Geist Variable','Geist',system-ui,sans-serif;--fm:'Geist Mono Variable','Geist Mono',ui-monospace,monospace;--fd:'Space Grotesk Variable','Space Grotesk','Geist Variable','Geist',system-ui,sans-serif}
 html[data-theme=dark]{--bg:#0a0c10;--bg2:#0e1116;--text:#f3f5f7;--muted:#9aa3ad;--faint:#6b747e;--line:#1f242c;--brand:#2e86f6;--brand-soft:#11203a}
 body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--ft);-webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none;font-weight:500}
@@ -267,3 +267,12 @@ body{font-size:16px}
 .tile p.gap{margin-top:14px}
 .tile.phone a{color:var(--bri)}
 #waitlist,#pricing{scroll-margin-top:62px}
+/* The page fills the screen: on short pages the footer stands at the bottom, no strip of paper below */
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
+main>*{width:100%}
+main>.wrap{width:100%}
+main>.join-page,main>.join-page>.text-head,main>.text-head.only{flex:1}
+main>.join-page{display:flex;flex-direction:column}
+.prose .posts.small h3{margin:0}
+.text-body aside .note{overflow-wrap:anywhere}
