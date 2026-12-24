@@ -147,13 +147,16 @@ const PRICES: [string, string, string][] = [
       <WaitlistForm /></div>
   </div></section>
 </Base>
-<script>
+{/* Inline on purpose: a second bundled script would move the waitlist script into a shared chunk (tools/channels-check.mjs). */}
+<script is:inline>
   // Wide screen: the answer stands beside the list, so one reason always stays open. On a phone it is an
   // ordinary accordion. Browsers without exclusive <details> close the others here.
-  const reasons = [...document.querySelectorAll<HTMLDetailsElement>('.reasons details')];
-  const wide = matchMedia('(min-width: 981px)');
-  for (const d of reasons) {
-    d.querySelector('summary')!.addEventListener('click', (e) => { if (d.open && wide.matches) e.preventDefault(); });
-    d.addEventListener('toggle', () => { if (d.open) for (const other of reasons) if (other !== d) other.open = false; });
-  }
+  (function () {
+    var reasons = Array.from(document.querySelectorAll('.reasons details'));
+    var wide = matchMedia('(min-width: 981px)');
+    reasons.forEach(function (d) {
+      d.querySelector('summary').addEventListener('click', function (e) { if (d.open && wide.matches) e.preventDefault(); });
+      d.addEventListener('toggle', function () { if (d.open) reasons.forEach(function (other) { if (other !== d) other.open = false; }); });
+    });
+  })();
 </script>

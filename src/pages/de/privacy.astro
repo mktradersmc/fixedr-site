@@ -15,7 +15,8 @@ const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
       Kurz gesagt: Diese Website setzt keine Cookies, enthält keine Tracker von Dritten und keine
       Werbepixel und lädt keine Schriften, Skripte oder Bilder von anderen Servern. Deine Daten
       werden nie verkauft. Verarbeitet werden das Server-Protokoll, deine Daten, wenn du dich in
-      die Warteliste einträgst, und deine E-Mail, wenn du uns schreibst.
+      die Warteliste einträgst, und deine E-Mail, wenn du uns schreibst. Was das Programm bei der
+      Lizenzprüfung sendet, steht in Abschnitt 4.
     </p>
 
     <h2>1 &middot; Verantwortlicher</h2>
@@ -89,7 +90,28 @@ const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
       besteht.
     </p>
 
-    <h2>4 &middot; Empfänger und Auftragsverarbeiter</h2>
+    {/* ENTWURF, FXR-3988/FXR-4048 (2026-12-24): nicht live, bevor Michael zustimmt. Fakten aus awesome-cockpit,
+        Zweig auftrag/fxr4048b: License.js (request, trialPrints), TrialMarks.js (accountPrintOf, deviceMarksFrom), seatIdentity.js. */}
+    <h2 id="licence-check">4 &middot; Lizenzprüfung im Programm</h2>
+    <p>
+      FixedR prüft beim Start und danach etwa stündlich deine Lizenz. An unseren Lizenzserver gehen
+      dabei dein Lizenzschlüssel, eine zufällige Kennung deiner Installation, die Programmversion,
+      der Zeitpunkt und je verbundenem Broker-Konto ein Abdruck.
+    </p>
+    <p>
+      Der Abdruck ist eine lange Zeichenfolge, gebildet aus Plattform, Server und Kontonummer
+      (bei NinjaTrader ohne Server). Die Kontonummer selbst geht nicht mit, ebenso wenig
+      Kontostand, Positionen oder Trades. Anonym ist ein Abdruck nicht: Wer Plattform, Server und
+      mögliche Kontonummern durchprobiert, könnte ihn einem Konto zuordnen.
+    </p>
+    <p>
+      Wir brauchen die Abdrücke, um zu erkennen, welche Konten zu deinen Handelskonten zählen und
+      ob ein Konto die Probezeit schon genutzt hat. Vor und während der Probezeit geht zusätzlich
+      ein Abdruck deines Rechners mit, gebildet aus Kennungen der Hardware und der
+      Windows-Installation und einer zufälligen Kennung.
+    </p>
+
+    <h2>5 &middot; Empfänger und Auftragsverarbeiter</h2>
     <ul>
       <li>
         <strong>Hosting der Website und des Anmeldedienstes:</strong> der in Abschnitt 2
@@ -114,7 +136,7 @@ const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
       Standardvertragsklauseln. Darüber hinaus geben wir deine Daten an niemanden weiter.
     </p>
 
-    <h2>5 &middot; Deine Rechte</h2>
+    <h2>6 &middot; Deine Rechte</h2>
     <p>
       Du hast das Recht auf Auskunft über deine Daten, auf Berichtigung oder Löschung, auf
       Einschränkung der Verarbeitung, auf Datenübertragbarkeit und auf Widerspruch gegen eine
@@ -127,6 +149,6 @@ const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
       Beispiel bei der an deinem Wohn- oder Arbeitsort.
     </p>
 
-    <h2>6 &middot; Keine automatisierte Entscheidungsfindung</h2>
+    <h2>7 &middot; Keine automatisierte Entscheidungsfindung</h2>
     <p>Auf dieser Website findet keine automatisierte Entscheidungsfindung und kein Profiling statt.</p>
 </TextPage>

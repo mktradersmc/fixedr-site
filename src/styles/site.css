@@ -284,5 +284,5 @@ main>.join-page{display:flex;flex-direction:column}
 @media (max-width:760px){
 .reason-shot:is(.shot-order-limit,.shot-order-open-trade,.shot-order-no-stop) .shot-frame{aspect-ratio:384/268}
 .reason-shot:is(.shot-order-limit,.shot-order-open-trade,.shot-order-no-stop) img{width:100%;height:100%;object-fit:cover;object-position:0 100%}
-.reason-shot.shot-order-open-trade img{object-position:0 86%}
+.reason-shot.shot-order-open-trade img{object-position:0 75%}
 }
