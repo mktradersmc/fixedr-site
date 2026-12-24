@@ -1,5 +1,7 @@
 ---
-// Home page: the approved design A with headline 3 (FXR-3988, Michael 2026-12-24), both languages.
+// Home page: the message arc A (FXR-3988, Michael 2026-12-24, anhaenge/FXR-3988/positionierung), both languages.
+// What killed the last challenge → go at it differently → off the money → practise, execute, measure
+// on ONE trade → the road → trust and prices → waitlist. The dress is the approved design A.
 import Base from '../layouts/Base.astro';
 import Shot from './Shot.astro';
 import WaitlistForm from './WaitlistForm.astro';
@@ -9,95 +11,147 @@ const lang = langOf(Astro.currentLocale);
 const ui = UI[lang];
 const l = (href: string) => localizePath(href, lang);
 const t = (de: string, en: string) => (lang === 'de' ? de : en);
-const ONE_TRADE = l('/docs/one-trade-many-accounts');
 
-const MOMENTS: [string, string, string][] = [
-  ['14:10', t('Zweiter Verlust in Folge. Du willst ihn zurück.', 'Second loss in a row. You want it back.'),
-    t('Das Risiko für den nächsten Trade steht schon da, in R. Nach Verlusten wird es kleiner, wenn du das so eingestellt hast.', 'The risk for the next trade is already there, in R. After losses it gets smaller, if that is how you set it.')],
-  ['14:35', t('Drei Konten, zwei Firmen, drei Größen. Im Kopf gerechnet.', 'Three accounts, two firms, three sizes. Worked out in your head.'),
-    t('Du setzt Entry und Stop einmal. Die Größe rechnet FixedR für jedes Konto einzeln.', 'You set entry and stop once. FixedR works out the size for each account separately.')],
-  ['15:05', t('Das Tageslimit einer Firma ist näher, als du glaubst.', 'One firm’s daily limit is closer than you think.'),
-    t('Vor dem Senden steht bei jedem Konto, wie viel bis zur Grenze noch frei ist. Wird es eng, warnt FixedR mit Zahlen. Du entscheidest.', 'Before sending, each account shows how much is left to the limit. When it gets tight, FixedR warns with numbers. You decide.')],
-  ['15:20', t('Schnell rein. Den Stop setzt du gleich.', 'Quick entry. You will set the stop in a second.'),
-    t('Ohne Stop geht keine Order raus. Damit steht das Risiko fest, bevor es den Trade gibt.', 'Without a stop no order leaves. The risk is settled before the trade exists.')],
-];
-const CORE: [string, string][] = [
-  [t('Ein Trade auf viele Konten', 'One trade on many accounts'),
-    t('Du setzt Entry und Stop einmal. Jedes Konto bekommt seine eigene Größe: aus deinem Risiko in R, dem Stand des Kontos und den Regeln seiner Firma.', 'You set entry and stop once. Each account gets its own size: from your risk in R, the state of the account and the rules of its firm.')],
-  [t('Verteilung mit Vorschau', 'Distribution with a preview'),
-    t('Du legst je Firma fest, welche Konten jeden Trade nehmen und welche sich abwechseln. Die Vorschau zeigt die nächsten Trades je Konto, bevor der erste läuft.', 'Per firm you decide which accounts take every trade and which take turns. The preview shows the next trades per account before the first one runs.')],
-  [t('Warnung vor dem Senden', 'A warning before you send'),
-    t('Bevor die Order rausgeht, steht je Konto da, wie viel Raum bis Tagesverlust und Gesamtverlust bleibt. FixedR warnt mit Zahlen, du entscheidest. Fest bleiben der Stop und das, was deine Firma sperrt.', 'Before the order leaves, each account shows the room left to the daily loss and the total loss. FixedR warns with numbers, you decide. Fixed are the stop and whatever your firm locks.')],
+// The four reasons are our wording, not quotes of customers: they stand without a name.
+// Exactly one answer and one picture each; never more than four.
+const REASONS: { id: string; say: string; answer: string; note?: string; shot: string; alt: string }[] = [
+  {
+    id: 'limit', shot: 'order-limit',
+    say: t('„Ich war näher am Tageslimit, als ich dachte.“', '“I was closer to the daily limit than I thought.”'),
+    answer: t('Vor jeder Order steht da, wie weit es bis zum Tageslimit und zum Gesamtverlust ist. In Prozent, bevor du klickst.', 'Before every order you see how far you are from the daily limit and the max loss. In percent, before you click.'),
+    note: t('Für Konten, deren Regelwerk hinterlegt ist.', 'For accounts whose rule book is on file.'),
+    alt: t('Orderfenster: je Konto die Größe und der Abstand zu Gesamtverlust (maxDD) und Tageslimit (dailyDD)', 'Order window: size and distance to max loss (maxDD) and daily limit (dailyDD) for each account'),
+  },
+  {
+    id: 'size', shot: 'brake',
+    say: t('„Nach dem Verlust bin ich zu groß rein.“', '“I took a loss and sized up.”'),
+    answer: t('Die Größe kommt aus deinem Stop und deinem Risiko. Nach zwei Verlusten in Folge halbiert sich das Risiko, wenn du es so eingestellt hast.', 'Your size comes from your stop and your risk. After two losses in a row the risk is cut in half, if that’s how you set it.'),
+    alt: t('Risiko nach Verlusten in Folge: nach zwei Verlusten 0,25 statt 0,50 Prozent', 'Risk after losses in a row: 0.25 instead of 0.50 percent after two losses'),
+  },
+  {
+    id: 'open', shot: 'order-open-trade',
+    say: t('„Ich hatte noch was offen, und das hat mitgezählt.“', '“I still had a trade open, and it counted.”'),
+    answer: t('FixedR rechnet deine offenen Trades mit und warnt, wenn der nächste zu viel wäre.', 'FixedR counts your open trades and warns you when the next one would be too much.'),
+    alt: t('Orderfenster mit Warnung: offenes Risiko plus dieser Trade liegt über der eigenen Grenze', 'Order window with a warning: open risk plus this trade is above the trader’s own limit'),
+  },
+  {
+    id: 'stop', shot: 'order-no-stop',
+    say: t('„Den Stop wollte ich gleich setzen.“', '“I was going to add the stop in a second.”'),
+    answer: t('Ohne Stop geht keine Order raus.', 'No stop, no order.'),
+    alt: t('Orderfenster ohne Stop: beide Konten gesperrt, es wird nichts gesendet', 'Order window without a stop: both accounts locked, nothing is sent'),
+  },
 ];
 // The amounts carry the currency sign behind the number, as in the approved design.
 const PRICES: [string, string, string][] = [
   ['Basic', '29 €', t('Für den Einstieg.', 'To get started.')],
-  ['Advanced', '59 €', t('Für mehrere Konten parallel.', 'For several accounts in parallel.')],
-  ['Pro', '99 €', t('Für viele Konten parallel.', 'For many accounts in parallel.')],
+  ['Advanced', '59 €', t('Für mehrere Konten gleichzeitig.', 'For several accounts at the same time.')],
+  ['Pro', '99 €', t('Für viele Konten gleichzeitig.', 'For many accounts at the same time.')],
 ];
-const NEXT_ALT = t('Nächster Trade: drei Konten bei zwei Firmen, je Konto Risiko, Stand und Abstand zu den Grenzen', 'Next trade: three accounts at two firms, with risk, balance and distance to the limits for each');
 ---
 <Base>
   <section class="hero"><div class="wrap">
     <p class="kicker">{ui.claim}</p>
-    <h1>{t('Challenges gehen selten am Markt verloren.', 'Challenges are rarely lost to the market.')} <em>{t('Sie gehen an Regeln verloren, die du kanntest.', 'They are lost to rules you already knew.')}</em></h1>
-    <div class="hero-grid"><div class="hero-text">
-      <p class="hero-sub"><b>{t('Ein Trade auf alle deine Konten.', 'One trade on all your accounts.')}</b> {t('Das Risiko in R, die Größe je Konto gerechnet, die Regeln jeder Firma im Blick, bevor die Order rausgeht.', 'Risk in R, size worked out per account, the rules of each firm in view before the order leaves.')}</p>
-      <div class="hero-cta"><a class="btn primary" href="#waitlist">{t('Auf die Warteliste', 'Join the waitlist')}</a><a class="btn ghost" href={ONE_TRADE}>{t('So funktioniert es', 'How it works')}</a></div>
-      <p class="hero-facts">MetaTrader 5 · NinjaTrader 8 · {t('läuft auf deinem Rechner', 'runs on your machine')}</p>
+    <h1>{t('Woran ist deine letzte Challenge gescheitert?', 'What killed your last challenge?')}</h1>
+    {/* Native <details> with one name: one reason open at a time, with keyboard and without JavaScript.
+        Beside each other on a wide screen, an accordion on a phone (site.css). */}
+    <div class="reasons">
+      {REASONS.map((r, i) => (
+        <details name="reason" open={i === 0} id={`reason-${r.id}`}>
+          <summary>{r.say}</summary>
+          <div class="reason-body">
+            <p class="reason-answer">{r.answer}</p>
+            {r.note && <p class="reason-note">{r.note}</p>}
+            <Shot name={r.shot} alt={r.alt} dark eager={i === 0} cls={`reason-shot shot-${r.shot}`} />
+          </div>
+        </details>
+      ))}
     </div>
-    <Shot name="next-trade" alt={NEXT_ALT} dark eager />
-  </div></div>
+    <div class="turn">
+      <h2>{t('Vielleicht solltest du es mal ganz anders angehen.', 'Maybe it’s time to go at it differently.')}</h2>
+      <p class="hero-sub">{t('Mit einer Plattform, die dir kein Geld zeigt, sondern deinen Trade.', 'With a platform that doesn’t show you money. It shows you your trade.')}</p>
+      <div class="hero-cta"><a class="btn primary" href="#waitlist">{t('Auf die Warteliste', 'Join the waitlist')}</a></div>
+      <p class="doors"><a href={l('/docs/what-is-r')}>{t('Noch vor der ersten Challenge?', 'Before your first challenge?')}</a><a href={l('/docs/one-trade-many-accounts')}>{t('Mehrere Konten?', 'More than one account?')}</a></p>
+    </div>
+  </div>
   <div class="rail" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i><i class="r5"></i><i class="r6"></i><i class="r7"></i></div></section>
 
-  <section class="sec" id="afternoon"><div class="wrap">
-    <div class="sec-head"><span class="sec-no">02 / 05</span><h2>{t('Ein Nachmittag, vier Momente.', 'One afternoon, four moments.')}</h2>
-      <p class="sec-lead">{t('Keiner davon hat mit deiner Strategie zu tun. In jedem steht bei FixedR schon etwas auf dem Schirm.', 'None of them has to do with your strategy. In each one, FixedR already has something on screen.')}</p></div>
-    <div class="moments">
-      {MOMENTS.map(([time, what, then]) => <div class="moment"><time>{time}</time><h3>{what}</h3><p class="then"><b>In FixedR</b>{then}</p></div>)}
-    </div>
+  <section class="sec" id="shift"><div class="wrap">
+    <div class="sec-head"><span class="sec-no">02 / 05</span><h2>{t('Weg vom Geld. Hin zum Trade.', 'Off the money. Onto the trade.')}</h2>
+      <p class="sec-lead">{t('Nicht: Wie viel bin ich hinten? Sondern: War das mein Trade? Darum steht bei uns kein Geld auf dem Schirm. Dein Risiko ist 1 R, dein Limit steht in Prozent.', 'Not: how much am I down? But: was that my trade? That’s why there’s no money on our screen. Your risk is 1R, your limit is a percentage.')}</p></div>
+    <Shot name="chart" cap={t('Laufender Trade', 'Running trade')} alt={t('Chart mit laufendem Trade: Stop bei −1 R, Ziel bei +2 R, Stand +0,55 R, kein Geldbetrag', 'Chart with a running trade: stop at −1R, target at +2R, currently +0.55R, no amount of money')} />
+    <p class="punch">{t('Üben, ausführen, messen: Das hast du in der Hand. Den Kurs nicht.', 'Practise, execute, measure: that part is yours. The price isn’t.')}</p>
   </div></section>
 
-  <section class="sec alt" id="accounts"><div class="wrap">
-    <div class="sec-head"><span class="sec-no">03 / 05</span><h2>{t('Ein Trade. Alle Konten.', 'One trade. All accounts.')}</h2>
-      <p class="sec-lead">{t('Die Ansicht „Konten“: links der nächste Trade mit allen Konten, die ihn nehmen; rechts ein Konto mit seinen Einstellungen.', 'The “Accounts” view: on the left the next trade with every account that takes it; on the right one account with its settings.')}</p></div>
-    <Shot name="accounts" cls="wide-only" alt={t('Ansicht „Konten“ mit der Vorschau der nächsten Trades', '“Accounts” view with the preview of the next trades')} />
-    <Shot name="next-trade" cls="narrow-only" alt={NEXT_ALT} />
-    <div class="core3">
-      {CORE.map(([title, text], i) => <div><span class="n">0{i + 1}</span><h3>{title}</h3><p>{text}</p></div>)}
-    </div>
-    <a class="more-link" href={ONE_TRADE}>{t('Die Funktion im Einzelnen →', 'The feature in detail →')}</a>
-  </div></section>
+  <section class="sec alt" id="pillars"><div class="wrap">
+    <div class="sec-head"><span class="sec-no">03 / 05</span><h2>{t('Ein Programm für den ganzen Trade.', 'One program for the whole trade.')}</h2>
+      <p class="sec-lead">{t('Ein Trade, von der Idee bis zum Rückblick: MNQ Long, Stop 50 Punkte, Ziel 2 R.', 'One trade, from the idea to the review: MNQ long, stop 50 points, target 2R.')}</p></div>
 
-  <section class="sec" id="along"><div class="wrap">
-    <div class="sec-head"><span class="sec-no">04 / 05</span><h2>{t('Was mitläuft.', 'What comes with it.')}</h2><p class="sec-lead">{t('In jeder Stufe, vom ersten Tag an.', 'In every tier, from day one.')}</p></div>
-    <div class="along">
-      <div class="tile charts">
-        <div class="charts-head"><div><h3>{t('Charts mit Footprint und Tick-Kerzen', 'Charts with footprint and tick candles')}</h3><p class="gap">{t('Footprint, Tick- und Sekundenkerzen, eigene Zeitrahmen wie M90. In jeder Stufe, ohne Aufpreis.', 'Footprint, tick and second candles, your own timeframes such as M90. In every tier, at no extra charge.')}</p></div>
-        <div class="tf"><Shot name="timeframes" cls="wide" cap={t('Zeitrahmen-Leiste', 'Timeframe bar')} alt={t('Zeitrahmen-Leiste von T50 bis MN1', 'Timeframe bar from T50 to MN1')} /></div></div>
-        <div class="charts-row">
-          <Shot name="chart" cls="c1" alt={t('Zwei Charts nebeneinander mit Sessions und Levels', 'Two charts side by side with sessions and levels')} />
-          <Shot name="footprint" cls="c2" cap="Footprint" alt={t('Footprint-Kerzen mit Delta je Preisstufe', 'Footprint candles with delta per price level')} />
-        </div>
+    <article class="pillar" id="practise">
+      <div class="pillar-text"><time>07:15</time><h3>{t('Üben.', 'Practise.')}</h3>
+        <p>{t('Markiere deine Levels, plane die Woche und spiel dein Setup durch, bis du es im Schlaf erkennst. Bevor es zählt.', 'Mark your levels, plan the week and run your setup until you’d spot it in your sleep. Before it counts.')}</p>
+        <p class="with">{t('Dabei: Charts mit Footprint und Tick-Kerzen, eigene Zeitrahmen, Wochenplanung, Alarme, Wirtschaftskalender, Replay und Backtest.', 'Included: charts with footprint and tick candles, your own timeframes, weekly planning, alerts, economic calendar, replay and backtest.')}</p>
+        <a class="more-link" href={l('/docs/charts')}>{t('Üben in den Docs →', 'Practise in the docs →')}</a></div>
+      <div class="pillar-shots pair-shots">
+        <Shot name="chart-plan" cls="c1" cap={t('Der Plan im Chart', 'The plan on the chart')} alt={t('Chart mit Levels und dem geplanten Trade: Entry, Stop und Ziel', 'Chart with levels and the planned trade: entry, stop and target')} />
+        <Shot name="footprint" cls="c2" cap="Footprint" alt={t('Footprint-Kerzen mit Bid und Ask je Preisstufe', 'Footprint candles with bid and ask per price level')} />
       </div>
-      <div class="tile journal"><div><h3>{t('Journal, das sich selbst füllt', 'A journal that fills itself')}</h3><p class="gap">{t('Der Plan steht im Orderticket, das Ergebnis im Trade. Beides liegt im Journal, ohne dass du etwas tippst oder importierst.', 'The plan is in the order ticket, the result is in the trade. Both are in the journal without typing or importing anything.')}</p></div>
-        <Shot name="journal" alt={t('Journal-Übersicht eines Monats in R', 'Journal overview of one month in R')} /></div>
-      <div class="tile phone"><div><h3>{t('Handy-App mit denselben Konten', 'Phone app with the same accounts')}</h3><p class="gap">{t('Dieselben Konten, derselbe Stand, dazu Alarme aufs Handy. Für die Stunden, in denen du nicht am Rechner sitzt.', 'The same accounts, the same state, plus alerts on your phone. For the hours away from your desk.')}</p></div>
-        <p class="mono-note">Android · <a href={l('/docs/phone-app')}>{t('Mehr in den Docs →', 'More in the docs →')}</a></p></div>
-    </div>
-    <p class="also">{t('Außerdem dabei: Wochenplanung am Chart, Alarme, Wirtschaftskalender, Kennzahlen in R, Replay und Backtest.', 'Also included: weekly planning on the chart, alerts, economic calendar, metrics in R, replay and backtest.')} <a href={l('/docs')}>{t('Alles Weitere in den Docs →', 'Everything else in the docs →')}</a></p>
+    </article>
+
+    <article class="pillar big" id="execute">
+      <div class="pillar-text"><time>07:20</time><h3>{t('Ausführen.', 'Execute.')}</h3>
+        <p>{t('Entry und Stop setzen, der Rest ist gerechnet. Auf einem Konto oder auf allen, wo deine Firma es erlaubt.', 'Set entry and stop, the rest is worked out. On one account or on all of them, where your firm allows it.')}</p>
+        <p class="with">{t('Dabei: Größe je Konto aus deinem Stop, Vorschau der nächsten Trades, Warnung mit Zahlen, Sperre rund um wichtige News.', 'Included: size per account from your stop, a preview of the next trades, warnings with numbers, a lock around major news.')}</p>
+        <a class="more-link" href={l('/docs/one-trade-many-accounts')}>{t('Ausführen in den Docs →', 'Execute in the docs →')}</a></div>
+      <div class="pillar-shots">
+        <Shot name="accounts" cls="wide-only" cap={t('Drei Konten, zwei Firmen', 'Three accounts, two firms')} alt={t('Ansicht „Konten“: links die nächsten Trades je Konto, rechts ein Konto mit Risiko und Abstand zu den Grenzen', '“Accounts” view: the next trades per account on the left, one account with risk and distance to its limits on the right')} />
+        <Shot name="order" cls="narrow-only" alt={t('Orderfenster mit drei Konten, je Konto Größe und Abstand zu den Grenzen', 'Order window with three accounts, size and distance to the limits for each')} />
+      </div>
+    </article>
+
+    <article class="pillar" id="measure">
+      <div class="pillar-text"><time>08:05</time><h3>{t('Messen.', 'Measure.')}</h3>
+        <p>{t('Der Trade liegt schon im Journal. Du siehst in R, was funktioniert und was du dir schönredest.', 'The trade is already in your journal. In R, you see what works and what you’ve been kidding yourself about.')}</p>
+        <p class="with">{t('Dabei: ein Bild je Einstieg, Änderung und Ausstieg, Bewertung gegen deinen Plan, Kennzahlen in R.', 'Included: a picture for every entry, change and exit, a rating against your plan, metrics in R.')}</p>
+        <a class="more-link" href={l('/docs/journal')}>{t('Messen in den Docs →', 'Measure in the docs →')}</a></div>
+      <div class="pillar-shots pair-shots even">
+        <Shot name="journal-trade" cls="c1" cap={t('Derselbe Trade im Journal', 'The same trade in the journal')} alt={t('Journal: Bilder des Trades und die Schritte eröffnet, Stop auf Einstieg, geschlossen mit +2,0 R', 'Journal: pictures of the trade and its steps opened, stop to entry, closed at +2.0R')} />
+        <Shot name="metrics" cls="c2" cap={t('Der Monat in R', 'The month in R')} alt={t('Monatskalender mit dem Ergebnis je Tag in R und Prozent', 'Month calendar with the result per day in R and percent')} />
+      </div>
+    </article>
+  </div></section>
+
+  <section class="sec" id="road"><div class="wrap">
+    <div class="sec-head"><span class="sec-no">04 / 05</span><h2>{t('Erste Challenge, erstes Funded-Konto, fünftes Konto: Du lernst FixedR nur einmal.', 'First challenge, first funded account, fifth account: you learn FixedR once.')}</h2>
+      <p class="sec-lead">{t('Deine Strategie geht denselben Weg mit: beschrieben, geübt, im Test belegt, live. Du siehst jederzeit, wo sie steht.', 'Your strategy takes the same road: described, practised, proven in test, live. You always see where it stands.')}</p></div>
+    <Shot name="ladder" cls="wide" cap={t('Vier Stufen einer Strategie', 'Four stages of a strategy')} alt={t('Strategie mit den Stufen Entwurf, Backtest, Test, Live und Prop', 'Strategy with the stages draft, backtest, test, live and prop')} />
+    <p class="also"><b>{t('Unterwegs:', 'On the move:')}</b> {t('Dieselben Konten und Alarme auch auf dem Handy, für Android.', 'The same accounts and alerts on your phone too, for Android.')} <a href={l('/docs/phone-app')}>{t('Zur Handy-App →', 'About the phone app →')}</a></p>
   </div></section>
 
   <section class="sec alt" id="pricing"><div class="wrap">
-    <div class="sec-head"><span class="sec-no">05 / 05</span><h2>{t('Jede Stufe hat alles.', 'Every tier has everything.')}</h2></div>
+    <div class="trust-lines">
+      <p><b>{t('Läuft auf deinem Rechner.', 'Runs on your machine.')}</b> {t('FixedR handelt über dein eigenes MetaTrader 5 oder NinjaTrader 8. Kurse, Positionen und Orders bleiben bei dir.', 'FixedR trades through your own MetaTrader 5 or NinjaTrader 8. Prices, positions and orders stay with you.')} <a href={l('/trust')}>{t('Was den Rechner verlässt →', 'What leaves your machine →')}</a></p>
+      <p><b>{t('Rechnet mit den Regeln deiner Firma, wenn sie hinterlegt sind.', 'Works with your firm’s rules when they are on file.')}</b> {t('Gepflegt werden Apex, FTMO, IQ Capital und Lucid. Maßgeblich bleibt, was deine Firma schreibt.', 'We maintain Apex, FTMO, IQ Capital and Lucid. What your firm writes is always decisive.')} <a href={l('/docs/rules-per-firm')}>{t('Regeln je Firma →', 'Rules per firm →')}</a></p>
+    </div>
+    <div class="sec-head"><span class="sec-no">05 / 05</span><h2>{t('Alle drei Säulen, in jeder Stufe.', 'All of it, in every plan.')}</h2>
+      <p class="sec-lead">{t('Du wählst nur, wie viele Konten du gleichzeitig handelst.', 'You only choose how many accounts you trade at the same time.')}</p></div>
     <div class="prices">
       {PRICES.map(([name, amount, who]) => {
         const [number, sign] = amount.split(' ');
         return <div class="price"><span class="name">{name}</span><span class="num">{number}<small>{sign} {t('im Monat, inkl. MwSt.', 'per month, VAT included')}</small></span><span class="who">{who}</span></div>;
       })}
     </div>
-    <p class="price-line">{t('Jede Stufe hat jede Funktion. Du wählst nur, wie viele Konten du parallel handelst.', 'Every tier has every feature. You only choose how many accounts you trade in parallel.')}</p>
+    <p class="price-line">{t('Zähl zusammen, was du heute an Abos bezahlst. Hier ist es eines.', 'Add up what you pay in subscriptions today. This is one.')}</p>
     <div class="join" id="waitlist"><div><h3>{ui.joinTitle}</h3><p>{ui.joinText}</p></div>
       <WaitlistForm /></div>
   </div></section>
 </Base>
+<script>
+  // Wide screen: the answer stands beside the list, so one reason always stays open. On a phone it is an
+  // ordinary accordion. Browsers without exclusive <details> close the others here.
+  const reasons = [...document.querySelectorAll<HTMLDetailsElement>('.reasons details')];
+  const wide = matchMedia('(min-width: 981px)');
+  for (const d of reasons) {
+    d.querySelector('summary')!.addEventListener('click', (e) => { if (d.open && wide.matches) e.preventDefault(); });
+    d.addEventListener('toggle', () => { if (d.open) for (const other of reasons) if (other !== d) other.open = false; });
+  }
+</script>

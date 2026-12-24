@@ -65,7 +65,7 @@ h3{font:650 1.04rem/1.35 var(--ft);margin:0}
 .col li{margin:7px 0}
 .shot{margin:26px 0}
 .shot-frame{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--side)}
-.shot.on-paper .shot-frame{background:#fff}
+.shot.phone{max-width:400px}
 .shot figcaption{font:500 11px/1.5 var(--fm);color:var(--faint);margin-top:8px}
 .hint{border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));border-left:3px solid var(--brand);background:var(--soft);padding:15px 18px;border-radius:6px;margin:22px 0}
 .hint.warn{border-color:color-mix(in srgb,var(--amber) 40%,var(--line));border-left-color:var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--bg))}
@@ -78,7 +78,7 @@ h3{font:650 1.04rem/1.35 var(--ft);margin:0}
 .row .n{font:500 11.5px/1 var(--fm);color:var(--faint)}
 .row p{grid-column:2;color:var(--muted);font-size:.97rem}
 .row .go{font:500 12px/1 var(--fm);white-space:nowrap}
-.pair{display:flex;gap:18px;align-items:flex-start}.pair .shot:first-child{flex:1.909 1 0;min-width:0}.pair .shot:last-child{flex:.769 1 0;min-width:0}
+.pair{display:flex;gap:18px;align-items:flex-start}.pair .shot:first-child{flex:1.844 1 0;min-width:0}.pair .shot:last-child{flex:1.032 1 0;min-width:0}
 .pair .shot{margin:18px 0}
 .table-wrap{overflow-x:auto;margin:18px 0}
 table{border-collapse:collapse;width:100%;font-size:.94rem;min-width:520px}

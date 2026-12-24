@@ -29,13 +29,13 @@ export const SITE_TITLE = 'FixedR';
 export const TAGLINE = 'Trade Calm. By Design.';
 // Suchergebnis und Vorschau: dieselbe Aussage wie der Aufmacher der Startseite (FXR-3988).
 export const DESCRIPTION =
-  'One trade on all your prop-firm accounts. Risk in R, size worked out per account, the rules of each firm in view before the order leaves. For MetaTrader 5 and NinjaTrader 8, on your own Windows machine.';
+  'What killed your last challenge? FixedR shows you how far the limit is before you click. In percent, not in money. For MetaTrader 5 and NinjaTrader 8, on your own Windows machine.';
 
 // ── German (FXR-3379) ───────────────────────────────────────────────────────────
 // The slogan stays English in both languages: it is drawn into the logo as paths and
 // is part of the brand, not a sentence to translate.
 export const DESCRIPTION_DE =
-  'Ein Trade auf alle deine Prop-Firm-Konten. Das Risiko in R, die Größe je Konto gerechnet, die Regeln jeder Firma im Blick, bevor die Order rausgeht. Für MetaTrader 5 und NinjaTrader 8, auf deinem eigenen Windows-Rechner.';
+  'Woran ist deine letzte Challenge gescheitert? FixedR zeigt dir den Abstand zum Limit, bevor du klickst. In Prozent, nicht in Geld. Für MetaTrader 5 und NinjaTrader 8, auf deinem eigenen Windows-Rechner.';
 
 // The German consent wording. Like the English one it must match the server register
 // character for character (fixedr-server `src/waitlist/consent.js`, version below, key `de`);

@@ -7,27 +7,32 @@ const de = lang === 'de';
 const t = UI[lang];
 const page = overview(lang);
 const set = docs(lang);
+// The three pillars as rows, the rest as cards; same order as the contents on the left.
+const pillars = GROUPS.slice(0, 3);
+const basics = GROUPS[3];
 const headings = [
-  { id: 'core', h: GROUPS[0][lang] },
   { id: 'example', h: de ? 'Ein Beispiel' : 'An example' },
-  { id: 'more', h: de ? 'Weitere Seiten' : 'More pages' },
+  ...pillars.map((g) => ({ id: g.id, h: g[lang] })),
+  { id: basics.id, h: basics[lang] },
 ];
 ---
 <Docs title="Docs" description={page.description} headings={headings}>
   <p class="eyebrow"><a href={de ? '/de' : '/'}>FixedR</a> / Docs</p>
   <h1>{page.title}</h1>
   <p class="lead" set:html={page.lead} />
-  <h2 id="core">{headings[0].h}</h2>
+  <h2 id="example">{headings[0].h}</h2>
+  <Fragment set:html={page.html} />
+  {pillars.map((g) => (<>
+  <h2 id={g.id}>{g[lang]}</h2>
   <div class="rows">
-    {GROUPS[0].slugs.map((slug, i) => (
+    {g.slugs.map((slug, i) => (
       <div class="row"><span class="n">{i + 1}</span><h3><a href={docHref(lang, slug)}>{set[slug].title}</a></h3><a class="go" href={docHref(lang, slug)} aria-hidden="true" tabindex="-1">{de ? 'Lesen' : 'Read'} →</a><p>{set[slug].description}</p></div>
     ))}
   </div>
-  <h2 id="example">{headings[1].h}</h2>
-  <Fragment set:html={page.html} />
-  <h2 id="more">{headings[2].h}</h2>
+  </>))}
+  <h2 id={basics.id}>{basics[lang]}</h2>
   <div class="cards">
-    {[...GROUPS[1].slugs, ...GROUPS[2].slugs].map((slug) => <a class="card" href={docHref(lang, slug)}><b>{set[slug].nav}</b><span>{set[slug].description}</span></a>)}
+    {basics.slugs.map((slug) => <a class="card" href={docHref(lang, slug)}><b>{set[slug].nav}</b><span>{set[slug].description}</span></a>)}
   </div>
   <nav class="pn" aria-label={t.docsNext}><span></span><a href={docHref(lang, ORDER[0])}><small>{t.docsNext}</small>{set[ORDER[0]].nav} →</a></nav>
 </Docs>

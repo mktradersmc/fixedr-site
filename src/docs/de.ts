@@ -36,17 +36,17 @@ ${shot('risk', 'Risiko eines Kontos für den nächsten Trade', { cls: 'wide' })}
 <li><b>Bremse am Tag.</b> Ab einem Tagesverlust in R kommen bis morgen keine neuen Trades.</li>
 <li><b>Ab erreichtem Ziel sichern.</b> Sobald das Ziel erreicht ist, wird das Risiko kleiner.</li>
 </ul>
-${shot('steps', 'Risiko nach Kontostand in Stufen, darunter die Bremsen', { cls: 'on-paper wide' })}` },
+${shot('steps', 'Risiko nach Kontostand in Stufen, darunter die Bremsen', { cls: 'wide' })}` },
       { id: 'distribution', h: 'Verteilung mit Vorschau', html: `
 <p>Je Firma legst du fest, an wen jeder Trade geht: an alle Konten, reihum an ein Konto oder reihum an mehrere. Verbietet die Firma das Kopieren, bleibt ein Konto je Trade.</p>
-${shot('firm', 'Verteilung in der Firma: alle Konten, ein Konto reihum oder mehrere reihum', { cls: 'on-paper wide' })}
+${shot('firm', 'Verteilung in der Firma: alle Konten, ein Konto reihum oder mehrere reihum', { cls: 'wide' })}
 <p>Was daraus folgt, siehst du, bevor es zählt: die nächsten Trades, je Konto mit Risiko. Die Vorschau lässt sich durchspielen. Stell einen Trade auf Gewinn oder Verlust, und die folgenden rechnen sich neu.</p>` },
       { id: 'platforms', h: 'Zwei Plattformen, ein Ticket', html: `
 <p>MetaTrader 5 und NinjaTrader 8, CFD und Futures. Eine Order kann an Konten auf beiden Plattformen gehen.</p>
 <p>Liest du EURUSD und führst im 6E-Future aus, schaltest du im Orderticket „Verknüpftes Instrument handeln“ ein. Umgekehrt notierte Paare wie USDJPY und 6J gehen damit noch nicht.</p>
 <p>Der Stop liegt beim Broker, nicht bei uns. Limit- und Stop-Einstiege, die in NinjaTrader noch warten, hält das FixedR-Add-on auf deinem Rechner. NinjaTrader muss dafür laufen.</p>` },
       { id: 'lifecycle', h: 'Wenn ein Konto zu Ende ist', html: `
-<p>Eine gescheiterte Challenge blendest du aus. Sie wird archiviert, Trades und Statistik bleiben. Läuft das Konto noch, fragt FixedR vorher nach.</p>` },
+<p>Du entfernst das Konto. Sein Terminal wird beendet, Trades und Statistik bleiben erhalten. Wieder einschalten lässt es sich nicht.</p>` },
       { id: 'not', h: 'Was es nicht ist', html: `
 <ul>
 <li>Kein Trade-Copier, der einen Trade blind wiederholt, ohne das Regelwerk des Kontos zu kennen.</li>
@@ -78,9 +78,10 @@ ${shot('risk', 'Risiko und Abstand zu den Grenzen eines Kontos', { cls: 'wide' }
 ${calc('Beispiel · Zahlen aus der Aufnahme', [['Risiko dieses Trades', '0,60 %'], ['Tagesverlust, noch frei', '2,00 %'], ['Gesamtverlust, noch frei', '4,00 %'], ['Bis zum Ziel', '3,60 %'], ['Ergebnis', 'keine Warnung']])}
 <p>Passt der Trade nicht in den freien Raum, gilt deine Einstellung: FixedR verkleinert ihn oder sendet ihn für dieses Konto nicht.</p>` },
       { id: 'decide', h: 'Was du entscheidest', html: `
+${shot('order-open-trade', 'Orderfenster mit Warnung: offenes Risiko und dieser Trade liegen zusammen über der eigenen Grenze', { cls: 'phone' })}
 <p>Eine Warnung hält die Order an und fragt dich. Du kannst den Trade ändern, das Konto auslassen oder mit „Trotzdem senden“ bestätigen. Die Bestätigung gilt für dieses Konto und diesen Grund.</p>
 <p>Eigene Grenzen stellst du je Konto ein, zum Beispiel einen Tagesverlust, der enger ist als der der Firma.</p>
-${shot('limits', 'Eigene Grenzen eines Kontos', { cls: 'on-paper wide' })}
+${shot('limits', 'Eigene Grenzen eines Kontos', { cls: 'wide' })}
 <blockquote>„Eigene Grenzen sind strenger als die Firma. FixedR warnt dort, du entscheidest beim Senden.“ <cite>Wortlaut im Programm</cite></blockquote>
 <p>Willst du dich selbst binden, schaltest du den strengen Modus ein. Er macht aus deinen gewählten Grenzen für eine feste Zeit Sperren und lässt sich bis dahin nicht abschalten.</p>` },
       { id: 'fixed', h: 'Was fest ist', html: `
@@ -101,6 +102,7 @@ ${limit('Grenze der Zusage', 'Eine Warnung ist ein Netz, kein Garant. Sie rechne
     nav: 'Handy-App',
     description: 'Dieselben Konten, derselbe Stand, dazu Alarme aufs Handy. Für Android.',
     lead: 'Dieselben Konten, derselbe Stand, dazu Alarme aufs Handy. Für die Stunden, in denen du nicht am Rechner sitzt.',
+    figure: shot('phone', 'Chart der Handy-App mit laufendem Trade, Stop und Ziel in R', { cls: 'phone' }),
     sections: [
       { id: 'shows', h: 'Was du siehst', html: `
 <ul>
@@ -149,7 +151,7 @@ ${limit('Grenze der Zusage', 'Eine Warnung ist ein Netz, kein Garant. Sie rechne
 <p>Was du davon nutzt, entscheidest du. Der Eintrag steht auch ohne.</p>` },
       { id: 'review', h: 'Einen Trade durchgehen', html: `
 <p>In der Durchsicht gehst du Trade für Trade durch: links die Aufnahmen in jedem Zeitrahmen, rechts die Schritte des Trades mit Uhrzeit und Kurs. Zu jedem Schritt kannst du festhalten, was er dich lehrt.</p>
-${shot('review', 'Durchsicht eines Trades: Aufnahme im Chart, daneben die Schritte')}` },
+${shot('journal-trade', 'Durchsicht eines Trades: Aufnahme im Chart, daneben die Schritte')}` },
       { id: 'manual', h: 'Trades, die nicht aus FixedR kommen', html: `
 <p>Geschlossene Trades, die du direkt in NinjaTrader gesetzt hast, übernimmt FixedR nachträglich und kennzeichnet sie. Sie haben keinen Plan und deshalb kein R. Für MetaTrader gibt es das nicht.</p>` },
       { id: 'export', h: 'Mitnehmen', html: `
@@ -162,11 +164,10 @@ ${shot('review', 'Durchsicht eines Trades: Aufnahme im Chart, daneben die Schrit
     nav: 'Charts',
     description: 'Footprint, Tick- und Sekundenkerzen, eigene Zeitrahmen, Zeichnungen, die bleiben, und der Trade direkt im Chart.',
     lead: 'Footprint, Tick- und Sekundenkerzen, eigene Zeitrahmen wie M90. Zeichnungen bleiben, wo du sie gelassen hast, und den Trade führst du dort, wo du ihn siehst.',
-    figure: `<div class="pair">${shot('chart', 'Zwei Charts nebeneinander mit Sessions und Levels', { cap: 'Charts' })}${shot('footprint', 'Footprint-Kerzen mit Delta je Preisstufe', { cap: 'Footprint' })}</div>`,
+    figure: `<div class="pair">${shot('chart', 'Chart mit laufendem Trade, Stop, Ziel und Levels', { cap: 'Chart' })}${shot('footprint', 'Footprint-Kerzen mit Bid und Ask je Preisstufe', { cap: 'Footprint' })}</div>`,
     sections: [
       { id: 'timeframes', h: 'Zeitrahmen', html: `
 <p>Neben den üblichen Zeitrahmen gibt es Sekunden- und Tick-Kerzen. Eigene legst du über „Benutzerdefiniert“ an: Ticks, Sekunden, Minuten oder Stunden.</p>
-${shot('timeframes', 'Zeitrahmen-Leiste von T50 bis MN1', { cls: 'wide', cap: 'Zeitrahmen-Leiste' })}
 <p>Tick- und Sekundenkerzen reichen nur einige Tage zurück.</p>` },
       { id: 'footprint', h: 'Footprint und CVD', html: `
 <p>Der Footprint zeigt je Kerze, was auf jeder Preisstufe gehandelt wurde, CVD die laufende Summe daraus. Beides braucht Futures-Daten aus NinjaTrader. Für CFD-Symbole aus MetaTrader gibt es diese Daten nicht.</p>` },
@@ -316,13 +317,12 @@ ${calc('Risiko 0,50 % je Trade', [['Stop getroffen', '−1 R · −0,50 %'], ['A
   'rules-per-firm': {
     title: 'Regeln je Firma',
     nav: 'Regeln je Firma',
-    description: 'Das Regelwerk jeder Prop Firm kommt fertig aufs Konto. Du tippst keine Grenzen aus einem PDF ab.',
+    description: 'Ist das Regelwerk deiner Firma hinterlegt, kommt es fertig aufs Konto. Du tippst keine Grenzen aus einem PDF ab.',
     lead: 'Jede Prop Firm schreibt ihre eigene Fassung von Drawdown, Tagesverlust und Ziel. In FixedR wählst du Firma und Programm, das Regelwerk kommt dazu.',
-    figure: shot('rules', 'Regeln der Firma für ein Konto, nur lesbar', { cls: 'on-paper wide' }),
     sections: [
       { id: 'assign', h: 'Ein Programm zuordnen', html: `
 <p>Beim Anlegen eines Kontos wählst du Firma und Programm. Risiko und Grenzen für diese Art von Konto sind dann schon eingetragen, ändern kannst du sie je Konto.</p>
-${shot('new-account', 'Neues Konto: Firma, Programm, Plattform und Name', { cls: 'on-paper wide' })}
+${shot('new-account', 'Neues Konto: Firma, Programm, Plattform und Name', { cls: 'wide' })}
 <p>Erkennt FixedR die Firma eines Kontos nicht, fragt es dich. Bis dahin bekommt das Konto keinen Trade.</p>` },
       { id: 'firms', h: 'Welche Firmen es gibt', html: `
 <p>Gepflegt werden Apex, FTMO, IQ Capital und Lucid, je Firma mit ihren Programmen. Weitere sind in Vorbereitung. Wir pflegen die Regelwerke und liefern Änderungen aus. Was eine Firma nicht nennt, steht im Programm als „nicht belegt“ da.</p>` },

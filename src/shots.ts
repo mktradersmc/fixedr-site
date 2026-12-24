@@ -1,8 +1,8 @@
 // Captures of the application as HTML, for the pages and for the docs texts (FXR-3988).
 //
-// Per picture there may be three pieces: `<name>-light`, `<name>-dark` (German interface) and
-// `<name>-en` (English interface). An English page takes the English piece where there is one and
-// otherwise says that the interface is shown in German. A German page follows the theme.
+// `<name>-<de|en>-<light|dark>`, or `<name>-<light|dark>` for a picture without words of the interface.
+// The language follows the page, the theme follows the visitor. A missing piece stops the build: an
+// English page never shows the German interface. Made by tools/gen-shots.mjs.
 import type { Lang } from './i18n';
 import { UI } from './i18n';
 
@@ -21,21 +21,14 @@ export interface ShotOptions {
 }
 
 export function shotHtml(lang: Lang, name: string, alt: string, opt: ShotOptions = {}): string {
-  const single = piece(name);
-  const light = piece(`${name}-light`);
-  const dark = piece(`${name}-dark`);
-  const english = lang === 'en' ? piece(`${name}-en`) : undefined;
+  const of = (theme: 'light' | 'dark'): ImageMetadata => {
+    const found = piece(`${name}-${lang}-${theme}`) ?? piece(`${name}-${theme}`);
+    if (!found) throw new Error(`shotHtml: no picture "${name}" (${lang}, ${theme}) in src/assets/shots.`);
+    return found;
+  };
   const img = (meta: ImageMetadata, cls = '') =>
     `<img${cls ? ` class="${cls}"` : ''} src="${meta.src}" width="${meta.width}" height="${meta.height}" alt="${alt}"${opt.eager ? '' : ' loading="lazy"'} decoding="async">`;
-  let inner: string;
-  if (single) inner = img(single);
-  else if (english) inner = img(english);
-  else if (opt.dark && dark) inner = img(dark);
-  else if (light && dark) inner = img(light, 'only-light') + img(dark, 'only-dark');
-  else if (light) inner = img(light);
-  else throw new Error(`shotHtml: no picture "${name}" in src/assets/shots.`);
-  // The footprint piece carries no words of the interface.
-  const source = lang === 'en' && !english && !single ? UI.en.capturedGerman : UI[lang].captured;
-  const caption = opt.plain ? '' : `<figcaption>${opt.cap ? `${opt.cap} · ` : ''}${source}</figcaption>`;
+  const inner = opt.dark ? img(of('dark')) : img(of('light'), 'only-light') + img(of('dark'), 'only-dark');
+  const caption = opt.plain ? '' : `<figcaption>${opt.cap ? `${opt.cap} · ` : ''}${UI[lang].captured}</figcaption>`;
   return `<figure class="shot ${opt.cls ?? ''}"><div class="shot-frame">${inner}</div>${caption}</figure>`;
 }

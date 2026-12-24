@@ -1,62 +1,44 @@
-// Cuts the product captures of the website out of the full captures kept with the tickets.
+// Product captures of the website (FXR-3988): PNG out of the application -> WebP under src/assets/shots.
 //
-//   node tools/gen-shots.mjs [--source=<folder>]
+// 1. In the application repository (src/trading-cockpit), without backend, dev server or trading account:
+//      node test/e2e/fxr3988-site-shots.e2e.mjs --out=<folder> [--only=accounts,order,...]
+// 2. Here:
+//      node tools/gen-shots.mjs --source=<folder>
 //
-// Every picture on the site is a capture of the running application with sample data. The full
-// captures live next to the tickets in the business repository, not here; this script only documents
-// which piece ends up under src/assets/shots and rebuilds it. English pieces exist only where an
-// English capture exists (`konten-3-hell-en.png`); all other pictures show the German interface.
+// Every picture is a real surface of the application with sample data, in German and English, light and
+// dark: `<name>-<de|en>-<light|dark>`. Pictures without words of the interface (chart, footprint) carry
+// no language: `<name>-<light|dark>`. Only the names below end up on the site; step 2 converts what the
+// folder holds and leaves the other pictures alone, so one group can be renewed by itself.
 import sharp from 'sharp';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const arg = process.argv.find((a) => a.startsWith('--source='));
-const SOURCE = arg ? arg.slice('--source='.length) : 'C:/forge-os/getting-out/work-packages-cockpit/anhaenge';
+if (!arg) { console.error('gen-shots: --source=<folder with the captures> is missing.'); process.exit(1); }
+const SOURCE = arg.slice('--source='.length);
 const OUT = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'src', 'assets', 'shots');
-const A = 'FXR-4069/stand/';
-const V = 'FXR-3647/views/';
 
-// [source, name, [left, top, width, height]]
-const JOBS = [
-  [A + 'konten-3-hell.png', 'accounts-light', [0, 0, 1920, 860]],
-  [A + 'konten-3-dunkel.png', 'accounts-dark', [0, 0, 1920, 860]],
-  [A + 'konten-3-hell-en.png', 'accounts-en', [0, 0, 1920, 860]],
-  [A + 'konten-3-hell.png', 'next-trade-light', [0, 40, 808, 770]],
-  [A + 'konten-3-dunkel.png', 'next-trade-dark', [0, 40, 808, 770]],
-  [A + 'konten-3-hell-en.png', 'next-trade-en', [0, 40, 808, 770]],
-  [A + 'konten-3-hell.png', 'risk-light', [812, 44, 1100, 216]],
-  [A + 'konten-3-dunkel.png', 'risk-dark', [812, 44, 1100, 216]],
-  [A + 'konten-3-hell-en.png', 'risk-en', [812, 44, 1100, 216]],
-  [A + 'abschnitt-risk-hell.png', 'steps-light', [812, 501, 1100, 470]],
-  [A + 'konten-3-hell-en.png', 'steps-en', [812, 492, 1100, 476]],
-  [A + 'abschnitt-limits-hell.png', 'limits-light', [815, 572, 1095, 245]],
-  [A + 'konten-3-hell-en.png', 'limits-en', [812, 246, 1100, 204]],
-  [A + 'firma-hell.png', 'firm-light', [812, 44, 1100, 240]],
-  [A + 'neues-konto-hell.png', 'new-account-light', [812, 44, 1100, 580]],
-  [A + 'abschnitt-challenge-hell.png', 'rules-light', [826, 862, 1080, 330]],
-  [V + 'trading-light.png', 'chart-light', [0, 0, 1600, 838]],
-  [V + 'trading-dark.png', 'chart-dark', [0, 0, 1600, 838]],
-  [V + 'trading-light.png', 'timeframes-light', [46, 78, 830, 32]],
-  [V + 'trading-dark.png', 'timeframes-dark', [46, 78, 830, 32]],
-  [V + 'dialog-footprint-light.png', 'footprint', [46, 116, 500, 650]],
-  [V + 'journal-light.png', 'journal-light', [0, 40, 1280, 330]],
-  [V + 'journal-dark.png', 'journal-dark', [0, 40, 1280, 330]],
-  [V + 'journal-analysis-shots-light.png', 'review-light', [0, 40, 1600, 830]],
-  [V + 'journal-analysis-shots-dark.png', 'review-dark', [0, 40, 1600, 830]],
-  [V + 'planning-light.png', 'week-light', [44, 622, 1512, 214]],
-  [V + 'planning-dark.png', 'week-dark', [44, 622, 1512, 214]],
-  [V + 'metric-light.png', 'metrics-light', [0, 184, 1600, 650]],
-  [V + 'metric-dark.png', 'metrics-dark', [0, 184, 1600, 650]],
-  [V + 'strategies-light.png', 'ladder-light', [0, 80, 1600, 188]],
-  [V + 'strategies-dark.png', 'ladder-dark', [0, 80, 1600, 188]],
-  [V + 'home-light.png', 'way-light', [0, 78, 1076, 372]],
-  [V + 'home-dark.png', 'way-dark', [0, 78, 1076, 372]],
-];
+/** name -> largest width in pixels (twice the width it is shown at). */
+const NAMES = {
+  'order': 800, 'order-limit': 800, 'order-open-trade': 800, 'order-no-stop': 800, 'brake': 900,
+  'accounts': 2360, 'next-trade': 1200, 'risk': 1800, 'steps': 1800, 'limits': 1800, 'firm': 1800, 'new-account': 1800,
+  'journal': 1800, 'journal-trade': 2360, 'metrics': 1800, 'ladder': 2360, 'week': 1800, 'way': 1126, 'phone': 800,
+};
+const WORDLESS = { 'chart': 2360, 'chart-plan': 2360, 'footprint': 1100 };
 
-for (const [src, name, [left, top, width, height]] of JOBS) {
-  let image = sharp(join(SOURCE, src)).extract({ left, top, width, height });
-  // The footprint capture is dimmed by the dialog in front of it; stretch it back to full contrast.
-  if (name === 'footprint') image = image.normalise();
-  const info = await image.webp({ quality: 84 }).toFile(join(OUT, `${name}.webp`));
-  console.log(`${name} ${info.width}x${info.height} ${info.size}`);
+let count = 0; let bytes = 0;
+const convert = async (file, width) => {
+  const from = join(SOURCE, `${file}.png`);
+  if (!existsSync(from)) return false;
+  const info = await sharp(from).resize({ width, withoutEnlargement: true }).webp({ quality: 80, effort: 5 }).toFile(join(OUT, `${file}.webp`));
+  count += 1; bytes += info.size;
+  return true;
+};
+const missing = [];
+for (const theme of ['light', 'dark']) {
+  for (const [name, width] of Object.entries(WORDLESS)) if (!(await convert(`${name}-${theme}`, width))) missing.push(`${name}-${theme}`);
+  for (const lang of ['de', 'en']) for (const [name, width] of Object.entries(NAMES)) if (!(await convert(`${name}-${lang}-${theme}`, width))) missing.push(`${name}-${lang}-${theme}`);
 }
+console.log(`${count} pictures, ${Math.round(bytes / 1024)} KB${missing.length ? ` · not in the folder, left as they are: ${missing.length}` : ''}`);
+if (!count) process.exit(1);

@@ -294,6 +294,44 @@ ok(`Kanal-Link /s/nl im englischen Browser → /waitlist (ist ${s.path})`, s.pat
   await context.close();
 }
 
+// ── 6: the four reasons of the home page (message arc, FXR-3988) ───────────────
+{
+  const openOnes = (page) => page.locator('.reasons details').evaluateAll((all) => all.map((d) => (d.open ? 1 : 0)).join(''));
+  const shown = (page) => page.locator('.reasons .reason-shot').evaluateAll((all) => all.filter((f) => f.checkVisibility({ contentVisibilityAuto: true }) && f.getBoundingClientRect().height > 100).length);
+  for (const javaScriptEnabled of [true, false]) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'en-US', javaScriptEnabled });
+    const page = await context.newPage();
+    await page.goto(origin + '/de', { waitUntil: 'load' });
+    const mode = javaScriptEnabled ? 'mit' : 'ohne';
+    const first = await openOnes(page);
+    await page.waitForTimeout(1200);
+    ok(`Vier Gründe ${mode} JavaScript: der erste offen, nichts läuft von selbst (${first}, später ${await openOnes(page)})`, first === '1000' && (await openOnes(page)) === '1000');
+    await page.locator('.reasons summary').nth(2).click();
+    ok(`Klick auf den dritten Grund ${mode} JavaScript: nur er offen, genau ein Bild (${await openOnes(page)}, ${await shown(page)})`, (await openOnes(page)) === '0010' && (await shown(page)) === 1);
+    await page.locator('.reasons summary').nth(2).focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    ok(`Tastatur ${mode} JavaScript: Tab und Eingabe öffnen den vierten Grund (${await openOnes(page)})`, (await openOnes(page)) === '0001');
+    if (javaScriptEnabled) {
+      await page.keyboard.press('Enter');
+      ok('Breiter Schirm: ein Grund bleibt immer offen', (await openOnes(page)) === '0001');
+    }
+    await context.close();
+  }
+  const context = await browser.newContext({ viewport: { width: 390, height: 800 }, locale: 'en-US', isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  await page.goto(origin + '/', { waitUntil: 'load' });
+  await page.locator('.reasons summary').nth(1).tap();
+  const list = await page.evaluate(() => {
+    const d = document.querySelectorAll('.reasons details')[1]; const box = (e) => e.getBoundingClientRect();
+    return { open: d.open, below: box(d.querySelector('.reason-shot')).top > box(d.querySelector('summary')).bottom, targets: [...document.querySelectorAll('.reasons summary')].every((x) => box(x).height >= 44) };
+  });
+  ok(`Handy: Aufklappliste, Bild unter der Antwort, Tippflächen mindestens 44 px (${JSON.stringify(list)})`, list.open && list.below && list.targets);
+  await page.locator('.reasons summary').nth(1).tap();
+  ok('Handy: ein offener Grund lässt sich wieder schließen', (await openOnes(page)) === '0000');
+  await context.close();
+}
+
 await browser.close();
 server.close();
 

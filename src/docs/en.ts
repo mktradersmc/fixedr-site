@@ -36,17 +36,17 @@ ${shot('risk', 'Risk of one account for the next trade', { cls: 'wide' })}
 <li><b>Brake for the day.</b> From a daily loss in R on, no new trades until tomorrow.</li>
 <li><b>Secure once the target is reached.</b> As soon as the target is reached, the risk gets smaller.</li>
 </ul>
-${shot('steps', 'Risk by account balance in steps, with the brakes below', { cls: 'on-paper wide' })}` },
+${shot('steps', 'Risk by account balance in steps, with the brakes below', { cls: 'wide' })}` },
       { id: 'distribution', h: 'Distribution with a preview', html: `
 <p>Per firm you decide where every trade goes: to all accounts, to one account in turn, or to several in turn. If the firm forbids copying, one account per trade is left.</p>
-${shot('firm', 'Distribution within the firm: all accounts, one in turn or several in turn', { cls: 'on-paper wide' })}
+${shot('firm', 'Distribution within the firm: all accounts, one in turn or several in turn', { cls: 'wide' })}
 <p>You see what follows before it counts: the next trades, with the risk for each account. You can play the preview through. Set one trade to a win or a loss and the following ones are worked out again.</p>` },
       { id: 'platforms', h: 'Two platforms, one ticket', html: `
 <p>MetaTrader 5 and NinjaTrader 8, CFD and futures. One order can go to accounts on both platforms.</p>
 <p>If you read EURUSD and execute in the 6E future, switch on “Trade linked instrument” in the order ticket. Inverted pairs such as USDJPY and 6J do not work with it yet.</p>
 <p>The stop sits with the broker, not with us. Limit and stop entries that are still waiting in NinjaTrader are held by the FixedR add-on on your machine. NinjaTrader has to be running for that.</p>` },
       { id: 'lifecycle', h: 'When an account is over', html: `
-<p>You hide a failed challenge. It is archived, trades and statistics stay. If the account is still running, FixedR asks first.</p>` },
+<p>You remove the account. Its terminal is closed, trades and statistics are kept. It cannot be switched on again.</p>` },
       { id: 'not', h: 'What it is not', html: `
 <ul>
 <li>Not a trade copier that repeats a trade blindly without knowing the rule book of the account.</li>
@@ -78,9 +78,10 @@ ${shot('risk', 'Risk and distance to the limits of one account', { cls: 'wide' }
 ${calc('Example · numbers from the capture', [['Risk of this trade', '0.60 %'], ['Daily loss, still free', '2.00 %'], ['Total loss, still free', '4.00 %'], ['To the target', '3.60 %'], ['Result', 'no warning']])}
 <p>If the trade does not fit the free room, your setting applies: FixedR makes it smaller or does not send it for this account.</p>` },
       { id: 'decide', h: 'What you decide', html: `
+${shot('order-open-trade', 'Order window with a warning: open risk and this trade together exceed the trader’s own limit', { cls: 'phone' })}
 <p>A warning holds the order and asks you. You can change the trade, skip the account or confirm with “Send anyway”. The confirmation covers this account and this reason.</p>
 <p>You set your own limits per account, for example a daily loss tighter than the firm’s.</p>
-${shot('limits', 'Settings of one account with its own daily loss', { cls: 'on-paper wide' })}
+${shot('limits', 'Settings of one account with its own daily loss', { cls: 'wide' })}
 <blockquote>“Own limits are stricter than the firm. FixedR warns there, you decide when sending.” <cite>Wording in the application</cite></blockquote>
 <p>If you want to bind yourself, switch on strict mode. It turns the limits you choose into locks for a fixed time and cannot be switched off before then.</p>` },
       { id: 'fixed', h: 'What is fixed', html: `
@@ -101,6 +102,7 @@ ${limit('Limit of the promise', 'A warning is a net, not a guarantor. It works w
     nav: 'Phone app',
     description: 'The same accounts, the same state, plus alerts on your phone. For Android.',
     lead: 'The same accounts, the same state, plus alerts on your phone. For the hours away from your desk.',
+    figure: shot('phone', 'Chart of the phone app with a running trade, stop and target in R', { cls: 'phone' }),
     sections: [
       { id: 'shows', h: 'What you see', html: `
 <ul>
@@ -149,7 +151,7 @@ ${limit('Limit of the promise', 'A warning is a net, not a guarantor. It works w
 <p>How much of it you use is up to you. The entry exists without it.</p>` },
       { id: 'review', h: 'Going through a trade', html: `
 <p>In the review you go trade by trade: on the left the captures in every timeframe, on the right the steps of the trade with time and price. For each step you can write down what it teaches you.</p>
-${shot('review', 'Review of a trade: capture of the chart with the steps next to it')}` },
+${shot('journal-trade', 'Review of a trade: capture of the chart with the steps next to it')}` },
       { id: 'manual', h: 'Trades that do not come from FixedR', html: `
 <p>Closed trades you placed directly in NinjaTrader are added afterwards and marked as such. They have no plan and therefore no R. For MetaTrader this does not exist.</p>` },
       { id: 'export', h: 'Taking it with you', html: `
@@ -162,11 +164,10 @@ ${shot('review', 'Review of a trade: capture of the chart with the steps next to
     nav: 'Charts',
     description: 'Footprint, tick and second candles, your own timeframes, drawings that stay, and the trade right on the chart.',
     lead: 'Footprint, tick and second candles, your own timeframes such as M90. Drawings stay where you left them, and you manage the trade where you see it.',
-    figure: `<div class="pair">${shot('chart', 'Two charts side by side with sessions and levels', { cap: 'Charts' })}${shot('footprint', 'Footprint candles with delta per price level', { cap: 'Footprint' })}</div>`,
+    figure: `<div class="pair">${shot('chart', 'Chart with a running trade, stop, target and levels', { cap: 'Chart' })}${shot('footprint', 'Footprint candles with bid and ask per price level', { cap: 'Footprint' })}</div>`,
     sections: [
       { id: 'timeframes', h: 'Timeframes', html: `
 <p>Besides the usual timeframes there are second and tick candles. You add your own under “Custom”: ticks, seconds, minutes or hours.</p>
-${shot('timeframes', 'Timeframe bar from T50 to MN1', { cls: 'wide', cap: 'Timeframe bar' })}
 <p>Tick and second candles only reach back a few days.</p>` },
       { id: 'footprint', h: 'Footprint and CVD', html: `
 <p>The footprint shows for each candle what was traded at every price level, CVD the running sum of it. Both need futures data from NinjaTrader. For CFD symbols from MetaTrader this data does not exist.</p>` },
@@ -316,13 +317,12 @@ ${calc('Risk 0.50 % per trade', [['Stop hit', '−1 R · −0.50 %'], ['Closed a
   'rules-per-firm': {
     title: 'Rules per firm',
     nav: 'Rules per firm',
-    description: 'The rule book of each prop firm comes ready to the account. You copy no limits from a PDF.',
+    description: 'If the rule book of your firm is on file, it comes ready to the account. You copy no limits from a PDF.',
     lead: 'Every prop firm writes its own version of drawdown, daily loss and target. In FixedR you choose firm and programme, the rule book comes with it.',
-    figure: shot('rules', 'Rules of the firm for one account, read only', { cls: 'on-paper wide' }),
     sections: [
       { id: 'assign', h: 'Assigning a programme', html: `
 <p>When you add an account you choose firm and programme. Risk and limits for this kind of account are then already filled in, and you can change them per account.</p>
-${shot('new-account', 'New account: firm, programme, platform and name', { cls: 'on-paper wide' })}
+${shot('new-account', 'New account: firm, programme, platform and name', { cls: 'wide' })}
 <p>If FixedR does not recognise the firm of an account, it asks you. Until then the account gets no trade.</p>` },
       { id: 'firms', h: 'Which firms there are', html: `
 <p>Apex, FTMO, IQ Capital and Lucid are maintained, each with its programmes. More are in preparation. We maintain the rule books and deliver changes. What a firm does not state is shown as not documented.</p>` },

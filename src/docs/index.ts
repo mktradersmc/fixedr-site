@@ -8,11 +8,15 @@ import { DOCS_EN, OVERVIEW_EN } from './en';
 export const docs = (lang: Lang): DocSet => (lang === 'de' ? DOCS_DE : DOCS_EN);
 export const overview = (lang: Lang) => (lang === 'de' ? OVERVIEW_DE : OVERVIEW_EN);
 
-/** Order of the contents. Replay and backtest stand last on purpose: FixedR is not a backtest tool. */
-export const GROUPS: { de: string; en: string; slugs: DocSlug[] }[] = [
-  { de: 'Kernfunktionen', en: 'Core features', slugs: ['one-trade-many-accounts', 'warning-before-sending', 'phone-app', 'journal', 'charts'] },
-  { de: 'Weitere Funktionen', en: 'More features', slugs: ['planning', 'alerts', 'metrics-in-r', 'replay-and-backtest'] },
-  { de: 'Grundlagen', en: 'Basics', slugs: ['what-is-r', 'rules-per-firm', 'first-steps'] },
+/**
+ * Order of the contents: the three pillars of the home page (FXR-3988), then what belongs to none of them.
+ * Replay and backtest stand last in their pillar on purpose: FixedR is not a backtest tool.
+ */
+export const GROUPS: { id: string; de: string; en: string; slugs: DocSlug[] }[] = [
+  { id: 'practise', de: 'Üben', en: 'Practise', slugs: ['charts', 'planning', 'alerts', 'replay-and-backtest'] },
+  { id: 'execute', de: 'Ausführen', en: 'Execute', slugs: ['one-trade-many-accounts', 'warning-before-sending', 'rules-per-firm'] },
+  { id: 'measure', de: 'Messen', en: 'Measure', slugs: ['journal', 'metrics-in-r'] },
+  { id: 'basics', de: 'Grundlagen', en: 'Basics', slugs: ['first-steps', 'what-is-r', 'phone-app'] },
 ];
 export const ORDER: DocSlug[] = GROUPS.flatMap((g) => g.slugs);
 export const docHref = (lang: Lang, slug?: string, anchor?: string) =>
