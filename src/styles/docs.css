@@ -111,7 +111,7 @@ a.card:hover{border-color:var(--brand);text-decoration:none}
 .scrim{display:none}
 @media (max-width:1180px){.frame{grid-template-columns:240px minmax(0,1fr)}.toc{display:none}.brand-docs{margin-right:42px}}
 @media (max-width:860px){
-.frame{grid-template-columns:1fr}
+.frame{grid-template-columns:minmax(0,1fr)}
 .side{position:fixed;left:0;top:0;bottom:0;height:auto;width:280px;z-index:50;transform:translateX(-102%);transition:transform .18s ease;padding-top:22px}
 .menu-open .side{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.3)}
 .menu-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
@@ -123,7 +123,7 @@ a.card:hover{border-color:var(--brand);text-decoration:none}
 .main{padding:30px 20px 72px}
 h2::before{position:static;display:block;margin-bottom:8px}
 h2{margin-top:48px}
-.pair{flex-direction:column}.pair .shot:first-child,.pair .shot:last-child{flex:none;width:100%}.pair .shot:last-child{max-width:320px}.cards,.pn{grid-template-columns:1fr}
+.pair{flex-direction:column}.pair .shot:first-child,.pair .shot:last-child{flex:none;width:100%}.pair .shot:last-child{max-width:320px}.cards,.pn{grid-template-columns:minmax(0,1fr)}
 .row{grid-template-columns:28px minmax(0,1fr)}
 .row p{order:1}.row .go{grid-column:2;margin-top:6px;order:2}
 }

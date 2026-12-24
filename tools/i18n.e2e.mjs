@@ -126,7 +126,8 @@ for (const [width, theme] of [[1440, 'light'], [1440, 'dark'], [390, 'light'], [
         await document.fonts.ready;
         await Promise.all([...document.images].filter((i) => i.offsetParent).map((i) => i.decode()));
       });
-      const facts = await page.evaluate(() => {
+      // The width we asked for, not innerWidth: on a phone the layout viewport grows with an overflowing page and hides it.
+      const facts = await page.evaluate((asked) => {
         const active = document.querySelector('header .lang a[aria-current]');
         const other = document.querySelector('header .lang a:not([aria-current])');
         const box = other?.getBoundingClientRect();
@@ -137,16 +138,16 @@ for (const [width, theme] of [[1440, 'light'], [1440, 'dark'], [390, 'light'], [
           otherHref: other?.getAttribute('href') ?? null,
           switchVisible: Boolean(box && box.width > 0 && box.height > 0 && box.left >= 0 && box.right <= window.innerWidth
             && box.top >= 0 && box.bottom <= window.innerHeight && style.visibility !== 'hidden' && style.display !== 'none'),
-          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          overflow: document.documentElement.scrollWidth - asked,
           cssLoaded: getComputedStyle(document.querySelector('header')).position,
           theme: document.documentElement.dataset.theme,
           dark: (() => { const [r] = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return r < 60; })(),
           h1: document.querySelectorAll('h1').length,
           // Text wider than its box, except where a frame scrolls on purpose (tables, wide captures).
-          cut: [...document.querySelectorAll('h1,h2,h3,p,a,b,span,td,button')].filter((e) => e.offsetParent && !e.closest('.sr,.hp,.table-wrap,.shot-frame') && e.getBoundingClientRect().right > innerWidth + 1).length,
+          cut: [...document.querySelectorAll('h1,h2,h3,p,a,b,span,td,button')].filter((e) => e.offsetParent && !e.closest('.sr,.hp,.table-wrap,.shot-frame') && e.getBoundingClientRect().right > asked + 1).length,
           path: location.pathname,
         };
-      });
+      }, width);
       const counterpart = lang === 'de' ? toEnglish(route) : toGerman(route);
       const fine = response.status() === 200 && problems.length === 0 && facts.path === route && facts.htmlLang === lang
         && facts.active === (lang === 'de' ? 'DE' : 'EN') && facts.switchVisible && facts.otherHref === counterpart

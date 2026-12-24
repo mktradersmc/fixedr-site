@@ -142,24 +142,24 @@ blockquote{margin:22px 0;padding:0 0 0 20px;border-left:3px solid var(--text);fo
 blockquote cite{display:block;font:500 11.5px/1.5 var(--fm);font-style:normal;color:var(--faint);margin-top:8px}
 @media (max-width:980px){
 .hero .wrap{padding-top:48px}
-.hero-grid{grid-template-columns:1fr;gap:36px;margin-top:28px}
+.hero-grid{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:28px}
 .hero-text{padding-bottom:0}
 .hero-grid .shot figcaption{position:static;margin:9px 0 22px}
 .hero-grid .shot-frame{border-radius:12px;border-bottom:1px solid var(--inkline2)}
-.charts-head{grid-template-columns:1fr;gap:18px}
+.charts-head{grid-template-columns:minmax(0,1fr);gap:18px}
 .charts-row{flex-direction:column}
 .charts-row .c1,.charts-row .c2{flex:none;width:100%}
 .charts-row .c2{max-width:340px}
-.moment{grid-template-columns:1fr;gap:12px;padding:28px 0}
-.core3{grid-template-columns:1fr}
+.moment{grid-template-columns:minmax(0,1fr);gap:12px;padding:28px 0}
+.core3{grid-template-columns:minmax(0,1fr)}
 .core3>div,.core3>div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
-.tile.charts{grid-template-columns:1fr}
+.tile.charts{grid-template-columns:minmax(0,1fr)}
 .tile.journal,.tile.phone{grid-column:span 12}
 .price{grid-template-columns:auto 1fr;gap:6px 16px}
 .price .who{grid-column:1/-1}
-.join{grid-template-columns:1fr;padding:30px 24px}
+.join{grid-template-columns:minmax(0,1fr);padding:30px 24px}
 .sec{padding:68px 0}
-.sec-head{grid-template-columns:1fr;margin-bottom:36px}
+.sec-head{grid-template-columns:minmax(0,1fr);margin-bottom:36px}
 .sec-no{border-top:0;padding:0 0 12px}
 .sec-lead{grid-column:1}
 }
@@ -252,17 +252,17 @@ body{font-size:16px}
 .text-head .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .text-head.only{min-height:56vh}
 @media (max-width:980px){
-.text-body{grid-template-columns:1fr;gap:28px;padding-top:36px;padding-bottom:72px}
+.text-body{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:72px}
 .text-body aside{position:static}
 .posts{margin:36px 0 72px}
-.posts a{grid-template-columns:1fr}
+.posts a{grid-template-columns:minmax(0,1fr)}
 .posts p{grid-column:1}
-.join-page .text-head .wrap{grid-template-columns:1fr;gap:36px;padding-top:52px;padding-bottom:64px}
-.two{grid-template-columns:1fr}
+.join-page .text-head .wrap{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:52px;padding-bottom:64px}
+.two{grid-template-columns:minmax(0,1fr)}
 .two>div,.two>div+div{padding:20px 0 4px;border-left:0}
 .two>div+div{border-top:1px solid var(--line)}
 }
-@media (max-width:560px){.r-kacheln{grid-template-columns:1fr}.r-kacheln>*,.r-kacheln>*+*{padding:14px 0;border-left:0}.r-kacheln>*+*{border-top:1px solid var(--line)}
+@media (max-width:560px){.r-kacheln{grid-template-columns:minmax(0,1fr)}.r-kacheln>*,.r-kacheln>*+*{padding:14px 0;border-left:0}.r-kacheln>*+*{border-top:1px solid var(--line)}
 .waitlist .btn{width:100%}.waitlist input[type=email]{flex-basis:100%}}
 .tile p.gap{margin-top:14px}
 .tile.phone a{color:var(--bri)}
