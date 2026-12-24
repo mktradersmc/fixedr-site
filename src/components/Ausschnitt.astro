@@ -14,6 +14,7 @@
 //
 // Screenshots ersetzen das später, ohne das Layout anzufassen — der Rahmen passt.
 import { SEITEN } from '../content/produktseiten';
+import { langOf } from '../i18n';
 
 interface Props {
   slug: string;
@@ -24,6 +25,61 @@ const { slug, tabs, chrom } = Astro.props;
 if (!Object.hasOwn(SEITEN, slug)) {
   throw new Error(`Ausschnitt: "${slug}" ist keine bekannte Seite.`);
 }
+
+// FXR-3379 — labels of the mock follow the page language. Trading terms (Stop, Target,
+// Entry, Setup, Pullback, Session) stay English in German as well, as agreed for the site.
+const LABELS = {
+  en: {
+    ruleProfile: 'Rule profile', contracts: 'contracts', notConfigured: 'not configured', halted: 'halted · no size guessed',
+    closed: 'Closed', result: 'Result', stopMoved: 'Stop moved', no: 'no', ruleCheck: 'Rule check', held: 'held',
+    kpiWinrate: 'WINRATE', kpiAvg: 'AVG R', kpiExpectancy: 'EXPECTANCY', kpiNet: 'NET',
+    todos: ['Connect a demo account', 'Size a first trade in R', 'Read the limit display', 'Attach a firm rule profile', 'Pair your phone', 'Save a workspace'],
+    orderTicket: 'ORDER TICKET', target: 'Target', sendTo: 'Send to 2 accounts', accountsSized: 'ACCOUNTS · SIZED PER ACCOUNT',
+    chartNote: 'Note · sweep of Asia high, wait for close below', futureHidden: 'FUTURE HIDDEN', replayClock: '14 Jan · 09:32 · NQ, ES',
+    trades: 'trades', planAtEntry: 'PLAN · AT ENTRY', outcomeAtClose: 'OUTCOME · AT CLOSE', journalNote: 'Note: took it a candle early. Plan held.',
+    chartAtDecision: 'CHART · AT DECISION', monthAll: 'MAY · ALL ACCOUNTS', alertOnTouch: 'ALERT · on touch', high: 'HIGH',
+    newsWindow: 'news window · 12 min', now: 'now', pushText: 'NQ touched your trendline', paired: 'paired by QR · no account',
+    orderTicketDemo: 'ORDER TICKET · DEMO', risk: 'Risk', guideTitle: 'Guide 2 of 6 · Size a trade',
+    guideText: 'Pick the risk, not the contracts. The size follows from your stop.', size: 'Size', distance: 'Distance to daily limit',
+    todoHead: 'TODO · 2 OF 6 DONE', ctrlK: 'Ctrl K', search: 'Search everything…',
+    // FXR-1765 mocks (protection, indicators, planning)
+    guards: [
+      ['Drawdown floor', 'trailing · equity', '3.4 R left'],
+      ['Daily loss', 'resets at flatten time', '1.1 of 2.0 R'],
+      ['News window', 'CPI · USD · buffer 5 min', 'NQ locked'],
+      ['Target close', 'at the profit target', '1.8 % to go'],
+    ],
+    programmeRules: 'APEX 150K · RULES OF THE PROGRAMME', guardState: 'GUARD STATE · REPORTED BACK', active: 'ACTIVE', notActive: 'NOT ACTIVE',
+    guardNote: 'A guard that is off says so on the screen.', institutional: 'Institutional level', liquidity: 'Liquidity level',
+    week: 'WEEK', days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], calendar: 'ECONOMIC CALENDAR · BACKTEST', actual: 'Actual',
+    hiddenUntil: 'hidden until 14:30', replayNote: 'Replay clock 14:12. The result is not known yet.',
+  },
+  de: {
+    ruleProfile: 'Regelprofil', contracts: 'Kontrakte', notConfigured: 'nicht konfiguriert', halted: 'gestoppt · keine Größe geraten',
+    closed: 'Geschlossen', result: 'Ergebnis', stopMoved: 'Stop verschoben', no: 'nein', ruleCheck: 'Regelprüfung', held: 'eingehalten',
+    kpiWinrate: 'TREFFERQUOTE', kpiAvg: 'Ø R', kpiExpectancy: 'ERWARTUNGSWERT', kpiNet: 'NETTO',
+    todos: ['Demokonto verbinden', 'Ersten Trade in R bemessen', 'Limit-Anzeige lesen', 'Regelprofil der Firma zuweisen', 'Handy koppeln', 'Arbeitsbereich speichern'],
+    orderTicket: 'ORDERTICKET', target: 'Target', sendTo: 'An 2 Konten senden', accountsSized: 'KONTEN · GRÖSSE JE KONTO',
+    chartNote: 'Notiz · Sweep des Asia-Hochs, Schlusskurs darunter abwarten', futureHidden: 'ZUKUNFT VERDECKT', replayClock: '14. Jan. · 09:32 · NQ, ES',
+    trades: 'Trades', planAtEntry: 'PLAN · BEIM EINSTIEG', outcomeAtClose: 'ERGEBNIS · BEIM SCHLIESSEN', journalNote: 'Notiz: eine Kerze zu früh eingestiegen. Plan gehalten.',
+    chartAtDecision: 'CHART · BEI DER ENTSCHEIDUNG', monthAll: 'MAI · ALLE KONTEN', alertOnTouch: 'ALARM · bei Berührung', high: 'HOCH',
+    newsWindow: 'News-Fenster · 12 Min.', now: 'jetzt', pushText: 'NQ hat deine Trendlinie berührt', paired: 'per QR gekoppelt · kein Konto',
+    orderTicketDemo: 'ORDERTICKET · DEMO', risk: 'Risiko', guideTitle: 'Anleitung 2 von 6 · Trade-Größe bestimmen',
+    guideText: 'Wähle das Risiko, nicht die Kontrakte. Die Größe ergibt sich aus deinem Stop.', size: 'Größe', distance: 'Abstand zum Tageslimit',
+    todoHead: 'AUFGABEN · 2 VON 6 ERLEDIGT', ctrlK: 'Strg K', search: 'Alles durchsuchen …',
+    guards: [
+      ['Drawdown-Grenze', 'trailing · Equity', 'noch 3,4 R'],
+      ['Tagesverlust', 'Neustart zur Flatten-Zeit', '1,1 von 2,0 R'],
+      ['News-Fenster', 'CPI · USD · Puffer 5 Min.', 'NQ gesperrt'],
+      ['Schließen am Ziel', 'am Profit Target', 'noch 1,8 %'],
+    ],
+    programmeRules: 'APEX 150K · REGELN DES PROGRAMMS', guardState: 'ZUSTAND DER WÄCHTER · ZURÜCKGEMELDET', active: 'AKTIV', notActive: 'NICHT AKTIV',
+    guardNote: 'Ist ein Wächter aus, steht das auf dem Bildschirm.', institutional: 'Institutionelles Level', liquidity: 'Liquiditäts-Level',
+    week: 'WOCHE', days: ['Mo', 'Di', 'Mi', 'Do', 'Fr'], calendar: 'WIRTSCHAFTSKALENDER · BACKTEST', actual: 'Ist-Wert',
+    hiddenUntil: 'verdeckt bis 14:30', replayNote: 'Replay-Uhr 14:12. Das Ergebnis ist noch nicht bekannt.',
+  },
+};
+const L = LABELS[langOf(Astro.currentLocale)];
 
 /* ── Bilddaten, Formeln wortgleich aus der Kanvas-Quelle ────────────────────────
    Die Kerzen sind bewusst DETERMINISTISCH aus dem Index gerechnet (Sinus + Modulo)
@@ -49,9 +105,9 @@ const werkzeuge = [0, 1, 2, 3, 4, 5].map(
 );
 
 const konten = [
-  ['FTMO 100k', 'Rule profile · FTMO Swing', '3 contracts', true],
-  ['Apex 150k', 'Rule profile · Apex PA', '4 contracts', true],
-  ['Lucid 50k', 'not configured', 'halted · no size guessed', false],
+  ['FTMO 100k', `${L.ruleProfile} · FTMO Swing`, `3 ${L.contracts}`, true],
+  ['Apex 150k', `${L.ruleProfile} · Apex PA`, `4 ${L.contracts}`, true],
+  ['Lucid 50k', L.notConfigured, L.halted, false],
 ].map(([name, regel, wert, ok]) => ({
   name, regel, wert,
   stil: `display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid ${ok ? 'var(--ink-line-2)' : 'var(--warn)'}`,
@@ -76,15 +132,15 @@ const replayKnoepfe = [['⏮', false], ['▶', true], ['⏸', false], ['⏭', fa
   }),
 );
 
-const plan = [['Setup', 'Pullback'], ['Entry', '17,830'], ['Stop', '17,812 · 1.0 R'], ['Target', '17,866 · 2.0 R']].map(([k, v]) => ({ k, v }));
+const plan = [['Setup', 'Pullback'], ['Entry', '17,830'], ['Stop', '17,812 · 1.0 R'], [L.target, '17,866 · 2.0 R']].map(([k, v]) => ({ k, v }));
 const ergebnis = [
-  ['Closed', '17,861', 'color:var(--on-ink)'],
-  ['Result', '+1.7 R', 'color:var(--brand-on-ink);font-weight:600'],
-  ['Stop moved', 'no', 'color:var(--on-ink)'],
-  ['Rule check', 'held', 'color:var(--on-ink)'],
+  [L.closed, '17,861', 'color:var(--on-ink)'],
+  [L.result, '+1.7 R', 'color:var(--brand-on-ink);font-weight:600'],
+  [L.stopMoved, L.no, 'color:var(--on-ink)'],
+  [L.ruleCheck, L.held, 'color:var(--on-ink)'],
 ].map(([k, v, stil]) => ({ k, v, stil }));
 
-const kpis = [['WINRATE', '54%'], ['AVG R', '+0.62'], ['EXPECTANCY', '+0.34 R'], ['NET', '+6.8%']].map(
+const kpis = [[L.kpiWinrate, '54%'], [L.kpiAvg, '+0.62'], [L.kpiExpectancy, '+0.34 R'], [L.kpiNet, '+6.8%']].map(
   ([name, wert], i) => ({ name, wert, stil: `display:flex;flex-direction:column;gap:4px;padding:14px 16px;${i ? 'border-left:1px solid var(--ink-line)' : ''}` }),
 );
 
@@ -98,14 +154,7 @@ const monat = werte.map((w) => {
   };
 });
 
-const todos = [
-  ['Connect a demo account', true],
-  ['Size a first trade in R', true],
-  ['Read the limit display', false],
-  ['Attach a firm rule profile', false],
-  ['Pair your phone', false],
-  ['Save a workspace', false],
-].map(([name, ok]) => ({
+const todos = L.todos.map((name, i) => [name, i < 2] as const).map(([name, ok]) => ({
   name,
   hak: ok ? '✓' : '',
   stil: `display:flex;align-items:center;gap:9px;color:${ok ? 'var(--on-ink-faint)' : 'var(--on-ink)'};${ok ? 'text-decoration:line-through' : ''}`,
@@ -113,12 +162,7 @@ const todos = [
 }));
 
 // FXR-1765: Attrappen der drei neuen Seiten — gleiche Bausteine, keine Zahlen in Geld.
-const schutz = [
-  ['Drawdown floor', 'trailing · equity', '3.4 R left', false],
-  ['Daily loss', 'resets at flatten time', '1.1 of 2.0 R', false],
-  ['News window', 'CPI · USD · buffer 5 min', 'NQ locked', true],
-  ['Target close', 'at the profit target', '1.8 % to go', false],
-].map(([name, regel, wert, warn]) => ({
+const schutz = L.guards.map(([name, regel, wert], i) => [name, regel, wert, i === 2] as const).map(([name, regel, wert, warn]) => ({
   name, regel, wert,
   stil: `display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid ${warn ? 'var(--warn)' : 'var(--ink-line-2)'}`,
   wertStil: warn ? 'color:var(--warn);font-weight:600' : 'color:var(--brand-on-ink);font-weight:600',
@@ -130,11 +174,11 @@ const cvd = Array.from({ length: 28 }, (_, i) => {
 });
 
 const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
-  { tag: 'Mon', ev: [{ zeit: '09:30 · EUR', stufe: 'HIGH' }] },
-  { tag: 'Tue', ev: [] },
-  { tag: 'Wed', ev: [{ zeit: '14:30 · USD', stufe: 'HIGH' }, { zeit: '20:00 · USD', stufe: 'HIGH' }] },
-  { tag: 'Thu', ev: [{ zeit: '14:30 · USD', stufe: 'MED' }] },
-  { tag: 'Fri', ev: [] },
+  { tag: L.days[0], ev: [{ zeit: '09:30 · EUR', stufe: 'HIGH' }] },
+  { tag: L.days[1], ev: [] },
+  { tag: L.days[2], ev: [{ zeit: '14:30 · USD', stufe: 'HIGH' }, { zeit: '20:00 · USD', stufe: 'HIGH' }] },
+  { tag: L.days[3], ev: [{ zeit: '14:30 · USD', stufe: 'MED' }] },
+  { tag: L.days[4], ev: [] },
 ];
 ---
 <div class="ausschnitt">
@@ -146,14 +190,14 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
   {slug === 'accounts' && (
     <div style="display:grid;grid-template-columns:1fr 1.3fr;min-height:300px">
       <div style="padding:16px;border-right:1px solid var(--ink-line);display:flex;flex-direction:column;gap:10px">
-        <span class="lbl">ORDER TICKET</span>
+        <span class="lbl">{L.orderTicket}</span>
         <span style="display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid var(--ink-line-2)"><span>MES · SHORT</span><span class="r">1.0 R</span></span>
         <span class="zeile"><span>Stop</span><span>5,212.50</span></span>
-        <span class="zeile"><span>Target</span><span>5,188.00 · 2.4 R</span></span>
-        <span style="margin-top:auto;padding:10px;text-align:center;border-radius:8px;background:var(--brand-on-ink);color:#fff;font-weight:600;font-family:var(--font-text);font-size:13px">Send to 2 accounts</span>
+        <span class="zeile"><span>{L.target}</span><span>5,188.00 · 2.4 R</span></span>
+        <span style="margin-top:auto;padding:10px;text-align:center;border-radius:8px;background:var(--brand-on-ink);color:#fff;font-weight:600;font-family:var(--font-text);font-size:13px">{L.sendTo}</span>
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
-        <span class="lbl">ACCOUNTS · SIZED PER ACCOUNT</span>
+        <span class="lbl">{L.accountsSized}</span>
         {konten.map((k) => (
           <span style={k.stil}>
             <span style="display:flex;flex-direction:column;gap:2px">
@@ -175,10 +219,10 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
       {fib.map((f) => (
         <span style={f.stil}><span style="padding:1px 6px;background:var(--ink-2);border:1px solid var(--ink-line-2);border-radius:3px;font-size:10px;color:var(--on-ink-muted)">{f.name}</span></span>
       ))}
-      <span style="position:absolute;left:36%;top:18%;padding:6px 9px;border-radius:6px;background:var(--ink-2);border:1px solid var(--brand-on-ink);font-family:var(--font-text);font-size:11px;color:var(--on-ink);max-width:150px;line-height:1.4;white-space:normal">Note · sweep of Asia high, wait for close below</span>
+      <span style="position:absolute;left:36%;top:18%;padding:6px 9px;border-radius:6px;background:var(--ink-2);border:1px solid var(--brand-on-ink);font-family:var(--font-text);font-size:11px;color:var(--on-ink);max-width:150px;line-height:1.4;white-space:normal">{L.chartNote}</span>
       <span style="position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:8px;background:var(--ink-2);border:1px solid var(--ink-line-2)">
         <span class="lbl">POSITION</span>
-        <span style="display:flex;gap:10px;align-items:baseline"><span class="r">1.0 R</span><span style="color:var(--on-ink-faint)">→</span><span style="color:var(--on-ink)">4 contracts</span></span>
+        <span style="display:flex;gap:10px;align-items:baseline"><span class="r">1.0 R</span><span style="color:var(--on-ink-faint)">→</span><span style="color:var(--on-ink)">4 {L.contracts}</span></span>
       </span>
       <span style="position:absolute;left:12px;bottom:12px;display:flex;gap:4px">{werkzeuge.map((w) => <span style={w}></span>)}</span>
     </div>
@@ -206,16 +250,16 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
         {kerzen.map((c) => <span style={c}></span>)}
         <span style="position:absolute;left:62%;top:0;bottom:0;width:1px;background:var(--brand-on-ink);opacity:.7"></span>
         <span style="position:absolute;left:62%;right:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(46,134,246,.06) 6px 7px)"></span>
-        <span style="position:absolute;left:calc(62% + 8px);top:12px;padding:2px 7px;border-radius:3px;background:var(--brand-on-ink);color:#fff;font-size:10px;font-weight:600">FUTURE HIDDEN</span>
+        <span style="position:absolute;left:calc(62% + 8px);top:12px;padding:2px 7px;border-radius:3px;background:var(--brand-on-ink);color:#fff;font-size:10px;font-weight:600">{L.futureHidden}</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--ink-line);background:var(--ink-2)">
         {replayKnoepfe.map((k) => <span style={k.stil}>{k.icon}</span>)}
         <span style="padding:5px 9px;border-radius:5px;border:1px solid var(--ink-line-2);color:var(--on-ink-muted)">×4</span>
-        <span style="color:var(--on-ink-faint);overflow:hidden;text-overflow:ellipsis;min-width:0">14 Jan · 09:32 · NQ, ES</span>
+        <span style="color:var(--on-ink-faint);overflow:hidden;text-overflow:ellipsis;min-width:0">{L.replayClock}</span>
         <span style="margin-left:auto;display:flex;align-items:center;gap:8px">
           <span class="lbl">SESSION</span>
           <span style="padding:4px 9px;border-radius:5px;background:var(--ink-3);border:1px solid var(--ink-line-2);color:var(--brand-on-ink);font-weight:600">+3.1 R</span>
-          <span style="color:var(--on-ink-faint)">· 7 trades</span>
+          <span style="color:var(--on-ink-faint)">· 7 {L.trades}</span>
         </span>
       </div>
     </>
@@ -224,19 +268,19 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
   {slug === 'journal' && (
     <div style="display:grid;grid-template-columns:1fr 1fr 1.1fr;min-height:300px">
       <div style="padding:16px;border-right:1px solid var(--ink-line);display:flex;flex-direction:column;gap:10px">
-        <span class="lbl">PLAN · AT ENTRY</span>
+        <span class="lbl">{L.planAtEntry}</span>
         {plan.map((z) => <span class="zeile"><span>{z.k}</span><span>{z.v}</span></span>)}
         <span style="margin-top:auto;padding:5px 8px;border-radius:4px;background:var(--brand-soft);color:var(--brand);font-size:10px;font-weight:600;letter-spacing:.06em;align-self:flex-start">PULLBACK · TAG: LONDON</span>
       </div>
       <div style="padding:16px;border-right:1px solid var(--ink-line);display:flex;flex-direction:column;gap:10px">
-        <span class="lbl">OUTCOME · AT CLOSE</span>
+        <span class="lbl">{L.outcomeAtClose}</span>
         {ergebnis.map((z) => (
           <span style="display:flex;justify-content:space-between;gap:8px;color:var(--on-ink-muted)"><span>{z.k}</span><span style={z.stil}>{z.v}</span></span>
         ))}
-        <span style="margin-top:auto;font-family:var(--font-text);font-size:11px;line-height:1.45;color:var(--on-ink-muted);border-left:2px solid var(--ink-line-2);padding-left:8px;white-space:normal">Note: took it a candle early. Plan held.</span>
+        <span style="margin-top:auto;font-family:var(--font-text);font-size:11px;line-height:1.45;color:var(--on-ink-muted);border-left:2px solid var(--ink-line-2);padding-left:8px;white-space:normal">{L.journalNote}</span>
       </div>
       <div style="position:relative;background:var(--ink)">
-        <span style="position:absolute;top:10px;left:10px;font-size:10px;letter-spacing:.1em;color:var(--on-ink-faint)">CHART · AT DECISION</span>
+        <span style="position:absolute;top:10px;left:10px;font-size:10px;letter-spacing:.1em;color:var(--on-ink-faint)">{L.chartAtDecision}</span>
         {kerzenKlein.map((c) => <span style={c}></span>)}
         <span style="position:absolute;left:10px;right:10px;top:38%;height:1px;background:var(--on-ink-faint)"></span>
         <span style="position:absolute;left:10px;top:calc(38% - 14px);font-size:9px;color:var(--on-ink-faint)">stop</span>
@@ -258,7 +302,7 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
       </div>
       <div style="padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px">
         <span style="display:flex;justify-content:space-between;align-items:baseline">
-          <span class="lbl">MAY · ALL ACCOUNTS</span>
+          <span class="lbl">{L.monthAll}</span>
           <span class="r">+11.4 R</span>
         </span>
         <span style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
@@ -273,22 +317,22 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
       <div style="position:relative;background:var(--ink);border-right:1px solid var(--ink-line)">
         {kerzen.map((c) => <span style={c}></span>)}
         <span style="position:absolute;left:6%;right:10%;top:62%;height:1px;background:var(--brand-on-ink);transform:rotate(-11deg);transform-origin:left center"></span>
-        <span style="position:absolute;left:58%;top:38%;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:var(--ink-2);border:1px solid var(--brand-on-ink);font-size:10px"><span style="width:6px;height:6px;border-radius:50%;background:var(--brand-on-ink)"></span>ALERT · on touch</span>
+        <span style="position:absolute;left:58%;top:38%;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:var(--ink-2);border:1px solid var(--brand-on-ink);font-size:10px"><span style="width:6px;height:6px;border-radius:50%;background:var(--brand-on-ink)"></span>{L.alertOnTouch}</span>
         <span style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:14px;padding:8px 12px;border-top:1px solid var(--ink-line);background:var(--ink-2);font-size:10px;color:var(--on-ink-muted)">
           <span style="color:var(--on-ink-faint)">14:30</span>
           <span style="color:var(--on-ink)">CPI · USD</span>
-          <span style="padding:0 6px;border-radius:3px;background:var(--ink-3);border:1px solid var(--ink-line-2);color:var(--warn)">HIGH</span>
-          <span style="margin-left:auto;color:var(--on-ink-faint)">news window · 12 min</span>
+          <span style="padding:0 6px;border-radius:3px;background:var(--ink-3);border:1px solid var(--ink-line-2);color:var(--warn)">{L.high}</span>
+          <span style="margin-left:auto;color:var(--on-ink-faint)">{L.newsWindow}</span>
         </span>
       </div>
       <div style="display:grid;place-items:center;padding:16px;background:var(--ink-2)">
         <span style="width:150px;height:250px;border-radius:22px;background:var(--ink);border:2px solid var(--ink-line-2);position:relative;overflow:hidden">
           <span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:3px;background:var(--ink-line-2)"></span>
           <span style="position:absolute;top:30px;left:10px;right:10px;padding:9px 10px;border-radius:10px;background:var(--ink-3);border:1px solid var(--ink-line-2);display:flex;flex-direction:column;gap:3px;font-family:var(--font-text)">
-            <span style="display:flex;justify-content:space-between;font-size:9px;color:var(--on-ink-faint)"><span style="color:var(--brand-on-ink);font-weight:600">FixedR</span><span>now</span></span>
-            <span style="font-size:11px;font-weight:600;color:var(--on-ink);white-space:normal;line-height:1.35">NQ touched your trendline</span>
+            <span style="display:flex;justify-content:space-between;font-size:9px;color:var(--on-ink-faint)"><span style="color:var(--brand-on-ink);font-weight:600">FixedR</span><span>{L.now}</span></span>
+            <span style="font-size:11px;font-weight:600;color:var(--on-ink);white-space:normal;line-height:1.35">{L.pushText}</span>
           </span>
-          <span style="position:absolute;bottom:12px;left:10px;right:10px;text-align:center;font-size:9px;color:var(--on-ink-faint)">paired by QR · no account</span>
+          <span style="position:absolute;bottom:12px;left:10px;right:10px;text-align:center;font-size:9px;color:var(--on-ink-faint)">{L.paired}</span>
         </span>
       </div>
     </div>
@@ -297,7 +341,7 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
   {slug === 'protection' && (
     <div style="display:grid;grid-template-columns:1.2fr 1fr;min-height:300px">
       <div style="padding:16px;border-right:1px solid var(--ink-line);display:flex;flex-direction:column;gap:8px">
-        <span class="lbl">APEX 150K · RULES OF THE PROGRAMME</span>
+        <span class="lbl">{L.programmeRules}</span>
         {schutz.map((k) => (
           <span style={k.stil}>
             <span style="display:flex;flex-direction:column;gap:2px">
@@ -309,11 +353,11 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
         ))}
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--ink-2)">
-        <span class="lbl">GUARD STATE · REPORTED BACK</span>
-        <span style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid var(--ink-line-2)"><span>Apex 150k</span><span style="color:var(--brand-on-ink);font-weight:600">ACTIVE</span></span>
-        <span style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid var(--ink-line-2)"><span>FTMO 100k</span><span style="color:var(--brand-on-ink);font-weight:600">ACTIVE</span></span>
-        <span style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid var(--warn)"><span>Lucid 50k</span><span style="color:var(--warn);font-weight:600">NOT ACTIVE</span></span>
-        <span style="margin-top:auto;font-family:var(--font-text);font-size:11px;line-height:1.45;color:var(--on-ink-muted);border-left:2px solid var(--ink-line-2);padding-left:8px;white-space:normal">A guard that is off says so on the screen.</span>
+        <span class="lbl">{L.guardState}</span>
+        <span style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid var(--ink-line-2)"><span>Apex 150k</span><span style="color:var(--brand-on-ink);font-weight:600">{L.active}</span></span>
+        <span style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid var(--ink-line-2)"><span>FTMO 100k</span><span style="color:var(--brand-on-ink);font-weight:600">{L.active}</span></span>
+        <span style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid var(--warn)"><span>Lucid 50k</span><span style="color:var(--warn);font-weight:600">{L.notActive}</span></span>
+        <span style="margin-top:auto;font-family:var(--font-text);font-size:11px;line-height:1.45;color:var(--on-ink-muted);border-left:2px solid var(--ink-line-2);padding-left:8px;white-space:normal">{L.guardNote}</span>
       </div>
     </div>
   )}
@@ -326,9 +370,9 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
         <span style="position:absolute;left:calc(30% + 8px);top:10px;font-size:10px;letter-spacing:.1em;color:var(--on-ink-faint)">SESSION</span>
         {kerzen.map((c) => <span style={c}></span>)}
         <span style="position:absolute;left:0;right:0;top:34%;border-top:1px dashed var(--ink-line-2)"></span>
-        <span style="position:absolute;right:10px;top:calc(34% - 18px);padding:1px 6px;background:var(--ink-2);border:1px solid var(--ink-line-2);border-radius:3px;font-size:10px;color:var(--on-ink-muted)">Institutional level</span>
+        <span style="position:absolute;right:10px;top:calc(34% - 18px);padding:1px 6px;background:var(--ink-2);border:1px solid var(--ink-line-2);border-radius:3px;font-size:10px;color:var(--on-ink-muted)">{L.institutional}</span>
         <span style="position:absolute;left:0;right:0;top:62%;border-top:1px dashed var(--brand-on-ink);opacity:.7"></span>
-        <span style="position:absolute;right:10px;top:calc(62% + 4px);padding:1px 6px;background:var(--ink-2);border:1px solid var(--brand-on-ink);border-radius:3px;font-size:10px;color:var(--brand-on-ink)">Liquidity level</span>
+        <span style="position:absolute;right:10px;top:calc(62% + 4px);padding:1px 6px;background:var(--ink-2);border:1px solid var(--brand-on-ink);border-radius:3px;font-size:10px;color:var(--brand-on-ink)">{L.liquidity}</span>
         <span style="position:absolute;left:12px;top:10px;display:flex;gap:6px">
           <span style="padding:2px 7px;border-radius:3px;background:var(--ink-2);border:1px solid var(--ink-line-2);font-size:10px;color:var(--on-ink-muted)">NWOG</span>
           <span style="padding:2px 7px;border-radius:3px;background:var(--ink-2);border:1px solid var(--ink-line-2);font-size:10px;color:var(--on-ink-muted)">NDOG</span>
@@ -344,7 +388,7 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
   {slug === 'planning' && (
     <div style="display:grid;grid-template-columns:1.5fr 1fr;min-height:300px">
       <div style="padding:16px;border-right:1px solid var(--ink-line);display:flex;flex-direction:column;gap:8px">
-        <span class="lbl">WEEK</span>
+        <span class="lbl">{L.week}</span>
         <span style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1">
           {woche.map((d) => (
             <span style="display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:8px;background:var(--ink-3);border:1px solid var(--ink-line-2);min-width:0">
@@ -357,10 +401,10 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
         </span>
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--ink-2)">
-        <span class="lbl">ECONOMIC CALENDAR · BACKTEST</span>
-        <span class="zeile"><span>14:30 · CPI · USD</span><span style="color:var(--warn)">HIGH</span></span>
-        <span class="zeile"><span>Actual</span><span style="color:var(--on-ink-faint)">hidden until 14:30</span></span>
-        <span style="margin-top:auto;font-family:var(--font-text);font-size:11px;line-height:1.45;color:var(--on-ink-muted);border-left:2px solid var(--ink-line-2);padding-left:8px;white-space:normal">Replay clock 14:12. The result is not known yet.</span>
+        <span class="lbl">{L.calendar}</span>
+        <span class="zeile"><span>14:30 · CPI · USD</span><span style="color:var(--warn)">{L.high}</span></span>
+        <span class="zeile"><span>{L.actual}</span><span style="color:var(--on-ink-faint)">{L.hiddenUntil}</span></span>
+        <span style="margin-top:auto;font-family:var(--font-text);font-size:11px;line-height:1.45;color:var(--on-ink-muted);border-left:2px solid var(--ink-line-2);padding-left:8px;white-space:normal">{L.replayNote}</span>
       </div>
     </div>
   )}
@@ -368,13 +412,13 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
   {slug === 'start' && (
     <div style="display:grid;grid-template-columns:1.4fr 1fr;min-height:300px">
       <div style="position:relative;padding:16px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--ink-line)">
-        <span class="lbl">ORDER TICKET · DEMO</span>
+        <span class="lbl">{L.orderTicketDemo}</span>
         <span style="display:flex;gap:8px">
           <span style="flex:1;padding:8px 10px;border-radius:6px;background:var(--ink-3);border:1px solid var(--ink-line-2);color:var(--on-ink-muted)">Entry <span style="color:var(--on-ink);float:right">17,830</span></span>
           <span style="flex:1;padding:8px 10px;border-radius:6px;background:var(--ink-3);border:1px solid var(--ink-line-2);color:var(--on-ink-muted)">Stop <span style="color:var(--on-ink);float:right">17,812</span></span>
         </span>
         <span style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:var(--ink-3);border:1px solid var(--brand-on-ink);box-shadow:0 0 0 4px rgba(46,134,246,.18);margin-bottom:96px">
-          <span style="color:var(--on-ink-muted)">Risk</span>
+          <span style="color:var(--on-ink-muted)">{L.risk}</span>
           <span style="display:flex;gap:4px">
             <span style="padding:2px 8px;border-radius:4px;color:var(--on-ink-faint)">0.25</span>
             <span style="padding:2px 8px;border-radius:4px;background:var(--brand-on-ink);color:#fff;font-weight:600">0.5 R</span>
@@ -383,19 +427,19 @@ const woche: { tag: string; ev: { zeit: string; stufe: string }[] }[] = [
         </span>
         <span style="position:absolute;left:16px;right:16px;top:150px;padding:10px 12px;border-radius:10px;background:var(--on-ink);color:var(--ink);font-family:var(--font-text);font-size:12px;line-height:1.4;white-space:normal;box-shadow:0 20px 40px -16px rgba(0,0,0,.8)">
           <span style="position:absolute;right:40px;top:-6px;width:12px;height:12px;background:var(--on-ink);transform:rotate(45deg)"></span>
-          <b style="display:block;margin-bottom:2px">Guide 2 of 6 · Size a trade</b>
-          Pick the risk, not the contracts. The size follows from your stop.
+          <b style="display:block;margin-bottom:2px">{L.guideTitle}</b>
+          {L.guideText}
         </span>
-        <span style="margin-top:auto;display:flex;justify-content:space-between;color:var(--on-ink-muted)"><span>Size</span><span style="color:var(--on-ink);font-weight:600">2 contracts</span></span>
-        <span style="display:flex;justify-content:space-between;color:var(--on-ink-muted)"><span>Distance to daily limit</span><span style="color:var(--on-ink)">4.2 R</span></span>
+        <span style="margin-top:auto;display:flex;justify-content:space-between;color:var(--on-ink-muted)"><span>{L.size}</span><span style="color:var(--on-ink);font-weight:600">2 {L.contracts}</span></span>
+        <span style="display:flex;justify-content:space-between;color:var(--on-ink-muted)"><span>{L.distance}</span><span style="color:var(--on-ink)">4.2 R</span></span>
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--ink-2)">
-        <span class="lbl">TODO · 2 OF 6 DONE</span>
+        <span class="lbl">{L.todoHead}</span>
         {todos.map((t) => (
           <span style={t.stil}><span style={t.box}>{t.hak}</span><span style="font-family:var(--font-text);font-size:12px">{t.name}</span></span>
         ))}
         <span style="margin-top:auto;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;background:var(--ink);border:1px solid var(--ink-line-2);color:var(--on-ink-faint)">
-          <span style="padding:1px 5px;border-radius:3px;border:1px solid var(--ink-line-2);font-size:10px">Ctrl K</span>Search everything…
+          <span style="padding:1px 5px;border-radius:3px;border:1px solid var(--ink-line-2);font-size:10px">{L.ctrlK}</span>{L.search}
         </span>
       </div>
     </div>

@@ -10,11 +10,15 @@ const kacheln = [
   { rolle: 'MTF · M15', gross: false },
   { rolle: 'LTF · M1', gross: false },
 ];
+// FXR-3379: wording follows the page language.
+const label = Astro.currentLocale === 'de'
+  ? 'Ein Symbol in mehreren Timeframes; jeder Chart trägt eine Rolle – HTF, MTF, LTF – und die Synchronisierung folgt der Rolle'
+  : 'One symbol across several timeframes; each chart carries a role — HTF, MTF, LTF — and the synchronisation follows the role';
 ---
 <div
   class="mosaic-v2"
   role="img"
-  aria-label="One symbol across several timeframes; each chart carries a role — HTF, MTF, LTF — and the synchronisation follows the role"
+  aria-label={label}
 >
   {kacheln.map((k) => (
     <span class={k.gross ? 'big' : ''}>{k.rolle}</span>

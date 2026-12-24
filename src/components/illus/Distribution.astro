@@ -6,10 +6,12 @@
 //
 // Die Firmennamen sind echt (Michael-Entscheid 2026-08-27). Sie sind eine Aussage
 // über Anbindbarkeit, keine Partnerschaft.
+// FXR-3379: wording follows the page language.
+const de = Astro.currentLocale === 'de';
 const konten = [
   { name: 'FTMO 100k', wert: '4.2', aktiv: true },
   { name: 'Apex 150k', wert: '6.1', aktiv: true },
-  { name: 'Lucid 50k', wert: 'not configured', aktiv: false },
+  { name: 'Lucid 50k', wert: de ? 'nicht konfiguriert' : 'not configured', aktiv: false },
 ];
 ---
 <div class="rows">

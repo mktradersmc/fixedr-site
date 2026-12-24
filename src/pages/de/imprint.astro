@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { PROVIDER, CONTACT_EMAIL } from '../../provider';
+// German counterpart of /imprint (FXR-3379): faithful translation of src/pages/imprint.astro
+// (state of commit 1c15de2). Provider details: src/provider.ts. No phone number and no VAT ID
+// are held for this provider, so neither is shown.
+// provider.ts holds the country in English; the German page names it in German.
+const COUNTRY_DE: Record<string, string> = { Germany: 'Deutschland' };
+const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
+---
+<Base title="Impressum" description="Impressum (Anbieterkennzeichnung) von fixedr.com." bare>
+  <PageHead eyebrow="Rechtliches">Impressum</PageHead>
+  <article class="post">
+    <h2>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</h2>
+    <address>
+      {PROVIDER.name}<br />
+      {PROVIDER.street}<br />
+      {PROVIDER.postcodeCity}<br />
+      {country}
+    </address>
+
+    <h2>Kontakt</h2>
+    <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>{PROVIDER.responsible}</p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>
+      Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
+      Verbraucherschlichtungsstelle teilzunehmen.
+    </p>
+
+    <h2>Haftung für Inhalte und Links</h2>
+    <p>
+      Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für die Inhalte externer Websites, auf
+      die wir verlinken, sind deren Anbieter verantwortlich; erfahren wir von einer Rechtsverletzung,
+      entfernen wir den Link.
+    </p>
+  </article>
+</Base>

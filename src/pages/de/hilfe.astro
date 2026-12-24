@@ -1,0 +1,59 @@
+---
+// German counterpart of /hilfe (FXR-3379, Inhalt nach FXR-2364): Rueckfallseite, die
+// FixedR Help und der Installer nennen, wenn kein Netz da ist oder der Versand scheitert.
+// Satz fuer Satz wie src/pages/hilfe.astro. Keine Modelle/Anbieter, keine Frist, keine Zusage.
+import TextPage from '../../layouts/TextPage.astro';
+import { WAITLIST_EMAIL } from '../../config';
+---
+<TextPage
+  title="FixedR Hilfe"
+  description="Was FixedR Hilfe macht und wie du dein Diagnosepaket von Hand an den FixedR-Support schickst, wenn keine Verbindung da ist."
+  eyebrow="Support"
+  h1="FixedR Hilfe"
+  lede="Wenn FixedR nicht startet, sich nicht installieren lässt oder seinen Bericht nicht senden kann, bekommst du dein Diagnosepaket trotzdem selbst zu uns."
+  seite="Hilfe"
+  hinweis="Drei kurze Schritte, für die Vorbereitung brauchst du keine Verbindung."
+>
+  <h2>Was FixedR Hilfe macht</h2>
+  <p>
+    FixedR Hilfe ist ein kleines, eigenständiges Programm. Es läuft ohne FixedR selbst und
+    funktioniert deshalb auch dann, wenn FixedR nicht startet. Es stellt auf deinem Rechner ein
+    Diagnosepaket zusammen: Versionsangaben, die technischen Protokolldateien und den Zustand der
+    Installation. Du kannst dir ansehen, was im Paket steckt, bevor irgendetwas deinen Rechner
+    verlässt. Steht eine Verbindung, schickt FixedR Hilfe das Paket an den FixedR-Support. Gibt es
+    keine Verbindung oder scheitert der Versand, bleibt das Paket in einem Ordner auf deinem Rechner,
+    und du kannst es wie unten beschrieben von Hand schicken.
+  </p>
+
+  <h2>Das Paket von Hand schicken</h2>
+  <ol>
+    <li>
+      <strong>Paket finden.</strong> Öffne den Ordner
+      <code>%LOCALAPPDATA%\FixedR\support\outbox</code> (in die Adresszeile des Windows-Explorers
+      einfügen). Jedes Paket ist eine <code>.zip</code>-Datei. FixedR Hilfe hat eine Schaltfläche
+      „Ordner öffnen“, die dich direkt dorthin bringt. Ein Paket, das du aus der Vorschau gespeichert
+      hast, liegt in <code>%LOCALAPPDATA%\FixedR\support\drafts</code>.
+    </li>
+    <li>
+      <strong>E-Mail schreiben.</strong> Schick eine neue E-Mail an
+      <a href={`mailto:${WAITLIST_EMAIL}`}>{WAITLIST_EMAIL}</a>, und zwar von der Adresse, die du
+      für dein FixedR-Konto nutzt. Häng die <code>.zip</code>-Datei an. Ist sie größer, als dein
+      Mailprogramm zulässt, schreib das in die Nachricht, dann finden wir einen anderen Weg.
+    </li>
+    <li>
+      <strong>Beschreiben, was passiert ist.</strong> Zwei, drei Sätze reichen: was du gerade
+      gemacht hast, was du auf dem Bildschirm gesehen hast und ob FixedR überhaupt gestartet ist.
+    </li>
+  </ol>
+
+  <h2>Gut zu wissen</h2>
+  <ul>
+    <li>Dein Lizenzschlüssel steht nicht im Paket, du musst also nichts abtippen.</li>
+    <li>Hat FixedR Hilfe ein Paket schon verschickt, musst du es nicht noch einmal von Hand schicken.</li>
+    <li>Für diese Seite brauchst du weder eine FixedR-Installation noch eine Anmeldung.</li>
+  </ul>
+
+  <p>
+    Mehr dazu, was deinen Rechner verlässt und was nicht, steht unter <a href="/de/trust">Vertrauen</a>.
+  </p>
+</TextPage>

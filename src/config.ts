@@ -30,3 +30,17 @@ export const TAGLINE = 'Trade Calm. By Design.';
 // Risiko" war eine Aussage darüber, was wir verweigern.
 export const DESCRIPTION =
   'The trading environment for prop traders: practise, test and trade in one place. Local-first, and everything on the screen is built to keep you level. Same trader, better conditions: the numbers do not disappear, they change scale — you risk a percentage, not an amount, and every result reads in R rather than a sum you can hold against your rent.';
+
+// ── German (FXR-3379) ───────────────────────────────────────────────────────────
+// The slogan stays English in both languages: it is drawn into the logo as paths and
+// is part of the brand, not a sentence to translate.
+export const DESCRIPTION_DE =
+  'Die Trading-Umgebung für Prop-Trader: üben, testen und traden an einem Ort. Local-first, und alles auf dem Bildschirm ist darauf ausgelegt, dich ruhig zu halten. Derselbe Trader, bessere Bedingungen: Die Zahlen verschwinden nicht, sie wechseln den Maßstab. Du riskierst einen Prozentsatz statt eines Betrags, und jedes Ergebnis steht in R statt in einer Summe, die du gegen deine Miete aufrechnen kannst.';
+
+// The German consent wording. Like the English one it must match the server register
+// character for character (fixedr-server `src/waitlist/consent.js`, version below, key `de`);
+// the server answers 409 on any difference. Same version as the English text.
+export const WAITLIST_CONSENT_TEXT_DE =
+  'Ich möchte auf die Warteliste von FixedR. FixedR darf mir E-Mails zu meinem Platz im Gründerkreis und zum Start ' +
+  'schicken, gelegentlich auch zu den Themen des Leitfadens und zu FixedR. Ich kann mich jederzeit mit einem Klick ' +
+  'in jeder E-Mail abmelden.';

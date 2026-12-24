@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { PROVIDER, CONTACT_EMAIL } from '../../provider';
+// German counterpart of /privacy (FXR-3379): faithful translation of src/pages/privacy.astro
+// (state of commit 1c15de2). Facts come from fixedr-server/BETRIEB.md and the nginx setup of
+// the test server, as noted in the English page. Controller: src/provider.ts.
+// E-C161: "keine Tracker von Dritten" rather than "verfolgt dich nicht" - the own funnel
+// measurement (waitlist, source link) must not contradict the sentence.
+// provider.ts holds the country in English; the German page names it in German.
+const COUNTRY_DE: Record<string, string> = { Germany: 'Deutschland' };
+const country = COUNTRY_DE[PROVIDER.country] ?? PROVIDER.country;
+---
+<Base title="Datenschutz" description="Datenschutzerklärung von fixedr.com." bare>
+  <PageHead eyebrow="Rechtliches">Datenschutz</PageHead>
+  <article class="post">
+    <p>
+      Kurz gesagt: Diese Website setzt keine Cookies, enthält keine Tracker von Dritten und keine
+      Werbepixel und lädt keine Schriften, Skripte oder Bilder von anderen Servern. Deine Daten
+      werden nie verkauft. Verarbeitet werden das Server-Protokoll, deine Daten, wenn du dich in
+      die Warteliste einträgst, und deine E-Mail, wenn du uns schreibst.
+    </p>
+
+    <h2>1 &middot; Verantwortlicher</h2>
+    <address>
+      {PROVIDER.name}<br />
+      {PROVIDER.street}<br />
+      {PROVIDER.postcodeCity}<br />
+      {country}
+    </address>
+    <p>
+      Fragen und Anliegen zum Datenschutz:
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Ein Datenschutzbeauftragter ist nicht
+      benannt, da hierzu keine gesetzliche Pflicht besteht.
+    </p>
+
+    <h2>2 &middot; Besuch der Website (Server-Protokoll)</h2>
+    <p>
+      Wenn du eine Seite aufrufst, verarbeitet der Webserver die Daten, die dein Browser übermittelt:
+      IP-Adresse, Uhrzeit, die aufgerufene Adresse, die verweisende Seite, die Browserkennung und die
+      Antwort des Servers. Wir brauchen sie, um die Seite auszuliefern und um Störungen und Angriffe
+      zu erkennen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren,
+      funktionierenden Angebot (Art. 6 Abs. 1 lit. f DSGVO). Das Zugriffsprotokoll wird täglich
+      rotiert, und die rotierten Dateien werden nach 14 Rotationen gelöscht.
+    </p>
+    <p>
+      Alle Bestandteile der Website (Schriften, Bilder, Stile) werden von dieser Domain ausgeliefert;
+      nichts wird von Dritten geladen.
+    </p>
+    <p>
+      Die Website und der Anmeldedienst laufen auf einem von uns betriebenen virtuellen Server mit
+      Standort in den Vereinigten Staaten. Deine Anfrage erreicht daher einen Server außerhalb der
+      EU/des EWR. Derselbe Server hält die in Abschnitt 3 beschriebenen Daten.
+    </p>
+
+    <h2>3 &middot; Warteliste und E-Mails</h2>
+    <p>
+      Wenn du dich in die Warteliste einträgst, speichern wir deine E-Mail-Adresse, die Sprache, die
+      Seite, auf der du dich angemeldet hast, die Zeitpunkte von Anmeldung, Bestätigung und Abmeldung
+      sowie Fassung und Wortlaut des Einwilligungstexts, dem du zugestimmt hast. Zur Anmeldung werden
+      kein Name und keine IP-Adresse gespeichert.
+    </p>
+    <p>
+      Die Warteliste arbeitet mit bestätigter Anmeldung (Double-Opt-in): Wir schicken dir zuerst eine
+      Bestätigungsmail, und du stehst erst auf der Liste, wenn du den Link darin anklickst. Der Link
+      gilt 48 Stunden; unbestätigte Anmeldungen werden innerhalb eines Tages nach Ablauf gelöscht.
+    </p>
+    <p>
+      Wir schreiben dir zu deinem Platz im Gründerkreis und zum Start, gelegentlich auch zu den
+      Themen des Leitfadens und zu FixedR. Jede E-Mail enthält einen Link zur Abmeldung mit einem
+      Klick. Öffnungen und Klicks messen wir nicht.
+    </p>
+    <p>
+      <strong>Rechtsgrundlage.</strong> Deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO. Du kannst
+      sie jederzeit widerrufen, mit einem Klick auf den Abmeldelink in einer beliebigen E-Mail oder
+      mit einer Nachricht an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Der Widerruf
+      berührt nicht die Verarbeitung, die bis dahin erfolgt ist. Danach schreiben wir dir nicht
+      mehr.
+    </p>
+    <p>
+      <strong>Nachweis der Einwilligung.</strong> Nach deiner Abmeldung behalten wir nur den
+      Nachweis, dass du eingewilligt und dich abgemeldet hast (Adresse, Zeitpunkte, Fassung des
+      Einwilligungstexts), damit wir ihn vorlegen können und dir nicht erneut schreiben.
+      Rechtsgrundlage ist unser berechtigtes Interesse, die Einwilligung nachweisen und Ansprüche
+      abwehren zu können, Art. 6 Abs. 1 lit. f DSGVO; wir bewahren den Nachweis nur so lange auf,
+      wie wir ihn für diesen Zweck brauchen.
+    </p>
+    <p>
+      <strong>Kontakt per E-Mail.</strong> Wenn du uns schreibst, verarbeiten wir deine Adresse und
+      deine Nachricht, um zu antworten (Art. 6 Abs. 1 lit. b oder f DSGVO), und löschen den
+      Schriftwechsel, sobald das Anliegen erledigt ist und keine gesetzliche Aufbewahrungspflicht
+      besteht.
+    </p>
+
+    <h2>4 &middot; Empfänger und Auftragsverarbeiter</h2>
+    <ul>
+      <li>
+        <strong>Hosting der Website und des Anmeldedienstes:</strong> der in Abschnitt 2
+        beschriebene, von uns betriebene Server, Vereinigte Staaten.
+      </li>
+      <li>
+        <strong>Versand von Transaktionsmails</strong> (Bestätigungs-, Abmelde- und Kontomails):
+        Resend (Plus Five Five, Inc., San Francisco, USA) als unser Auftragsverarbeiter. Die Adresse
+        und der Inhalt der E-Mail werden in die USA übermittelt.
+      </li>
+      <li>
+        <strong>Newsletter-Liste:</strong> Brevo (Sendinblue SAS, Paris, Frankreich) als unser
+        Auftragsverarbeiter. Nach deiner Bestätigung werden deine E-Mail-Adresse, die Sprache, die
+        Seite, auf der du dich angemeldet hast, sowie Fassung und Zeitpunkt deiner Einwilligung an
+        Brevo übergeben; eine Abmeldung wird in beide Richtungen abgeglichen. Das eigene
+        Double-Opt-in von Brevo wird nicht genutzt.
+      </li>
+    </ul>
+    <p>
+      Soweit Daten in ein Land außerhalb der EU/des EWR übermittelt werden, geschieht dies auf
+      Grundlage eines Angemessenheitsbeschlusses der Europäischen Kommission oder von
+      Standardvertragsklauseln. Darüber hinaus geben wir deine Daten an niemanden weiter.
+    </p>
+
+    <h2>5 &middot; Deine Rechte</h2>
+    <p>
+      Du hast das Recht auf Auskunft über deine Daten, auf Berichtigung oder Löschung, auf
+      Einschränkung der Verarbeitung, auf Datenübertragbarkeit und auf Widerspruch gegen eine
+      Verarbeitung, die auf berechtigtem Interesse beruht (Art. 15 bis 21 DSGVO). Eine Einwilligung
+      kannst du jederzeit mit Wirkung für die Zukunft widerrufen. Eine E-Mail an
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> genügt.
+    </p>
+    <p>
+      Außerdem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum
+      Beispiel bei der an deinem Wohn- oder Arbeitsort.
+    </p>
+
+    <h2>6 &middot; Keine automatisierte Entscheidungsfindung</h2>
+    <p>Auf dieser Website findet keine automatisierte Entscheidungsfindung und kein Profiling statt.</p>
+  </article>
+</Base>

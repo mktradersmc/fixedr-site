@@ -23,6 +23,9 @@ const TARGETS = [
   // dem ersten `astro build`), wird sie von der Sammelschleife unten still übersprungen
   // — kein Abbruch, nur bei bereits vorhandenem dist/ auch tatsächlich mitgeprüft.
   { dir: join(root, 'dist', 'lead-magnet'), file: 'print.html' },
+  // FXR-3379: the German chapters and the German print page are measured by the same rules.
+  { dir: join(root, 'src', 'content', 'lead-magnet-de'), exts: new Set(['.md']) },
+  { dir: join(root, 'dist', 'de', 'lead-magnet'), file: 'print.html' },
 ];
 
 function* walk(dir, exts) {

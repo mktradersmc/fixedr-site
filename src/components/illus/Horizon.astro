@@ -1,7 +1,9 @@
 ---
 // Künstlicher Horizont — Metapher für Tilt: das Instrument sagt die Wahrheit, das Gefühl nicht.
+// FXR-3379: wording follows the page language.
+const de = Astro.currentLocale === 'de';
 ---
-<svg viewBox="0 0 200 120" role="img" aria-label="Artificial horizon instrument" width="100%">
+<svg viewBox="0 0 200 120" role="img" aria-label={de ? 'Künstlicher Horizont als Instrument' : 'Artificial horizon instrument'} width="100%">
   <defs>
     <clipPath id="horizonClip"><circle cx="100" cy="60" r="46" /></clipPath>
   </defs>

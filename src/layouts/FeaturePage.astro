@@ -11,16 +11,22 @@
 import Base from './Base.astro';
 import Icon from '../components/Icon.astro';
 import Ausschnitt from '../components/Ausschnitt.astro';
-import { FEATURE_PAGES, bySlug } from '../content/produktnavigation';
-import { SEITEN } from '../content/produktseiten';
+import { langOf, localizePath, UI } from '../i18n';
+import { featurePages, productPages } from '../i18n/content';
 
 interface Props {
   slug: string;
 }
 const { slug } = Astro.props;
 
-const meta = bySlug(slug);
-const seite = SEITEN[slug];
+// FXR-3379: language from the route; the German pages under /de/product/ are the same
+// one-line references as the English ones.
+const lang = langOf(Astro.currentLocale);
+const t = UI[lang];
+const l = (href: string) => localizePath(href, lang);
+const FEATURE_PAGES = featurePages(lang);
+const meta = FEATURE_PAGES.find((p) => p.slug === slug);
+const seite = productPages(lang)[slug];
 if (!meta || !seite) {
   // Gleiche Regel wie bei Icon.astro und dem ReifegradChip: ein Verweis, den es nicht
   // gibt, bricht den Bau. Sonst entstünde eine Seite, die im Banner fehlt — oder eine
@@ -45,13 +51,13 @@ const i = FEATURE_PAGES.findIndex((p) => p.slug === slug);
 const nachbarn: { k: string; t: string; href: string }[] = [];
 if (i > 0) {
   const v = FEATURE_PAGES[i - 1];
-  nachbarn.push({ k: `← ${v.lane}`, t: v.title, href: `/product/${v.slug}` });
+  nachbarn.push({ k: `← ${v.lane}`, t: v.title, href: l(`/product/${v.slug}`) });
 }
 if (i >= 0 && i < FEATURE_PAGES.length - 1) {
   const n = FEATURE_PAGES[i + 1];
-  nachbarn.push({ k: `${n.lane} →`, t: n.title, href: `/product/${n.slug}` });
+  nachbarn.push({ k: `${n.lane} →`, t: n.title, href: l(`/product/${n.slug}`) });
 }
-nachbarn.push({ k: 'All eleven', t: 'Everything the cockpit does', href: '/product' });
+nachbarn.push({ k: t.allPagesKicker, t: t.allPagesTitle, href: l('/product') });
 ---
 <Base title={meta.title} description={seite.lede} bare>
   {/* Kopfband. Die Klasse `feat-head` erfüllt zugleich die Kopfband-Pflicht des
@@ -61,7 +67,7 @@ nachbarn.push({ k: 'All eleven', t: 'Everything the cockpit does', href: '/produ
     <span class="raster" aria-hidden="true"></span>
     <div class="inner">
       <div class="txt">
-        <p class="eyebrow"><span class="pre">Product /</span>{seite.eyebrow}</p>
+        <p class="eyebrow"><span class="pre">{t.featurePre}</span>{seite.eyebrow}</p>
         <h1>{seite.h1}</h1>
         <p class="lede">{seite.lede}</p>
       </div>
@@ -106,7 +112,7 @@ nachbarn.push({ k: 'All eleven', t: 'Everything the cockpit does', href: '/produ
       bleibt Textlink, damit die eine Kennzahl nicht verwässert. */}
   <section class="feat-next">
     <div class="inner">
-      <span class="label">Keep reading</span>
+      <span class="label">{t.keepReading}</span>
       <div class="karten">
         {nachbarn.map((n) => (
           <a href={n.href}>
@@ -115,10 +121,17 @@ nachbarn.push({ k: 'All eleven', t: 'Everything the cockpit does', href: '/produ
           </a>
         ))}
       </div>
-      <p class="abruf">
-        FixedR is not open for sign-up yet. <a href="/waitlist"><strong>Join the waitlist</strong></a>
-        to get in line, or read <a href="/manifesto">why it shows you no money</a>.
-      </p>
+      {lang === 'de' ? (
+        <p class="abruf">
+          {t.notOpenYet} <a href="/de/waitlist"><strong>Trag dich in die Warteliste ein</strong></a>,
+          dann bist du vorn dabei. Oder lies, <a href="/de/manifesto">warum es dir kein Geld zeigt</a>.
+        </p>
+      ) : (
+        <p class="abruf">
+          {t.notOpenYet} <a href="/waitlist"><strong>Join the waitlist</strong></a>
+          to get in line, or read <a href="/manifesto">why it shows you no money</a>.
+        </p>
+      )}
     </div>
   </section>
 </Base>

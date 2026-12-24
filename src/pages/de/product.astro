@@ -1,0 +1,261 @@
+---
+// German counterpart of /product (FXR-3379) — same markup, German wording.
+// /product — Stockwerk 1 (product\10 §4): was FixedR beim allerersten Trade tut.
+// Der Reifegrad IST die Gliederung (Befund B, product\10 §1): "In the build today" und
+// "On the way" sind zwei getrennte Gruppen, nicht eine Liste mit Sternchen.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ReifegradChip from '../../components/ReifegradChip.astro';
+import StopShield from '../../components/illus/StopShield.astro';
+import Distribution from '../../components/illus/Distribution.astro';
+import Horizon from '../../components/illus/Horizon.astro';
+import LayoutMosaic from '../../components/illus/LayoutMosaic.astro';
+import RCalendar from '../../components/illus/RCalendar.astro';
+import PayoutLock from '../../components/illus/PayoutLock.astro';
+import DynamicRisk from '../../components/illus/DynamicRisk.astro';
+import Icon from '../../components/Icon.astro';
+import { featurePages, laneOf, lineOf } from '../../i18n/content';
+
+const FEATURE_PAGES = featurePages('de');
+const LANE_OF = laneOf('de');
+const LINE_OF = lineOf('de');
+---
+<Base
+  title="Produkt"
+  description="Was FixedR an dem Tag tut, an dem du ein Konto verbindest: verpflichtender Stop Loss, Positionsgröße aus dem Risiko, Anzeige nur in R, Verteilung auf mehrere Konten, synchronisierte Layouts über mehrere Timeframes – und was noch gebaut wird."
+  bare
+>
+  {/* H1/Eyebrow nach Kanvas 2026-09-02 ("Everything here starts working the day you
+      connect an account." → "Two groups. Not a feature list with asterisks."). Der
+      Absatz bleibt: er trägt den Querverweis auf /methodology, den das Kanvas nicht
+      abbildet — s. Protokoll. Runde 13 (FXR-142): jetzt im Kopfband (PageHead). */}
+  <PageHead eyebrow="Was es bei deinem ersten Trade tut">
+    Zwei Gruppen. Keine Funktionsliste mit Sternchen.
+    <Fragment slot="lede">
+      Das ist das erste von zwei Dingen, die FixedR tut. Die Mechanik unten läuft heute – ohne
+      Einrichtung, außer dass du deine Konten verbindest. Die zweite Ebene, der Prozess, der dich
+      über Monate trägt statt über einen einzelnen Trade, steht unter <a href="/de/methodology">Methodik</a>.
+    </Fragment>
+  </PageHead>
+
+  <div class="wrap">
+
+  {/* ── Nabe (FXR-239) ──────────────────────────────────────────────────────────
+      Acht Kacheln auf die acht Feature-Seiten. Sie stehen VOR den beiden
+      Reifegrad-Gruppen, nicht statt ihnen: die Nabe verteilt, die Gruppen darunter
+      erklären, was heute läuft und was entsteht. Damit hat das Aufklappbanner in der
+      Kopfleiste ein Ziel, das keine der acht Seiten ist.
+      Inhalt aus content/produktnavigation.ts — dieselbe Quelle wie Banner und
+      Fußzeile, damit die Liste nicht an drei Orten gepflegt wird. */}
+  <section style="padding-top: 2.5rem; padding-bottom: 0;">
+    <div class="section-head">
+      <p class="eyebrow">Elf Seiten, ein Cockpit</p>
+      <h2>Wo jeder Teil davon zu Hause ist.</h2>
+      <p>
+        Die Mechanik auf dieser Seite ist die Kurzfassung. Jede der elf Seiten unten geht einem
+        Teil des Cockpits richtig auf den Grund – was er tut, wie er sich verhält und wo seine
+        Grenzen liegen.
+      </p>
+    </div>
+    <div class="hub-tiles">
+      {FEATURE_PAGES.map((p) => (
+        <a class="hub-tile" href={`/de/product/${p.slug}`}>
+          <span class="ic"><Icon name={p.icon} size={20} /></span>
+          <span class="t">{p.title}</span>
+          <span class="d">{LINE_OF[p.slug]}</span>
+          <span class="lane">{LANE_OF[p.slug]}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- In the build today — Gruppenkopf nach Kanvas: H2 + Pille statt Eyebrow + Zweit-H2. -->
+  <section style="padding-top: 2.5rem;">
+    <div class="group-head">
+      <h2>Heute schon gebaut</h2>
+      <span class="reifegrad reifegrad-built">gebaut</span>
+    </div>
+
+    <div class="feature-row">
+      <div class="illu-box"><StopShield /></div>
+      <div>
+        <h2>Den Trade platzieren <ReifegradChip id="mandatory-stop" /></h2>
+        <p>
+          Kein Stop, kein Trade – die Bedingung ist strukturell, keine Gewohnheit, die du hältst
+          oder brichst. Das Risiko steht vor dem Einstieg fest und wird nicht mit dir selbst neu
+          verhandelt, während die Position läuft.
+        </p>
+        <p>
+          Die Positionsgröße folgt aus demselben Stop: Du legst das Risiko fest, FixedR berechnet
+          die Größe aus dem Stop-Abstand. <ReifegradChip id="position-size-from-risk" />
+        </p>
+      </div>
+    </div>
+
+    <div class="feature-row flip">
+      <div class="illu-box"><Distribution /></div>
+      <div>
+        <h2>Über deine Konten hinweg <ReifegradChip id="across-accounts" /></h2>
+        <p>
+          Eine Order, gesendet an die Konten, die du auswählst, für jedes richtig bemessen. Und
+          eine harte Zusage: <strong>Ohne Konfiguration wird nichts geraten</strong> – ein
+          unkonfiguriertes Konto stoppt die Verteilung mit einem lauten Fehler, statt still etwas
+          fast Richtiges zu tun. MetaTrader und NinjaTrader liegen unter einer Oberfläche.
+        </p>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div class="illu-box"><Horizon /></div>
+      <div>
+        <h2>In R lesen <ReifegradChip id="r-only-display" /></h2>
+        <p>
+          Offene Positionen, geschlossene Ergebnisse, Luft bis zum Drawdown-Limit – jede Zahl
+          steht in R, nie in Währung. Kein Geldmodus, kein Schalter zum Nachsehen.
+        </p>
+        <p>
+          Dein Monat liest sich als Kalender aus R-Werten, vergleichbar über Konten und
+          Kontogrößen hinweg: Skaliere von einem 10k-Konto auf ein 100k-Konto, und der Kalender
+          liest sich genau gleich. Darum geht es.
+        </p>
+      </div>
+    </div>
+
+    <div class="feature-row flip">
+      <div class="illu-box"><LayoutMosaic /></div>
+      <div>
+        <h2>Deine Arbeitsfläche <ReifegradChip id="multi-timeframe-sync" /></h2>
+        <p>
+          Dasselbe Symbol in mehreren Timeframes zugleich, jede Chart-Kachel mit einer Rolle, die
+          du vergibst – <span class="r-value">HTF</span>, <span class="r-value">MTF</span>,
+          <span class="r-value">LTF</span>. Die Synchronisierung folgt der Rolle, nicht der
+          Fensterposition – das macht aus einer Anordnung von Charts eine benannte
+          Analysestruktur. Layouts werden so gespeichert, und Alarme tragen ein Ziel.
+        </p>
+      </div>
+    </div>
+
+    <div class="illu-box" style="margin: 1rem 0 3rem;"><RCalendar /></div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="illu"><PayoutLock /></div>
+        <h3>Den Payout schützen <ReifegradChip id="payout-lock" /></h3>
+        <p>Sobald ein Konto auszahlungsreif ist, kann das Trading darauf pausieren, bis du dir das
+          Geld ausgezahlt hast. Jedes andere Risiko-Tool schützt dich vor einem Verlust;
+          dieses schützt einen Gewinn.</p>
+      </div>
+      <div class="card">
+        <div class="illu"><DynamicRisk /></div>
+        <h3>Risiko, das einer Regel folgt <ReifegradChip id="dynamic-risk-rule" /></h3>
+        <p>Ein R muss nicht für immer derselbe Anteil sein. Lass es dem Zustand des Kontos
+          folgen – als Regel im Kontoprofil aufgeschrieben, nicht im Moment entschieden.</p>
+      </div>
+      <div class="card">
+        <h3>Regelprofile der Firmen <ReifegradChip id="firm-rule-profiles" /></h3>
+        <p>Wir pflegen die Regelwerke je Prop Firm und liefern sie aus, statt Zahlen, die du von
+          Hand einträgst. Die Firma wird am Kontonamen erkannt. Heute: Apex, FTMO,
+          IQ Capital und Lucid.</p>
+      </div>
+      <div class="card">
+        <h3>News-Schutz <ReifegradChip id="news-protection" /></h3>
+        <p>Ein News-Fenster mit Puffer sperrt nur das betroffene Symbol. Die Zeiten kommen aus dem
+          Wirtschaftskalender. <strong>Ein Netz, kein Garant.</strong></p>
+      </div>
+      <div class="card">
+        <h3>Auf deinem Rechner <ReifegradChip id="on-your-machine" /></h3>
+        <p>Eine Windows-Anwendung mit Installer, kein Browser-Tab, der offen bleiben muss. Deine
+          Trades, deine Konten und dein Journal bleiben auf diesem Rechner; für die Lizenz meldest du
+          dich mit einem FixedR-Konto an. Was die Grenze überquert und was nicht, steht unter
+          <a href="/de/trust">Vertrauen</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Automatische Trade-Dokumentation <ReifegradChip id="auto-documentation" /></h3>
+        <p>Der Plan direkt neben dem Ergebnis, ohne nachträgliches Abtippen. Das gilt für
+          Orders, die über FixedR laufen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- R1: die Lage statt eines Produktvergleichs (product\10 §2 R1, D6.1) -->
+  <section class="alt">
+    <div class="wrap" style="padding: 0;">
+      <div class="section-head">
+        <p class="eyebrow">Ohne FixedR</p>
+        <h2>Was das meiste davon ersetzt</h2>
+        <p>
+          Keine Liste von Wettbewerbern – eine Liste dessen, was ein Prop-Trader heute tut, und wo
+          jeder dieser Wege vor derselben Wand endet.
+        </p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Kontostände im Broker-Terminal oder im Dashboard der Firma nachsehen</h3>
+          <p>
+            Dort steht die verbindliche Zahl der Firma – aber sie hat keinen Bezug zu deiner
+            eigenen Bilanz in R. Geld und Prozess leben in zwei getrennten Systemen.
+          </p>
+          <p><ReifegradChip id="r-only-display" /> Lies alles in derselben Einheit, auf demselben
+            Bildschirm, von dem aus du handelst.</p>
+        </div>
+        <div class="card">
+          <h3>Den Stop Loss von Hand weiter wegschieben, wenn der Trade offen ist</h3>
+          <p>
+            Das hält einen Verlusttrade etwas länger am Leben – und macht aus „maximal −1R
+            Verlust“ still eine nach unten offene Geldskala. Genau das darf nicht passieren, wenn
+            ruhiges Handeln gelingen soll.
+          </p>
+          <p><ReifegradChip id="mandatory-stop" /> Diese Tür gibt es in FixedR nicht.</p>
+        </div>
+        <div class="card">
+          <h3>Mehrere Einzelwerkzeuge, kein Faden dazwischen</h3>
+          <p>
+            Charts, Indikatoren und ein Journal gibt es alle schon irgendwo. Was fehlt, ist die
+            Verbindung zwischen ihnen – nichts erzwingt die Kette von der Definition über die
+            Messung bis zum Urteil.
+          </p>
+          <p><ReifegradChip id="across-accounts" /> Ein Orderticket, eine Bilanz, über jede
+            Plattform und jedes Konto, das du handelst.</p>
+        </div>
+        <div class="card">
+          <h3>Den News-Kalender selbst beobachten und von Hand reagieren</h3>
+          <p>
+            Das gibt dir die volle Kontrolle – und kein Netz, wenn du nicht rechtzeitig reagierst.
+            Alles hängt daran, dass du es bemerkst und schnell genug bist.
+          </p>
+          <p><ReifegradChip id="news-protection" /> Ein News-Fenster mit Puffer sperrt das
+            betroffene Symbol für dich. Ein Netz, kein Garant.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- On the way — Gruppenkopf nach Kanvas: H2 + Pille statt Eyebrow + Zweit-H2. -->
+  <section>
+    <div class="group-head">
+      <h2>In Arbeit – und was es prägt</h2>
+      <span class="reifegrad reifegrad-planned">geplant</span>
+    </div>
+    <div class="section-head">
+      <p>
+        Das ist keine Absicherung nach allen Seiten. Diese Dinge gemeinsam mit den ersten Tradern
+        zu bauen, die FixedR nutzen, ist der Sinn des Gründerkreises – die Liste unten sagt
+        ehrlich, was noch gebaut werden muss. Das ist die Einladung, kein Vorbehalt.
+      </p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Der monatliche Schutzbericht <ReifegradChip id="guardian-statement" /></h3>
+        <p>Was das Werkzeug in einem Monat still verhindert hat, aufgestellt wie ein Kontoauszug.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="callout">
+    <p>
+      FixedR ist eine Windows-Anwendung, arbeitet mit MetaTrader &amp; NinjaTrader und ist
+      ausschließlich für Prop-Firm-Konten gebaut. <a href="/de/waitlist">Auf die Warteliste →</a>
+    </p>
+  </section>
+  </div>
+</Base>

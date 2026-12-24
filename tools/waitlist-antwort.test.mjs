@@ -16,3 +16,18 @@ assert.equal(describeSignup(false, { ok: false, code: 'SIGNUP_UNAVAILABLE' }).te
 assert.equal(describeSignup(false, {}).text, MESSAGES.GENERIC);
 assert.equal(describeSignup(true, null).kind, 'error');
 console.log('waitlist-antwort: ok');
+
+// FXR-3988: die deutsche Fassung hat dieselben Schluessel und dieselbe Regel, und keinen englischen Satz.
+import * as de from '../src/content/waitlist-antwort.de.mjs';
+import { STATES } from '../src/content/waitlist-antwort.mjs';
+assert.deepEqual(Object.keys(de.MESSAGES).sort(), Object.keys(MESSAGES).sort(), 'deutsche Meldungen: gleiche Schluessel');
+assert.deepEqual(Object.keys(de.STATES).sort(), Object.keys(STATES).sort(), 'deutsche Zustaende: gleiche Schluessel');
+for (const key of Object.keys(MESSAGES)) assert.notEqual(de.MESSAGES[key], MESSAGES[key], `deutsche Meldung ${key} ist nicht uebersetzt`);
+const neutralDe = de.describeSignup(true, { ok: true, code: 'CHECK_INBOX' });
+assert.equal(neutralDe.kind, 'accepted');
+assert.ok(!/haben einen Link/i.test(neutralDe.text), 'deutsche Antwort ohne Versandzusage darf keinen gesendeten Link behaupten');
+assert.ok(neutralDe.text.includes('{email}'));
+assert.equal(de.describeSignup(true, { ok: true, code: 'CHECK_INBOX', sent: true }).kind, 'sent');
+assert.equal(de.describeSignup(true, { ok: true, code: 'CHECK_INBOX', sent: false }).text, de.MESSAGES.SEND_FAILED);
+assert.equal(de.describeSignup(false, {}).text, de.MESSAGES.GENERIC);
+console.log('waitlist-antwort (de): ok');

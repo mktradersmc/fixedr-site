@@ -1,0 +1,695 @@
+---
+// Deutsche Startseite (FXR-3379, FXR-3509, FXR-3988): folgt src/pages/index.astro Satz für Satz.
+// Gleiches Markup, gleiche Abschnittsfolge; geändert wird immer zuerst die englische Seite.
+//
+// Startseite — Umbau nach E-C321 und E-C319 (FXR-2011, 2026-11-19).
+//
+// Die Seite beginnt mit dem PROBLEM des Kunden, nicht mit einer Funktion (E-C321:
+// „FALSCH, WENN die Startseite nach dem Umbau mit einer Funktion statt mit dem Problem des
+// Kunden beginnt oder eine Stufe eine Funktion vorenthaelt").
+//
+// Abschnittsfolge:
+//   1 Hero: der Nachmittag  ·  2 Vier Wege, auf denen eine Bewertung endet  ·  3 Die Zahl (R)
+//   4 Der erste Trade in fuenfzehn Minuten  ·  5 Ein Weg vom ersten Backtest bis zum echten
+//   Konto (Leiter Defined · Rehearsed · Proven · Live, dazu Backtest und Journal)
+//   6 Mehrere Konten, mehrere Firmen  ·  7 Was FixedR nicht tut, drei Zusagen
+//   8 Preis (jede Stufe hat alles)  ·  9 Founders und Warteliste
+//
+// ⚠️ KANVAS (FXR-239): die Vorgaengerfassung war aus `temp/export-web-v6` uebertragen. Dieser
+// Umbau ist im Kanvas NICHT nachgezogen — der naechste Export liefe gegen diesen Bestand.
+// Die Buehne (Abschnitt 6), der Hero-Aufbau, Backtest/Journal-Bilder und die dunkle
+// Schlussflaeche sind unveraendert uebernommen; neu sind `.wege`, `.erster`, `.weg` und der
+// Preisblock. Entfallen: die vier Sprungkacheln und „Eleven parts" (steht auf /product).
+//
+// Regeln fuer jeden Text hier: keine Geldbetraege von Trades (nur R und Prozent), kein
+// Garantieversprechen, keine Wettbewerbernamen, nichts, was der Code nicht hat.
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import Base from '../../layouts/Base.astro';
+import ReifegradChip from '../../components/ReifegradChip.astro';
+import '../../styles/home.css';
+
+// FXR-164: der Produktfilm existiert noch nicht. Ohne Datei bleibt es beim Standbild,
+// ohne Konsolenfehler — die Einbindung ist vorbereitet (stumm, Schleife, Poster).
+const heroVideoExists = existsSync(
+  fileURLToPath(new URL('../../../public/videos/product-loop.mp4', import.meta.url)),
+);
+const SCREEN = '/20261109_Lander_Screen.png';
+
+// Abschnitt 2 — je Karte: die Lage, was FixedR an dieser Stelle tut, was dadurch wegfaellt.
+// Der Reifegrad kommt aus `content/reifegrad.ts`; eine id ohne Eintrag bricht den Bau.
+const wege = [
+  {
+    nr: '01', titel: 'Der Stop wurde verschoben',
+    lage: 'Nur dieses eine Mal, um dem Trade Luft zu geben. Oder es gab gar keinen Stop.',
+    tut: 'Kein Stop, kein Trade. Das Risiko steht vor dem Entry fest und wird nicht neu verhandelt, während die Position läuft.',
+    ergebnis: 'Was ein Trade verlieren darf, ist entschieden, bevor es ihn gibt.',
+    reife: 'mandatory-stop',
+  },
+  {
+    nr: '02', titel: 'Die Größe war falsch',
+    lage: 'Lots im Kopf gerechnet, während die Kerze läuft.',
+    tut: 'Du wählst das Risiko. FixedR berechnet die Größe aus deinem Stop-Abstand.',
+    ergebnis: 'Jeder Trade trägt das Risiko, das du gewählt hast. Ohne Kopfrechnen unter Zeitdruck.',
+    reife: 'position-size-from-risk',
+  },
+  {
+    nr: '03', titel: 'Das Limit war gerissen',
+    lage: 'Tagesverlust oder Drawdown, überschritten in der Serie von Trades nach dem ersten Verlust.',
+    tut: 'Das Regelwerk deiner Firma gehört zum Konto und wird geprüft, bevor die Order rausgeht.',
+    ergebnis: 'Das Konto fällt nicht an einer Regel, die du längst kanntest. Ein Netz, kein Garant.',
+    reife: 'firm-rule-profiles',
+  },
+  {
+    nr: '04', titel: 'Der Trade lief in die News',
+    lage: 'Ein Termin, den du kanntest, in einem Moment, in dem du nicht hingesehen hast.',
+    tut: 'Ein News-Fenster mit Puffer sperrt das betroffene Symbol. Die Zeiten kommen aus dem Wirtschaftskalender.',
+    ergebnis: 'Rechtzeitig zu reagieren hängt nicht mehr davon ab, dass du vor dem Bildschirm sitzt.',
+    reife: 'news-protection',
+  },
+];
+
+// Abschnitt 4 — das Sofort-Erlebnis, wortnah an /product/start.
+const ersteSchritte = [
+  { nr: '01', titel: 'Demokonto verbinden', text: 'MetaTrader 5 oder NinjaTrader 8, mit einer Anleitung, die auf das echte Bedienelement im echten Fenster zeigt.' },
+  { nr: '02', titel: 'Entry und Stop anklicken', text: 'Direkt im Chart. Ohne Stop gibt es die Order nicht.' },
+  { nr: '03', titel: 'Risiko wählen', text: 'Ein Bruchteil einer Risikoeinheit, keine Lotgröße.' },
+  { nr: '04', titel: 'Die Größe steht da', text: 'Sofort berechnet. Der Trade läuft in R, der Abstand zu deinem Tageslimit steht direkt daneben.' },
+];
+
+// Abschnitt 5 — die Leiter (E-C321). Im Code: DRAFT · BACKTEST_VALIDATED · TEST_PROVEN · LIVE
+// (awesome-cockpit `trading-cockpit/src/lib/strategyJourney.ts`). Oben steht „Live", nie
+// „funded" oder „profitable". Die Leiter fuehrt nur, sie sperrt nichts.
+const leiter = [
+  { stufe: 'Defined', wo: 'Auf dem Papier', text: 'Die Strategie wird einmal aufgeschrieben: ihre Schritte, ihre Regeln, als Version.' },
+  { stufe: 'Rehearsed', wo: 'Backtest', text: 'Im Replay auf vergangenen Märkten getradet, die Zukunft verdeckt.' },
+  { stufe: 'Proven', wo: 'Test', text: 'In der Testumgebung auf dem laufenden Markt getradet, ohne dass etwas auf dem Spiel steht.' },
+  { stufe: 'Live', wo: 'Deine Konten', text: 'Auf deinen Konten getradet, nach den Regeln der jeweiligen Firma.' },
+];
+const verbindung = [
+  'Das Journal füllt sich von selbst, weil die Order zuerst hier gesetzt wurde.',
+  'Dasselbe Orderticket in Backtest, Test und Live. Was du übst, ist das, was du tust.',
+  'Eine Strategie, eine Historie: Du siehst, in welchem Zustand sie ist, und jede Regeländerung startet den Nachweis neu.',
+];
+
+// Abschnitt 7 — drei Zusagen (FXR-1765). Aussagen ueber die Bedingungen, nie ueber den Trader.
+const zusagen = [
+  { nr: '01', titel: 'Kein Geld auf dem Bildschirm', text: 'Risiko, Ergebnis und Abstand zum Limit erscheinen nur in R und Prozent. Es gibt keinen Schalter, der eine Währungsansicht zurückholt.', link: null },
+  { nr: '02', titel: 'Deine Trading-Daten bleiben auf deinem Rechner', text: 'FixedR läuft lokal unter Windows. Deine Trades, deine Konten und dein Journal erreichen uns nie. Für die Lizenz meldest du dich mit einem FixedR-Konto an.', link: { href: '/de/trust', text: 'Was die Grenze doch überquert, steht unter Vertrauen →' } },
+  { nr: '03', titel: 'Jeden Trade setzt du selbst', text: 'Kein Bot, keine Signale, keine Blackbox. FixedR warnt dich mit Zahlen, wenn du gegen deine eigenen Regeln gehst, und hält fest, was passiert ist. Die Entscheidung bleibt beim Trader.', link: null },
+];
+
+const buehneTitel = ['Ein Ticket · drei Konten', 'Verknüpfte Symbole', 'Payout-Schutz', 'Dein Monat in R'];
+
+const verteilung = [
+  { konto: 'FTMO 100k', wert: '4,2', ok: true },
+  { konto: 'Apex 150k', wert: '6,1', ok: true },
+  { konto: 'Lucid 50k', wert: 'nicht konfiguriert', ok: false },
+];
+// Verknuepfte Symbole: derselbe Markt heisst je Konto anders (awesome-cockpit
+// `AssetMappingService`, FXR-1907/FXR-1908: EURUSD-Trade ueber das verknuepfte Instrument 6E).
+const verknuepft = [
+  { konto: 'FTMO 100k · MetaTrader', symbol: 'EURUSD' },
+  { konto: 'Apex 150k · NinjaTrader', symbol: '6E' },
+];
+
+const werte = [0, 1.2, -0.4, 2.1, 0, 0, 0, 0.8, 1.9, -1, 0.5, 3.2, 0, 0, -0.6, 2.4, 1.1, 0, 0.9, 1.4, 0, 0, -0.3, 1.8, 2.6, 0.7, -1.2, 0];
+const monatDunkel = werte.map((w) => {
+  const leer = w === 0;
+  const stark = w >= 1.8;
+  return {
+    wert: leer ? '' : (w > 0 ? '+' : '−') + Math.abs(w).toFixed(1).replace('.', ','),
+    stil: `display:grid;place-items:center;height:38px;border-radius:8px;font-family:var(--font-mono);font-size:11px;font-weight:500;background:${leer ? 'var(--ink-3)' : w > 0 ? (stark ? 'var(--brand-on-ink)' : 'rgba(46,134,246,.22)') : 'var(--ink-3)'};border:1px solid ${leer ? 'var(--ink-line)' : 'transparent'};color:${w > 0 ? (stark ? '#fff' : 'var(--brand-on-ink)') : 'var(--on-ink-muted)'}`,
+  };
+});
+
+// Kerzen der Replay-Karte: deterministisch aus dem Index, damit jeder Bau gleich aussieht
+// und ein Bildvergleich ueberhaupt etwas wert ist.
+const kerzen = Array.from({ length: 26 }, (_, i) => {
+  const y = 26 + Math.sin(i * 0.55) * 12 + i * 0.9 + (i % 3) * 4;
+  const hh = 10 + ((i * 7) % 18);
+  const auf = (i * 7) % 5 < 3;
+  const c = auf ? 'var(--on-ink-muted)' : 'var(--ink-line-2)';
+  return `position:absolute;left:${4 + i * 3.6}%;top:${y}%;width:1.9%;height:${hh}%;border-radius:1px;background:${c};box-shadow:0 -${hh * 0.25}px 0 0 ${c},0 ${hh * 0.2}px 0 0 ${c};opacity:${auf ? 0.85 : 1}`;
+});
+
+const plan = [['Setup', 'Pullback'], ['Entry', '17.830'], ['Stop', '17.812 · 1,0 R'], ['Target', '17.866 · 2,0 R']].map(([k, v]) => ({ k, v }));
+const ergebnis = [
+  ['Geschlossen', '17.861', 'color:var(--on-ink)'],
+  ['Ergebnis', '+1,7 R', 'color:var(--brand-on-ink);font-weight:600'],
+  ['Stop verschoben', 'nein', 'color:var(--on-ink)'],
+  ['Regelprüfung', 'eingehalten', 'color:var(--on-ink)'],
+].map(([k, v, stil]) => ({ k, v, stil }));
+
+// ── Preisblock nach E-C319 / E-C321 ─────────────────────────────────────────────────
+// Jede Stufe hat ALLE Funktionen; unterschieden wird nur die Zahl der gleichzeitig
+// handelbaren Konten und das, was daraus zwingend folgt (Verteilen auf mehrere Konten).
+// Preise und Stufennamen nach E-C341 (Michael 2026-12-08): Basic €29 · Advanced €59 ·
+// Pro €99 im Monat (FXR-3353 C1). Die Kontenzahl steht NICHT auf der Seite (FXR-3352,
+// FXR-3989). Kein Preisanker mit Summe („ueber 100") — nicht nachgemessen; genannt
+// werden nur die Gattungen ohne Preis.
+const ersetzt = ['ein Charting-Abo', 'ein Journal-Abo', 'ein Replay-Abo'];
+const inJederStufe = [
+  'Pflicht-Stop, Positionsgröße aus deinem Risiko',
+  'Das Regelwerk deiner Firma, geprüft, bevor die Order rausgeht',
+  'News-Fenster und Payout-Schutz',
+  'Alles in R und Prozent, keine Geldansicht',
+  'Ein Journal, das sich selbst füllt, Kennzahlen in R',
+  'Backtest mit Replay und Test-Trading',
+  'Strategien mit Versionen, von Defined bis Live',
+  'Charts, Indikatoren und Layouts, in keiner Stufe gedeckelt',
+];
+const stufen = [
+  {
+    name: 'Basic', preis: '€29', einheit: '/ Monat', offen: false,
+    satz: 'Alle Funktionen, für den Einstieg.',
+    konten: [],
+  },
+  {
+    name: 'Advanced', preis: '€59', einheit: '/ Monat', offen: false,
+    satz: 'Mehrere Konten gleichzeitig, bei einer Firma oder bei mehreren.',
+    konten: ['Eine Order, verteilt auf deine Konten'],
+  },
+  {
+    name: 'Pro', preis: '€99', einheit: '/ Monat', offen: false,
+    satz: 'Für viele Konten parallel.',
+    konten: ['Eine Order, verteilt auf deine Konten'],
+  },
+];
+
+// Abschnitt 9 — was man mit der Anmeldung bekommt.
+const bekommst = [
+  { t: 'Den Leitfaden, direkt nach der Anmeldung', d: 'Acht kurze Kapitel über die Probleme, die eine Challenge öfter beenden als die Strategie, und darüber, was jedes davon schließt.' },
+  { t: 'Einen Platz im Gründerkreis', d: 'Erst eine kleine Gruppe, dann die Warteliste, in der Reihenfolge der Anmeldung.' },
+  { t: 'Den Gründerpreis', d: 'Für begrenzte Zeit reduziert und in deiner Einladung genannt.' },
+  { t: 'Mitsprache bei dem, was als Nächstes kommt', d: 'Die ersten Trader prägen, was gebaut wird.' },
+];
+---
+<Base bare>
+  <!-- ═══ 1 · Hero: der Nachmittag ═══ -->
+  <section class="home-hero">
+    <span class="raster" aria-hidden="true"></span>
+    <span class="big-r-wrap" aria-hidden="true"><span class="big-r">R</span></span>
+    <div class="inner">
+      <div class="intro">
+        <p class="eyebrow">Die Trading-Umgebung für Prop-Trader – üben, testen und traden an einem Ort</p>
+        <h1>Die meisten Evaluations scheitern nicht an einer schlechten Strategie. <span class="accent">Sie scheitern an einem einzigen schlechten Nachmittag.</span></h1>
+        <p class="lede">
+          FixedR ist für genau diesen Nachmittag gebaut: kein Trade ohne Stop, die Größe aus deinem
+          Risiko berechnet, die Limits deiner Firma geprüft, bevor die Order rausgeht – und
+          <strong>kein Kontostand auf dem Bildschirm, mit dem du verhandeln könntest.</strong> Traden, Journal und
+          Backtest an einem Ort, in R.
+        </p>
+        <span class="actions">
+          <a class="btn" href="/de/waitlist">Auf die Warteliste</a>
+          <a class="btn ghost" href="#four-ways">Vier Wege, wie eine Evaluation endet</a>
+        </span>
+        <p class="meta">
+          <span class="lbl">LÄUFT MIT</span>
+          <span class="chip">MetaTrader</span>
+          <span class="chip">NinjaTrader</span>
+          <span class="rest">· läuft auf deinem Rechner · Trading-Daten bleiben lokal</span>
+        </p>
+      </div>
+      {/* Michael 2026-09-11: die Karte nimmt ihre Höhe vom Bild, damit jeder Screenshot
+          vollständig und randlos sitzt — kein festes Verhältnis, kein `scale` auf dem
+          Inhalt. Das bewacht `tools/guards.mjs`. */}
+      <div class="stage">
+        <div class="stage-content">
+          {heroVideoExists ? (
+            <video class="stage-video" autoplay muted loop playsinline poster={SCREEN} aria-hidden="true">
+              <source src="/videos/product-loop.mp4" type="video/mp4" />
+            </video>
+          ) : (
+            <img src={SCREEN} alt="Das FixedR-Cockpit: zwei synchronisierte M15-Charts mit Sessions und Pivot-Levels, dunkles Design" width="2880" height="1662" />
+          )}
+        </div>
+        <div class="stage-veil">
+          <span class="play-btn" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+          </span>
+          <span class="stage-caption">
+            <span class="stage-title">Ein Trade, in R, von Anfang bis Ende.</span>
+            {heroVideoExists && <span class="stage-sub">45 s · geht auch ohne Ton</span>}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 2 · Vier Wege, auf denen eine Bewertung endet ═══ -->
+  <section class="wege" id="four-ways">
+    <div class="inner">
+      <div class="kopf" data-reveal>
+        <span class="eyebrow">Wo der Nachmittag kippt</span>
+        <h2>Vier Wege, wie eine Evaluation endet.</h2>
+        <p>Keiner davon ist die Strategie. Jeder ist ein Moment, in dem die Plattform eine Regel hätte halten können und sie stattdessen dir überlassen hat.</p>
+      </div>
+      <div class="karten" data-reveal>
+        {wege.map((w) => (
+          <div class="karte">
+            <span class="nr"><span>{w.nr}</span><span class="ln"></span><ReifegradChip id={w.reife} /></span>
+            <span class="t">{w.titel}</span>
+            <span class="lage">{w.lage}</span>
+            <span class="zeile"><span class="lbl">Was FixedR tut</span><span class="d">{w.tut}</span></span>
+            <span class="zeile"><span class="lbl">Was damit endet</span><span class="d">{w.ergebnis}</span></span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 3 · Die Zahl: R statt Geld ═══ -->
+  <section class="akt1" id="the-number">
+    <div class="inner">
+      <div class="lead" data-reveal>
+        <span class="eyebrow">Die Zahl</span>
+        <h2>Laute Charts. Ruhige Zahlen. Trade in R.</h2>
+        <p>
+          Es gibt einen fünften Weg, und er steckt hinter den anderen vier: die Geldzahl. Sie wechselt
+          mit jedem Konto den Maßstab und zerrt bei jedem Trade an dir. R tut beides nicht. Also haben
+          wir keine Warnung eingebaut. Wir haben den Maßstab geändert.
+        </p>
+        <p><a href="/de/manifesto">Das Manifest lesen →</a></p>
+      </div>
+      <div class="regeln">
+        <div class="regel" data-reveal>
+          <span class="kreis">01</span>
+          <span class="txt">
+            <span class="t">Geld bleibt außer Sicht</span>
+            <span class="d">Ergebnisse, Targets, Luft zum Drawdown – alles in R und Prozent. Kein Geldmodus, kein Umschalter. Dass es fehlt, ist die Funktion.</span>
+            {/* Der unscharfe Fleck neben dem scharfen R-Wert ist das Argument. Er traegt
+                bewusst KEINE Zahl mehr (FXR-2011: keine Geldbetraege von Trades, auch nicht
+                unlesbar im Quelltext) — vorher stand hier ein verwischter Betrag. */}
+            <span class="bild" style="align-items:baseline;gap:12px">
+              <span style="font-size:22px;font-weight:600">+2,4 R</span>
+              <span class="verwischt" aria-hidden="true">■■■■■■</span>
+            </span>
+          </span>
+        </div>
+        <div class="regel" data-reveal>
+          <span class="kreis">02</span>
+          <span class="txt">
+            <span class="t">Eine Einheit, von der ersten Evaluation bis zum größten Konto</span>
+            <span class="d">R ergibt sich aus deinem eigenen Risiko. Der Bildschirm liest sich auf einem 10k-Konto genauso wie auf einem 100k-Konto. Deine Routine ändert sich also nicht, wenn das Konto sich ändert.</span>
+          </span>
+        </div>
+        <div class="regel" data-reveal>
+          <span class="kreis">03</span>
+          <span class="txt">
+            <span class="t">In diesem Konto liegt kein Geld. Nur eine Zahl und ein Maßstab.</span>
+            <span class="d">
+              Der Kontostand eines Funded-Kontos ist fiktiv – es ist nicht dein Geld und oft nicht
+              einmal echtes Kapital. Real ist dein Abstand zum Drawdown-Limit und zum Target,
+              beide in Prozent festgelegt. Eine Währungsanzeige täuscht eine Greifbarkeit vor,
+              die es nicht gibt. Also haben wir sie entfernt.
+            </span>
+          </span>
+        </div>
+        <span class="schluss-linie"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4 · Der erste Trade in fuenfzehn Minuten ═══ -->
+  <section class="erster" id="first-trade">
+    <div class="inner">
+      <div class="kopf" data-reveal>
+        <span class="eyebrow">Die ersten fünfzehn Minuten</span>
+        <h2>Dein erster Trade in R, in unter fünfzehn Minuten.</h2>
+        <p>
+          Du musst nicht erst Wochen investieren, um herauszufinden, was das hier kann. Verbinde ein
+          Demokonto und setz einen Trade: Dieser Ablauf ist die ganze Idee, erlebt statt beschrieben.
+        </p>
+      </div>
+      <ol class="schritte" data-reveal>
+        {ersteSchritte.map((s) => (
+          <li>
+            <span class="nr">{s.nr}</span>
+            <span class="t">{s.titel}</span>
+            <span class="d">{s.text}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="fuss" data-reveal>
+        Fünfzehn Minuten zeigen dir die Mechanik, nicht die Strategie. <a href="/de/product/start">So läuft der Start →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ 5 · Ein Weg vom ersten Backtest bis zum echten Konto ═══ -->
+  <section class="weg" id="one-path">
+    <div class="inner">
+      <div class="kopf" data-reveal>
+        <span class="eyebrow">Eine Umgebung</span>
+        <h2>Ein Weg vom ersten Backtest bis zum Live-Konto.</h2>
+        <p>
+          In einem Tool geübt, in einem anderen getradet, in einem dritten ausgewertet: Keines davon
+          kannte deine Regeln. Hier ist eine Strategie ein Objekt, das vier Zustände durchläuft, und
+          Journal und Kennzahlen laufen durch alle vier hindurch.
+        </p>
+      </div>
+      <div class="leiter" data-reveal>
+        {leiter.map((l, i) => (
+          <div class="stufe">
+            <span class="nr">{`0${i + 1}`}</span>
+            <span class="t">{l.stufe}</span>
+            <span class="wo">{l.wo}</span>
+            <span class="d">{l.text}</span>
+          </div>
+        ))}
+        <span class="band"><span class="lbl">Journal</span><span class="d">vom Trade selbst geschrieben, in jedem Zustand</span></span>
+        <span class="band"><span class="lbl">Kennzahlen in R</span><span class="d">dieselbe Art von Aufzeichnung ab dem ersten Backtest</span></span>
+      </div>
+      <p class="hinweis" data-reveal>
+        Wo eine Strategie steht, wird aus ihren eigenen Trades in jeder Umgebung gezählt. Die Schwellen
+        legst du fest oder schaltest sie ab. Die Leiter zeigt den Weg; sie blockiert keinen Trade.
+      </p>
+      <ul class="saetze" data-reveal>
+        {verbindung.map((v) => <li>{v}</li>)}
+      </ul>
+      <p class="hinweis" data-reveal>
+        Die ehrliche Grenze: Fills in Backtest und Test sind simuliert. Gleiche Bedienung, gleiche Regeln,
+        gleiche Aufzeichnung – aber nicht der Fill, den dein Broker dir gibt.
+      </p>
+    </div>
+  </section>
+
+  <!-- Backtest und Journal: die zwei Bilder zum Weg -->
+  <section class="akt34">
+    <div class="inner">
+      <div class="spalte" data-reveal>
+        <div class="bild">
+          {kerzen.map((c) => <span style={c}></span>)}
+          <span style="position:absolute;left:62%;top:0;bottom:44px;width:1px;background:var(--brand-on-ink);opacity:.8"></span>
+          <span style="position:absolute;left:62%;right:0;top:0;bottom:44px;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(46,134,246,.07) 6px 7px)"></span>
+          <span class="mono" style="position:absolute;left:calc(62% + 10px);top:14px;padding:3px 8px;border-radius:4px;background:var(--brand-on-ink);color:#fff;font-size:10px;font-weight:600;letter-spacing:.08em">ZUKUNFT VERDECKT</span>
+          <span class="mono" style="position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-top:1px solid var(--ink-line);background:var(--ink-2);font-size:11px;color:var(--on-ink-muted)">
+            <span style="width:26px;height:26px;display:grid;place-items:center;border-radius:6px;background:var(--brand-on-ink);color:#fff;font-size:11px">▶</span>
+            <span>×4</span>
+            <span style="margin-left:auto;color:var(--brand-on-ink);font-weight:600">+3,1 R</span>
+          </span>
+        </div>
+        <span class="eyebrow">Rehearsed · Backtest</span>
+        <h2>Deine erste Verlustserie sollte nicht die sein, die zählt.</h2>
+        <p>
+          Ein Backtest ist nur etwas wert, wenn der Trade so reingeht wie ein echter. In FixedR tut
+          er das – dasselbe Orderticket, derselbe Pflicht-Stop, dieselbe Größe aus deinem Risiko,
+          dasselbe Ergebnis in R. Zurückscrollen und raten misst dein Gedächtnis, nicht deine Methode.
+        </p>
+      </div>
+      <div class="spalte" data-reveal>
+        <div class="bild mono" style="display:grid;grid-template-columns:1fr 1fr;font-size:12px;color:var(--on-ink-muted)">
+          <span style="padding:18px;border-right:1px solid var(--ink-line);display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:10px;letter-spacing:.1em;color:var(--on-ink-faint)">PLAN · BEIM EINSTIEG</span>
+            {plan.map((z) => <span style="display:flex;justify-content:space-between;gap:8px"><span>{z.k}</span><span style="color:var(--on-ink)">{z.v}</span></span>)}
+          </span>
+          <span style="padding:18px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:10px;letter-spacing:.1em;color:var(--on-ink-faint)">ERGEBNIS · BEIM SCHLIESSEN</span>
+            {ergebnis.map((z) => <span style="display:flex;justify-content:space-between;gap:8px"><span>{z.k}</span><span style={z.stil}>{z.v}</span></span>)}
+          </span>
+        </div>
+        <span class="eyebrow">In jedem Zustand · Journal</span>
+        <h2>Das Journal füllt sich von selbst, weil die Order zuerst hier gesetzt wurde.</h2>
+        <p>
+          Ein Journal, das du tippen musst, führst du eine Woche lang und dann nicht mehr. Eines, das
+          sich selbst füllt, ist im dritten Monat noch da. Der Plan war das Orderticket; das Ergebnis ist
+          der Trade, so wie er geschlossen wurde. Kein Export, kein Import, kein Sync – für jede Order, die über FixedR läuft.
+        </p>
+      </div>
+    </div>
+    <p class="ueberleitung" data-reveal>
+      Und all das ist vom ersten Tag an offen. <a href="#pricing">Jede Stufe hat alles →</a>
+    </p>
+  </section>
+
+  <!-- ═══ 6 · Mehrere Konten, mehrere Firmen: vier Schritte, eine feste Bühne ═══ -->
+  <section class="akt2" id="several-accounts">
+    <div class="kopf">
+      <div class="txt" data-reveal>
+        <span class="eyebrow">Mehrere Konten, mehrere Firmen</span>
+        <h2>Ein Trade, jedes Konto, jedes nach seinen eigenen Regeln.</h2>
+        <p class="firmen">
+          Regelprofile gibt es heute für Apex, FTMO, IQ Capital und Lucid. In
+          Vorbereitung: FundedNext, The5ers, MyFundedFutures, Blue Guardian, Alpha Capital Group
+          und Sure Leverage Funding. Plattformen: MetaTrader 5 und NinjaTrader 8.
+        </p>
+      </div>
+    </div>
+    <div class="inner">
+      <div class="schritte">
+        <div class="schritt" data-schritt="0" data-aktiv>
+          <h3>Einen Trade auf mehrere Konten verteilen</h3>
+          <p>Wer mehrere Funded-Konten tradet, führt dieselbe Idee mehrmals aus, von Hand, unter Zeitdruck. Ein Copier wiederholt deinen Trade; er weiß nicht, welches deiner Konten ihn überhaupt nehmen darf.</p>
+          <p>In FixedR setzt du die Order einmal, und sie geht nach deiner Konfiguration raus: jedes Konto mit eigener Größe und den Regeln seiner Firma. Und eine feste Zusage: <strong>Ohne Konfiguration wird nichts geraten.</strong> Ein nicht konfiguriertes Konto stoppt die Verteilung mit einer lauten Fehlermeldung, statt still etwas fast Richtiges zu tun.</p>
+        </div>
+        <div class="schritt" data-schritt="1">
+          <h3>Eine Idee, auf jedem Konto das richtige Instrument</h3>
+          <p>
+            Derselbe Markt heißt nicht überall gleich:
+            <span class="rolle">EURUSD</span> auf einem MetaTrader-Konto ist
+            <span class="rolle">6E</span> auf einem Futures-Konto. Wer beides tradet, setzt für eine
+            Idee zwei verschiedene Orders.
+          </p>
+          <p>Verknüpfe die beiden Symbole einmal, und eine Order kommt auf jedem Konto als das Instrument an, das dieses Konto tradet.</p>
+        </div>
+        <div class="schritt" data-schritt="2">
+          <h3>Den Payout schützen</h3>
+          <p>Sobald ein Konto auszahlungsreif ist, ist das Geld nicht mehr hypothetisch – und genau dann gehen Konten drauf. FixedR kann das Trading auf diesem Konto pausieren, bis du dir das Geld ausgezahlt hast. Jedes andere Risiko-Tool schützt dich vor einem Verlust; dieses schützt einen Gewinn.</p>
+        </div>
+        <div class="schritt" data-schritt="3">
+          <h3>Dein Monat in R</h3>
+          <p>Jede Statistik in Währung fängt von vorn an, wenn sich deine Kontogröße ändert. Weil R sich aus deinem eigenen Risiko ergibt, bleibt deine Historie vergleichbar – über Konten, Kontogrößen und Jahre hinweg. Skaliere von einem 10k-Konto auf ein 100k-Konto, und der Kalender liest sich genau gleich. Genau darum geht es.</p>
+        </div>
+      </div>
+
+      <div class="buehne-wrap">
+        <div class="buehne-sticky">
+          <div class="buehne">
+            <span class="raster" aria-hidden="true"></span>
+            <span class="titel" data-buehne-titel>{buehneTitel[0]}</span>
+            <span class="fortschritt" aria-hidden="true">
+              {[0, 1, 2, 3].map((i) => <span data-punkt={i} data-an={i === 0 ? '' : undefined}></span>)}
+            </span>
+
+            <div class="lage" data-lage="0" data-an>
+              <div class="mono lage-inhalt" style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+                <span style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:8px;background:var(--brand-on-ink);color:#fff"><span>MES · SHORT</span><span style="font-weight:600">1 R</span></span>
+                <span style="display:flex;flex-direction:column;gap:8px;padding-left:22px;border-left:1px solid var(--ink-line-2)">
+                  {verteilung.map((v) => (
+                    <span style="display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-radius:8px;background:var(--ink-2);border:1px solid var(--ink-line-2);color:var(--on-ink-muted)">
+                      <span style="color:var(--on-ink)">{v.konto}</span>
+                      <span style={v.ok ? 'color:var(--brand-on-ink);font-weight:600' : 'color:#e0a34a;font-size:11px'}>{v.wert}</span>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            </div>
+
+            <div class="lage" data-lage="1">
+              <div class="mono lage-inhalt" style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+                <span style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:8px;background:var(--brand-on-ink);color:#fff"><span>EURUSD · LONG</span><span style="font-weight:600">1 R</span></span>
+                <span style="display:flex;flex-direction:column;gap:8px;padding-left:22px;border-left:1px solid var(--ink-line-2)">
+                  {verknuepft.map((v) => (
+                    <span style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-radius:8px;background:var(--ink-2);border:1px solid var(--ink-line-2);color:var(--on-ink-muted)">
+                      <span style="color:var(--on-ink)">{v.konto}</span>
+                      <span style="color:var(--brand-on-ink);font-weight:600">{v.symbol}</span>
+                    </span>
+                  ))}
+                </span>
+                <span style="font-size:12px;color:var(--on-ink-faint);text-align:center;padding-top:4px;font-family:var(--font-text)">Einmal verknüpft. Eine Order, zwei Instrumente.</span>
+              </div>
+            </div>
+
+            <div class="lage" data-lage="2">
+              <div class="mono lage-inhalt" style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+                <span style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:8px;background:var(--ink-2);border:1px solid var(--ink-line-2)">
+                  <span style="display:flex;flex-direction:column;gap:4px">
+                    <span style="color:var(--on-ink)">Apex 150k</span>
+                    <span style="font-size:11px;color:var(--on-ink-faint)">Berechtigt seit Di · Target erreicht</span>
+                  </span>
+                  <span style="padding:5px 10px;border-radius:5px;background:var(--ink-3);border:1px solid #e0a34a;color:#e0a34a;font-size:11px;letter-spacing:.08em">PAUSIERT</span>
+                </span>
+                <span style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <span style="padding:14px 16px;border-radius:8px;background:var(--ink-2);border:1px solid var(--ink-line-2);display:flex;flex-direction:column;gap:4px">
+                    <span style="font-size:10px;letter-spacing:.1em;color:var(--on-ink-faint)">MONAT</span>
+                    <span style="font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--brand-on-ink)">+8,2 R</span>
+                  </span>
+                  <span style="padding:14px 16px;border-radius:8px;background:var(--ink-2);border:1px solid var(--ink-line-2);display:flex;flex-direction:column;gap:4px">
+                    <span style="font-size:10px;letter-spacing:.1em;color:var(--on-ink-faint)">BIS ZUM LIMIT</span>
+                    <span style="font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--on-ink)">4,1 R</span>
+                  </span>
+                </span>
+                <span style="font-size:12px;color:var(--on-ink-faint);text-align:center;padding-top:4px;font-family:var(--font-text)">Geht weiter, sobald der Payout als ausgezahlt bestätigt ist.</span>
+              </div>
+            </div>
+
+            <div class="lage" data-lage="3">
+              <div class="lage-inhalt" style="display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:8px;background:var(--ink-2);border:1px solid var(--ink-line-2)">
+                <span style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">
+                  {monatDunkel.map((t) => <span style={t.stil}>{t.wert}</span>)}
+                </span>
+                <span style="display:flex;align-items:baseline;justify-content:space-between;padding-top:14px;border-top:1px solid var(--ink-line-2)">
+                  <span class="mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-ink-faint)">Mai · alle Konten</span>
+                  <span style="font-family:var(--font-display);font-size:26px;font-weight:600;color:var(--brand-on-ink)">+11,4 R</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 7 · Was FixedR nicht tut, und drei Zusagen (FXR-1765) ═══ -->
+  <section class="zusagen" id="what-it-does-not-do">
+    <div class="inner">
+      <div class="kopf" data-reveal>
+        <span class="eyebrow">Was entscheidet</span>
+        <h2>Nimm die vermeidbaren Gründe vom Tisch. Lass dein Können entscheiden.</h2>
+        <p>
+          Keine Signale, kein Bot, keine Strategie zum Kaufen. Der verschobene Stop, die falsche Größe,
+          das übersehene Limit, die News, die du nicht gesehen hast – darum kümmert sich FixedR. Über dein
+          Konto entscheidet dann der Teil, den du in der Hand hast: deine Strategie und wie du sie tradest.
+          Es ist ein Netz, kein Garant. Verlassen kannst du dich darauf, wie es gebaut ist.
+        </p>
+      </div>
+      <div class="karten" data-reveal>
+        {zusagen.map((z) => (
+          <div class="karte">
+            <span class="nr">{z.nr}</span>
+            <span class="t">{z.titel}</span>
+            <span class="d">{z.text}</span>
+            {z.link && <a href={z.link.href}>{z.link.text}</a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 8 · Preis: jede Stufe hat alles (E-C319) ═══ -->
+  <section class="preise" id="pricing">
+    <div class="inner">
+      <div class="kopf" data-reveal>
+        <span class="eyebrow">Preise</span>
+        <h2>Jede Stufe hat alles.</h2>
+        <p>
+          Du wählst, wie viele Konten du gleichzeitig tradest. Sonst ändert sich nichts – denn die
+          Phase, in der du noch lernst, ist genau die, in der du alles brauchst.
+        </p>
+        <span class="vorschlag">VORSCHLAG · PREISE SIND NICHT ENDGÜLTIG</span>
+      </div>
+
+      <div class="anker" data-reveal>
+        <span class="lbl">Was das ersetzt</span>
+        <span class="gattungen">
+          {ersetzt.map((g) => <span class="gattung">{g}</span>)}
+          <span class="gattung spaeter">ab dem zweiten Konto: einen Trade Copier</span>
+        </span>
+        <span class="klein">
+          Es deckt bei jedem die tägliche Arbeit ab, nicht jede Spezialfunktion. Deine Trading-Plattform
+          bleibt: FixedR arbeitet mit MetaTrader 5 und NinjaTrader 8.
+        </span>
+      </div>
+
+      <div class="alle" data-reveal>
+        <span class="lbl">In jeder Stufe</span>
+        <ul>{inJederStufe.map((x) => <li><span class="hak">✓</span>{x}</li>)}</ul>
+      </div>
+
+      <div class="karten" data-reveal>
+        {stufen.map((p) => (
+          <div class="karte">
+            <span class="zeile"><span class="name">{p.name}</span></span>
+            <span class:list={['preis', p.offen && 'offen']}><b>{p.preis}</b>{p.einheit && <span>{p.einheit}</span>}</span>
+            <span class="satz">{p.satz}</span>
+            <ul>
+              <li><span class="hak">✓</span>Alles aus der Liste oben</li>
+              {p.konten.map((x) => <li><span class="hak">✓</span>{x}</li>)}
+            </ul>
+            <a class="knopf" href="/de/waitlist">Auf die Warteliste</a>
+          </div>
+        ))}
+      </div>
+
+      <div class="saetze" data-reveal>
+        <p><strong>Wie Konten gezählt werden.</strong> Es zählen nur Konten, die du gleichzeitig traden kannst.</p>
+        <p><strong>Warum es so wenig kostet.</strong> FixedR läuft auf deinem eigenen Rechner. Es gibt keinen Serverbetrieb für deine Trading-Daten, den du mitbezahlen müsstest.</p>
+        <p><strong>Du zahlst für Konten, nicht für Funktionen.</strong> Keine Funktion wird für eine höhere Stufe zurückgehalten.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 9 · Founders und Warteliste ═══ -->
+  <section class="schluss">
+    <span class="raster" aria-hidden="true"></span>
+    <div class="inner">
+      <div class="founders" data-reveal>
+        <div class="spalte">
+          <span class="eyebrow">Gründerkreis</span>
+          <h2>Eine kleine Gruppe von Prop-Tradern fängt hier an. Das bekommst du.</h2>
+          <ul class="bekommst">
+            {bekommst.map((b) => <li><span class="t">{b.t}</span><span class="d">{b.d}</span></li>)}
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="feld">du@example.com</span>
+          <a class="knopf" href="/de/waitlist">Auf die Warteliste</a>
+          <span class="klein">Wir schreiben dir zu deinem Platz und zum Start, gelegentlich auch zu den Themen des Leitfadens und zu FixedR. Abmelden geht mit einem Klick.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // ── Abschnitt 6: welche Lage die Bühne zeigt ─────────────────────────────
+  // Der Entwurf bestimmt den aktiven Schritt per IntersectionObserver mit
+  // `rootMargin: -40% 0 -50%` — ein schmales Band in der Bildschirmmitte. Nur was
+  // DORT steht, gilt als aktiv; dadurch wechselt die Bühne, wenn der Schritt gelesen
+  // wird, und nicht schon beim Hereinscrollen.
+  const schritte = document.querySelectorAll<HTMLElement>('[data-schritt]');
+  const lagen = document.querySelectorAll<HTMLElement>('[data-lage]');
+  const punkte = document.querySelectorAll<HTMLElement>('[data-punkt]');
+  const titel = document.querySelector<HTMLElement>('[data-buehne-titel]');
+  const TITEL = ['Ein Ticket · drei Konten', 'Verknüpfte Symbole', 'Payout-Schutz', 'Dein Monat in R'];
+
+  if (schritte.length && lagen.length) {
+    const zeige = (n: number) => {
+      schritte.forEach((el, i) => el.toggleAttribute('data-aktiv', i === n));
+      // Eine schon gezeigte Lage weicht nach OBEN, eine kommende steht unten —
+      // deshalb gibt es neben „an" auch „vor". Ohne das läge der Wechsel in beide
+      // Richtungen gleich und die Bewegung verlöre ihre Richtung.
+      lagen.forEach((el, i) => {
+        el.toggleAttribute('data-an', i === n);
+        el.toggleAttribute('data-vor', i < n);
+      });
+      punkte.forEach((el, i) => el.toggleAttribute('data-an', i === n));
+      if (titel) titel.textContent = TITEL[n] ?? TITEL[0];
+    };
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) zeige(Number((e.target as HTMLElement).dataset.schritt)); }),
+      { rootMargin: '-40% 0px -50% 0px' },
+    );
+    schritte.forEach((el) => io.observe(el));
+  }
+
+  // ── Film-Schleier: Zeigerposition über der Bildkarte ──────────────────────
+  // BEFUND FXR-164 (Michael 2026-09-06): Chrome rechnet `:hover` während des
+  // Bildlaufs nicht neu — „beim reinscrollen passiert das nicht". Deshalb neben
+  // `:hover` eine Klasse, die die Position bei Bewegung UND beim Scrollen prüft.
+  const stage = document.querySelector<HTMLElement>('.home-hero .stage');
+  if (stage) {
+    let px = -1;
+    let py = -1;
+    const pruefe = () => {
+      if (px < 0) return;
+      const b = stage.getBoundingClientRect();
+      stage.classList.toggle('is-hover', px >= b.left && px <= b.right && py >= b.top && py <= b.bottom);
+    };
+    window.addEventListener('mousemove', (e) => { px = e.clientX; py = e.clientY; pruefe(); }, { passive: true });
+    window.addEventListener('scroll', pruefe, { passive: true });
+    window.addEventListener('resize', pruefe, { passive: true });
+    document.addEventListener('mouseleave', () => { px = -1; py = -1; stage.classList.remove('is-hover'); });
+  }
+</script>

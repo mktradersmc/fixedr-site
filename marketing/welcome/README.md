@@ -20,3 +20,6 @@ im Rohtext wortgleich geprueft (FXR-3072, `belege.md` Zeile P7). Trustpilot-Zita
 deshalb in keiner Mail.
 
 Nicht hier: Einspielen in Brevo (Konto fehlt, FXR-2050), Durchlauf an einer echten Adresse.
+
+**Deutsche Fassung (FXR-3379):** `de/mail-N.md` → `de/html/mail-N.html`, Satz fuer Satz wie die englische, Seitenlinks auf `https://fixedr.com/de/...`.
+`build`, `check` und `--rotprobe` laufen ueber beide Sprachen; die deutsche Strecke wird mit deutscher Fusszeile und deutschem Regelwortlaut geprueft.

@@ -52,3 +52,6 @@ Anonymisieren.**
 Folge für die Vorlage: keine eigenen Zählpixel, keine Kurzlinks; Öffnungen sind laut FXR-3027 ohnehin „nur Trend,
 nie Ziel“. Ob das Konto auf „anonym ohne Einwilligung“ steht, ist beim Einrichten (FXR-2050) einzustellen und
 gehört in die Datenschutzerklärung (FXR-3028).
+
+**Deutsche Fassung (FXR-3379):** `de/issue-template.md` und `de/issue-template.html`, gleicher Aufbau, Fusszeile auf Deutsch.
+Die Pruefung erkennt Dateien unter `de/` als deutsch (sonst `--lang=de`); `--rotprobe` belegt die Fusszeilenregeln auch fuer die deutsche Vorlage.

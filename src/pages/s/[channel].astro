@@ -19,7 +19,14 @@ const source = `/s/${channel.id}`;
     <title>FixedR</title>
     <script is:inline define:vars={{ key: SOURCE_KEY, source, target: channel.target }}>
       try { sessionStorage.setItem(key, source); } catch (e) { /* Speicher gesperrt: Herkunft bleibt die Formularseite */ }
-      location.replace(target);
+      // FXR-3988: ein Kanal-Link ist ein Erstbesuch. Gemerkte Sprachwahl geht vor, sonst entscheidet die
+      // Browsersprache — dieselbe Regel wie auf der Startseite (Base.astro).
+      var german = false;
+      try {
+        var stored = localStorage.getItem('fixedr-lang');
+        german = stored === 'DE' || (stored !== 'EN' && (navigator.language || '').toLowerCase().indexOf('de') === 0);
+      } catch (e) { /* Speicher gesperrt: Browsersprache nicht lesbar, es bleibt Englisch */ }
+      location.replace(german ? (target === '/' ? '/de' : '/de' + target) : target);
     </script>
   </head>
   <body>

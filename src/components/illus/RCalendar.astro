@@ -18,13 +18,15 @@ const tage = werte.map((w) => {
   return { klasse: 'd loss', text: `−${Math.abs(w).toFixed(1)}` };
 });
 const summe = werte.reduce((a, b) => a + b, 0);
+// FXR-3379: wording follows the page language.
+const de = Astro.currentLocale === 'de';
 ---
-<div class="cal" role="img" aria-label="A month of daily results measured in R">
+<div class="cal" role="img" aria-label={de ? 'Ein Monat mit Tagesergebnissen, gemessen in R' : 'A month of daily results measured in R'}>
   <div class="days">
     {tage.map((t) => <span class={t.klasse}>{t.text}</span>)}
   </div>
   <div class="foot">
-    <span class="m">May 2026</span>
+    <span class="m">{de ? 'Mai 2026' : 'May 2026'}</span>
     <span class="sum">+{summe.toFixed(1)} R</span>
   </div>
 </div>

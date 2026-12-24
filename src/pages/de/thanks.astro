@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// German counterpart of /thanks (FXR-3379): reachable only after a waitlist signup.
+// The German guide is built by `tools/build-lead-magnet.mjs --lang=de` from
+// `/de/lead-magnet/print` into `public/downloads/fixedr-guide-de.pdf`.
+const guidePath = '/downloads/fixedr-guide-de.pdf';
+---
+<meta name="robots" content="noindex, nofollow" />
+<Base
+  title="Danke"
+  description="Du stehst auf der Warteliste von FixedR. Dein Leitfaden ist einen Klick entfernt."
+  bare
+>
+  <section class="waitlist-hero single ink">
+    <div class="inner">
+      <div class="intro">
+        <p class="eyebrow">Gründerkreis</p>
+        <h1>Du stehst auf der Liste.</h1>
+        <p class="lede">Hol dir unten deinen Leitfaden als PDF – er gehört jetzt dir.</p>
+      </div>
+      <div class="waitlist-card">
+        <p><a class="btn" href={guidePath}>Zum Leitfaden</a></p>
+        <p class="fine">
+          Acht kurze Kapitel, etwa 20 Minuten: die Probleme, die eine Challenge öfter beenden
+          als die Strategie – und was jedes davon strukturell schließt. Wir schreiben dir zu
+          deinem Platz und zum Start, gelegentlich auch zu den Themen des Leitfadens und zu FixedR.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width: 46rem;">
+      <p style="color: var(--muted); font-size: 0.9rem;">
+        Falsches Postfach, oder du möchtest von der Liste? Einzelheiten in der <a href="/de/privacy">Datenschutzerklärung</a>.
+      </p>
+    </div>
+  </section>
+</Base>

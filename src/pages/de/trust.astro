@@ -1,0 +1,110 @@
+---
+// German counterpart of /trust (FXR-3379) — same frame, German wording.
+import TextPage from '../../layouts/TextPage.astro';
+import ReifegradChip from '../../components/ReifegradChip.astro';
+---
+<TextPage
+  title="Vertrauen"
+  description="Was auf deinem Rechner bleibt, was ihn verlässt und warum: Trading-Daten nur lokal, eine Lizenzprüfung, die du nachvollziehen kannst, und ein Stop Loss, der bei deinem Broker liegt – egal, was mit uns passiert."
+  eyebrow="Warum einem Ein-Personen-Team vertrauen"
+  lede="Die Frage ist berechtigt, und die ehrliche Antwort ist kein Versprechen – sie ist eine Architektur, die du prüfen kannst. Dein Werkzeug hängt an einem Konto, das jemand anderem gehört; das gilt, egal, wer es gebaut hat. Hier steht, was sich ändert, wenn fast nichts deinen Rechner verlässt."
+  h1="Warum einem Ein-Personen-Unternehmen dein Trading anvertrauen?"
+  seite="Vertrauen"
+  hinweis="Lesezeit · etwa 4 Minuten"
+>
+  <Fragment slot="band">
+    <section class="trust-band"><div class="inner">
+      <div class="karte dunkel"><span class="lbl">Bleibt auf deinem Rechner</span><ul><li>Broker-Verbindungen, Marktdaten, Orderausführung, dein Journal, die
+        Kontokonfiguration und die Trading-Historie – das ganze arbeitende System.</li></ul></div>
+      <div class="karte hell"><span class="lbl">Verlässt den Rechner</span><ul><li>Dein FixedR-Konto (E-Mail-Adresse und Passwort) mit der Lizenzprüfung und der
+        Zuteilungsschritt, der über Kontoreihenfolge und Risiko je Konto entscheidet, wenn ein Trade
+        an mehrere Konten zugleich geht.</li>
+        <li>Ein automatischer Fehlerbericht, wenn die Anwendung auf einen Fehler läuft, und die Abfrage nach Updates.</li>
+        <li>Alarme an dein Handy, Ende-zu-Ende-verschlüsselt über einen Vermittlungsserver, der sie nicht lesen kann.</li></ul></div>
+    </div></section>
+  </Fragment>
+
+  <h2>Was auf deinem Rechner bleibt, was ihn verlässt</h2>
+  <p>
+    Fast alles, was FixedR tut, läuft lokal: Broker-Verbindungen, Marktdaten, die Anwendung
+    selbst, dein Journal, deine Kontokonfiguration, jeder Trade, den es platziert. Was einen
+    Server erreicht, den wir betreiben: dein Konto mit der Lizenzprüfung, der Zuteilungsschritt,
+    ein Fehlerbericht, wenn die Anwendung auf einen Fehler läuft, und die Abfragen nach Updates
+    und Regelprofilen. Nichts davon trägt dein Trading zu uns. Die Einzelheiten folgen unten.
+  </p>
+
+  <div class="vier-karten">
+    <div class="karte"><span class="chip built">gebaut</span><span class="t">Nur lokal</span><span class="d">Der Server erfährt nie, was du getradet hast. Kurse, Positionen und Orders bleiben auf deinem Rechner.</span></div>
+    <div class="karte"><span class="chip planned">geplant</span><span class="t">Falls es FixedR nicht mehr gibt</span><span class="d">Bleibt die Lizenzsignatur für einen festgelegten Zeitraum aus, schaltet sich die Lizenzprüfung
+        endgültig ab. Das Werkzeug soll das Unternehmen überdauern, das es gebaut hat.</span></div>
+    <div class="karte"><span class="chip planned">geplant</span><span class="t">Export, jederzeit</span><span class="d">Deine Daten gehen in offenen Formaten raus, wann immer du willst – eine Zusage, noch kein ausgelieferter Bildschirm.</span></div>
+    <div class="karte"><span class="chip built">gebaut</span><span class="t">Der Stop Loss liegt beim Broker</span><span class="d">Fällt alles andere aus – FixedR, dein Rechner, deine Verbindung –, hält der Schutz,
+        der schon beim Broker liegt, trotzdem.</span></div>
+  </div>
+
+  <p>
+    Dein FixedR-Konto ist eine E-Mail-Adresse und ein Passwort, das du auf der
+    Registrierungsseite wählst. Die Lizenz gehört zu diesem Konto, und jeder Start prüft sie.
+    Registrierung, Anmeldung und Lizenzprüfung brauchen deshalb eine Internetverbindung. Der
+    Zuteilungsschritt sendet die Konto-IDs und Risiko-Prozentsätze, die eine
+    Verteilungsentscheidung braucht. Nichts davon trägt einen Kurs, ein Symbol oder einen Trade.
+    <ReifegradChip id="local-only" /> Der Server erfährt nie, was du tradest.
+  </p>
+
+  <h2>Was sonst noch die Grenze überquert</h2>
+  <p>
+    <strong>Ein Fehlerbericht geht an den FixedR-Support, wenn die Anwendung auf einen Fehler läuft.</strong>
+    Er wird automatisch gesendet und enthält den Fehler, die Stelle im Programm, Version und
+    Build, Systemangaben und eine Installations-ID. Bevor er rausgeht, wird er gegen eine feste
+    Liste erlaubter Felder bereinigt.
+  </p>
+  <p>
+    <strong>Die Anwendung fragt, ob es ein Update gibt.</strong> Das ist eine Abfrage nach einer
+    Version, nichts zu deinen Konten geht dabei mit.
+  </p>
+  <p>
+    <strong>Regelprofile der Firmen kommen vom Lizenzserver.</strong> Die Regelwerke, die wir für
+    jede Prop Firm pflegen, werden von dort auf deinen Rechner geladen. Das ist ein Download:
+    Nichts zu deinen Konten geht dabei hoch.
+  </p>
+  <p>
+    <strong>Alarme an dein Handy laufen Ende-zu-Ende-verschlüsselt über einen Vermittlungsserver.</strong>
+    Den Schlüssel tauschen dein Computer und dein Handy per QR-Code aus, und der Vermittlungsserver
+    dazwischen kann den Inhalt nicht lesen. Er reicht eine Nachricht weiter, die er nicht öffnen kann.
+  </p>
+  <p>
+    <strong>Broker-Passwörter liegen in der Windows-Anmeldeinformationsverwaltung, nicht in einer Datei.</strong>
+    Sie werden nie an uns gesendet.
+  </p>
+
+  <h2>Die Sunset-Klausel</h2>
+  <p>
+    <ReifegradChip id="sunset-clause" /> Die Absicht, noch nicht der genaue Wortlaut: Sollte der
+    Signaturschlüssel hinter der Lizenzprüfung jemals für längere Zeit verstummen, soll die
+    Lizenzpflicht endgültig entfallen – das Werkzeug läuft weiter, die Abo-Pflicht überlebt uns
+    nicht. Die genaue Formulierung steht noch nicht fest, also schreiben wir sie hier nicht hin,
+    bevor sie feststeht.
+  </p>
+
+  <h2>Export, auf Wunsch</h2>
+  <p>
+    <ReifegradChip id="data-export" /> Eine zugesagte Richtung, noch nicht gebaut: Dein Journal
+    und deine Trading-Aufzeichnungen sollen in einem offenen Format rausgehen, wann immer du es
+    verlangst – nicht nur, solange du zahlst.
+  </p>
+
+  <h2>Der Stop Loss liegt bei deinem Broker</h2>
+  <p>
+    <ReifegradChip id="stop-loss-at-broker" /> FixedR platziert den Stop Loss als Order bei
+    deinem Broker – so, wie jede von Hand aufgegebene Order dort läge. Wenn unsere Software
+    nicht mehr läuft, wenn unser Server verschwindet, wenn der Rechner, auf dem FixedR läuft,
+    keinen Strom mehr hat: Der Stop liegt bereits dort, wo der Broker ihn durchsetzt, und
+    wartet nicht darauf, dass es uns noch gibt.
+  </p>
+
+  <span class="ln" aria-hidden="true"></span>
+  <p>
+    Vertrauen ist zuerst eine Frage der Architektur. Was FixedR mit dieser Architektur macht,
+    steht unter <a href="/de/product">Produkt</a>. <a href="/de/waitlist">Auf die Warteliste →</a>
+  </p>
+</TextPage>

@@ -168,6 +168,9 @@ header.site .lang-switch .seg {
   color: var(--on-ink-faint);
 }
 header.site .lang-switch .seg.active { background: var(--on-ink); color: var(--ink); }
+/* FXR-3379: the segments are links to the page in the other language. */
+header.site .lang-switch a.seg { text-decoration: none; }
+header.site .lang-switch a.seg:not(.active):hover { color: var(--on-ink); }
 header.site .cta {
   padding: 8px 16px; background: var(--brand-on-ink); color: #fff;
   border-radius: 6px; font-weight: 600; font-size: 14px; white-space: nowrap;
